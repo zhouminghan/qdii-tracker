@@ -74,10 +74,15 @@
   固化「黄金折算=Python SSOT、DCA 阶梯=前端 SSOT」，并记录 hot-path `_finite`/`_to_float`
   轻量变体为有意保留；清空「待确认」。
   验证：`check --offline --agent-rules` 全绿（纯 docs）。
+- **批次 18 · 消除 Pages 部署竞态**：`deploy-pages.yml` 拆为 `build`（构建+上传 artifact）
+  与 `deploy`（`needs: build` 后再部署）两个 job，规避「upload 成功但 deploy 读到
+  0 artifact」的最终一致性竞态。
+  验证：YAML 解析通过；`check --offline --agent-rules` 全绿 + `pytest` 146 passed。
+  状态：已本地 commit `b9cb086`，待推送确认。
 
 ## 当前状态
 
-- 批次 1–17 已完成并独立提交。
+- 批次 1–18 已完成并独立提交（批次 18 的 commit 尚未推送，待用户确认）。
 - P0/P1/P2/待确认 已全部清空或决议。
 - 前端 T0 已验证：`vue-tsc --noEmit` 通过、ESLint 0 error（1 个既有 warning：
   AppHeader.vue 属性顺序）、Vitest 16 文件 65 测试全过。
