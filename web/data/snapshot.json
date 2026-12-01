@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T12:27:23.356958+08:00",
+  "generated_at": "2026-12-01T15:11:59.093996+08:00",
   "schema_version": 1,
   "count": 91,
   "funds": [
@@ -506,7 +506,7 @@
       "daily_change": 2.77,
       "nav_date": "2026-11-27",
       "buy_status": "限大额",
-      "daily_limit": 500.0,
+      "daily_limit": 200.0,
       "etf_premium": null,
       "scale": 19.3
     },

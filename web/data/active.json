@@ -4404,7 +4404,7 @@
           "fund_type_xq": "QDII-混合",
           "full_name": "汇添富全球移动互联灵活配置混合型证券投资基金",
           "buy_status": "限大额",
-          "daily_limit": 500.0,
+          "daily_limit": 200.0,
           "daily_purchase": 100,
           "buy_status_history": [
             {
@@ -4491,6 +4491,11 @@
               "date": "2026-11-27",
               "buy_status": "限大额",
               "daily_limit": 500.0
+            },
+            {
+              "date": "2026-12-01",
+              "buy_status": "限大额",
+              "daily_limit": 200.0
             }
           ],
           "buy_rules": [
@@ -4566,7 +4571,7 @@
           "fund_type_xq": "QDII-混合",
           "full_name": "汇添富全球移动互联灵活配置混合型证券投资基金",
           "buy_status": "限大额",
-          "daily_limit": 500.0,
+          "daily_limit": 200.0,
           "daily_purchase": 100,
           "buy_status_history": [
             {
@@ -4653,6 +4658,11 @@
               "date": "2026-11-27",
               "buy_status": "限大额",
               "daily_limit": 500.0
+            },
+            {
+              "date": "2026-12-01",
+              "buy_status": "限大额",
+              "daily_limit": 200.0
             }
           ],
           "buy_rules": [
