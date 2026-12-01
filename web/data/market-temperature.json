@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T08:13:58.051450+08:00",
+  "generated_at": "2026-12-01T12:33:35.904752+08:00",
   "schema_version": 1,
   "score": 44,
   "band": "yellow",
@@ -12,7 +12,7 @@
     "dxy": 0.2
   },
   "coverage": {
-    "fresh": 3,
+    "fresh": 2,
     "total": 4,
     "degraded": true
   },
@@ -34,10 +34,10 @@
       "score": 50,
       "label": "情绪偏紧",
       "raw": {
-        "value": 23.81,
-        "date": "2026-11-27"
+        "value": 21.96,
+        "date": "2026-11-30"
       },
-      "note": "VIX 23.8，恐慌情绪中性。",
+      "note": "VIX 22.0，恐慌情绪中性。",
       "source": "Yahoo Finance",
       "stale": false
     },
@@ -45,10 +45,10 @@
       "score": 45,
       "label": "利率中性",
       "raw": {
-        "value": 4.94,
-        "date": "2026-11-27"
+        "value": 4.93,
+        "date": "2026-11-30"
       },
-      "note": "10 年期美债收益率 4.94%。",
+      "note": "10 年期美债收益率 4.93%。",
       "source": "美国财政部/FRED",
       "stale": false
     },
