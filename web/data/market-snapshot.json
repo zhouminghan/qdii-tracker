@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T20:18:16.094356+08:00",
+  "generated_at": "2026-12-02T22:03:00.380463+08:00",
   "schema_version": 1,
   "source": "local data files (offline close snapshot)",
   "market_indices": {
@@ -200,43 +200,43 @@
         "change": -0.0004,
         "change_pct": -0.01,
         "as_of": "2026-12-02",
-        "source_updated_at": "2026-12-02T20:25:35+08:00",
+        "source_updated_at": "2026-12-02T22:14:57+08:00",
         "source": "新浪财经 fx_susdcnh",
         "derived": false
       },
       "fxUSDCNY": {
-        "price": 6.661,
-        "change": -0.0022,
-        "change_pct": -0.033,
+        "price": 6.6619,
+        "change": -0.0013,
+        "change_pct": -0.0195,
         "as_of": "2026-12-02",
-        "source_updated_at": "2026-12-02T20:25:01+08:00",
+        "source_updated_at": "2026-12-02T22:14:01+08:00",
         "source": "新浪财经 fx_susdcny",
         "derived": false
       },
       "fxUSDJPY": {
-        "price": 161.37,
-        "change": 0.56,
-        "change_pct": 0.35,
+        "price": 161.24,
+        "change": 0.43,
+        "change_pct": 0.27,
         "as_of": "2026-12-02",
-        "source_updated_at": "2026-12-02T20:25:35+08:00",
+        "source_updated_at": "2026-12-02T22:14:54+08:00",
         "source": "新浪财经 fx_susdjpy",
         "derived": false
       },
       "fxCNYHKD": {
-        "price": 1.17632,
-        "change": 0.00012,
-        "change_pct": 0.01,
+        "price": 1.17619,
+        "change": -1e-05,
+        "change_pct": -0.0,
         "as_of": "2026-12-02",
-        "source_updated_at": "2026-12-02T20:25:33+08:00",
+        "source_updated_at": "2026-12-02T22:14:37+08:00",
         "source": "新浪财经 fx_scnyhkd",
         "derived": false
       },
       "fxUSDHKD": {
-        "price": 7.8359,
-        "change": -0.0028,
-        "change_pct": -0.04,
+        "price": 7.8365,
+        "change": -0.0022,
+        "change_pct": -0.03,
         "as_of": "2026-12-02",
-        "source_updated_at": "2026-12-02T20:25:33+08:00",
+        "source_updated_at": "2026-12-02T22:14:37+08:00",
         "source": "新浪财经 fx_susdhkd",
         "derived": false
       },
@@ -299,7 +299,7 @@
       "change": 7.200012,
       "change_pct": 0.930475,
       "as_of": "2026-12-02",
-      "source_updated_at": "2026-12-02T20:25:45+08:00",
+      "source_updated_at": "2026-12-02T22:15:01+08:00",
       "source": "金投网 Au9999",
       "derived": false
     },
@@ -313,11 +313,11 @@
       "derived": false
     },
     "xau": {
-      "price": 3639.28,
-      "change": 32.87,
-      "change_pct": 0.911,
+      "price": 3648.57,
+      "change": 42.16,
+      "change_pct": 1.169,
       "as_of": "2026-12-02",
-      "source_updated_at": "2026-12-02T20:25:00+08:00",
+      "source_updated_at": "2026-12-02T22:14:00+08:00",
       "source": "新浪财经 hf_XAU",
       "derived": false
     },
@@ -326,31 +326,31 @@
       "change": -0.0004,
       "change_pct": -0.01,
       "as_of": "2026-12-02",
-      "source_updated_at": "2026-12-02T20:25:35+08:00",
+      "source_updated_at": "2026-12-02T22:14:57+08:00",
       "source": "新浪财经 fx_susdcnh",
       "derived": false
     },
     "converted_cny_per_gram": {
-      "value": 779.713411,
+      "value": 781.703788,
       "as_of": "2026-12-02",
       "source": "derived:XAU*USDCNH",
       "derived": true
     },
     "premium_cny": {
-      "value": -5.913411,
+      "value": -7.903788,
       "as_of": "2026-12-02",
       "source": "computed:au9999-converted",
       "derived": true
     },
     "premium_pct": {
-      "value": -0.758408,
+      "value": -1.011098,
       "as_of": "2026-12-02",
       "source": "computed:(au9999-converted)/converted",
       "derived": true
     }
   },
   "brand_gold": {
-    "generated_at": "2026-12-02T20:25:45.927497+08:00",
+    "generated_at": "2026-12-02T22:15:03.770219+08:00",
     "as_of": "2026-12-02",
     "source": "证券之星",
     "brands": [
@@ -418,7 +418,7 @@
   },
   "macro": {
     "vix": {
-      "value": 19.52,
+      "value": 19.08,
       "as_of": "2026-12-02",
       "source": "market-temperature.json",
       "derived": false
@@ -468,7 +468,7 @@
     "as_of": "2026-12-02"
   },
   "temperature": {
-    "generated_at": "2026-12-02T20:25:31.120523+08:00",
+    "generated_at": "2026-12-02T22:14:49.469170+08:00",
     "schema_version": 1,
     "score": 47,
     "band": "yellow",
@@ -503,10 +503,10 @@
         "score": 65,
         "label": "情绪偏紧",
         "raw": {
-          "value": 19.52,
+          "value": 19.08,
           "date": "2026-12-02"
         },
-        "note": "VIX 19.5，恐慌情绪中性。",
+        "note": "VIX 19.1，恐慌情绪中性。",
         "source": "Yahoo Finance",
         "stale": false
       },
@@ -540,10 +540,10 @@
       "纳指跌破 200 日线，趋势转弱。"
     ],
     "disclaimer": "本评分仅为基于公开数据的量化情绪参考，不构成投资建议。权重与阈值可调，历史表现不代表未来。",
-    "as_of": "2026-12-02T20:25:31.120523+08:00"
+    "as_of": "2026-12-02T22:14:49.469170+08:00"
   },
   "etf_premium": {
-    "generated_at": "2026-12-02T20:18:16.094356+08:00",
+    "generated_at": "2026-12-02T22:03:00.380463+08:00",
     "as_of": "2026-12-02",
     "count": 21,
     "items": {
@@ -823,7 +823,7 @@
     }
   },
   "offshore_live_nav": {
-    "generated_at": "2026-12-02T20:18:16.094356+08:00",
+    "generated_at": "2026-12-02T22:03:00.380463+08:00",
     "as_of": "2026-12-02",
     "count": 70,
     "items": {
@@ -1341,10 +1341,10 @@
         "code": "007280",
         "name": "摩根日本精选股票",
         "category": "global_other",
-        "nav": 2.1344,
-        "daily_change": 0.5,
-        "nav_date": "2026-12-01",
-        "as_of": "2026-12-01",
+        "nav": 2.1352,
+        "daily_change": 0.04,
+        "nav_date": "2026-12-02",
+        "as_of": "2026-12-02",
         "source": "global_other.json"
       },
       "008763": {
@@ -1511,10 +1511,10 @@
         "code": "017429",
         "name": "嘉实全球创新龙头股票",
         "category": "global_other",
-        "nav": 0.8086,
-        "daily_change": 1.09,
-        "nav_date": "2026-11-30",
-        "as_of": "2026-11-30",
+        "nav": 0.8076,
+        "daily_change": -0.12,
+        "nav_date": "2026-12-01",
+        "as_of": "2026-12-01",
         "source": "global_other.json"
       },
       "019075": {
