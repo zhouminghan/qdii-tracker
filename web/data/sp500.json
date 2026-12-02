@@ -1,7 +1,7 @@
 {
   "category": "sp500",
   "label": "板块1 · 标普500 指数（场外）",
-  "series_count": 7,
+  "series_count": 8,
   "series": [
     {
       "series_id": "博时__标普500ETF联接__sp500",
@@ -364,7 +364,7 @@
           "currency": "人民币",
           "fund_type": "指数型-海外股票",
           "nav": 1.6338,
-          "nav_cum": 1.6997,
+          "nav_cum": 1.6338,
           "nav_date": "2026-12-01",
           "daily_change": 0.73,
           "chg_1m": -2.2,
@@ -465,7 +465,7 @@
           "currency": "人民币",
           "fund_type": "指数型-海外股票",
           "nav": 1.6171,
-          "nav_cum": 1.6829,
+          "nav_cum": 1.6171,
           "nav_date": "2026-12-01",
           "daily_change": 0.74,
           "chg_1m": -2.24,
@@ -545,9 +545,9 @@
           "share_class": "A(美钞)",
           "currency": "美元",
           "fund_type": "指数型-海外股票",
-          "nav": 0.2418,
-          "nav_date": "2026-11-30",
-          "daily_change": 0.58,
+          "nav": 0.2436,
+          "nav_date": "2026-12-01",
+          "daily_change": 0.74,
           "chg_1m": -2.81,
           "chg_3m": -3.97,
           "chg_6m": -2.58,
@@ -628,9 +628,9 @@
           "share_class": "A(美汇)",
           "currency": "美元",
           "fund_type": "指数型-海外股票",
-          "nav": 0.2418,
-          "nav_date": "2026-11-30",
-          "daily_change": 0.58,
+          "nav": 0.2436,
+          "nav_date": "2026-12-01",
+          "daily_change": 0.74,
           "chg_1m": -2.81,
           "chg_3m": -3.97,
           "chg_6m": -2.58,
@@ -1291,7 +1291,7 @@
           "currency": "人民币",
           "fund_type": "指数型-海外股票",
           "nav": 2.8212,
-          "nav_cum": 3.5438,
+          "nav_cum": 3.5233,
           "nav_date": "2026-12-01",
           "daily_change": 0.32,
           "chg_1m": 0.0,
@@ -1398,7 +1398,7 @@
           "currency": "人民币",
           "fund_type": "指数型-海外股票",
           "nav": 2.803,
-          "nav_cum": 3.0577,
+          "nav_cum": 3.0366,
           "nav_date": "2026-12-01",
           "daily_change": 0.31,
           "chg_1m": -0.03,
@@ -1983,6 +1983,69 @@
       ],
       "default_share_code": "017028",
       "series_scale": 1.27
+    },
+    {
+      "shares": [
+        {
+          "code": "031530",
+          "name": "天弘标普500发起(QDII-FOF)T",
+          "share_class": "FOF",
+          "currency": "人民币",
+          "fund_type": "",
+          "nav": 2.1624,
+          "nav_date": "2026-12-01",
+          "daily_change": 0.86,
+          "chg_ytd": 0.86,
+          "chg_since_inception": 0.86,
+          "scale": null,
+          "scale_raw": "",
+          "established": "2026-11-30",
+          "manager": "胡超",
+          "buy_status": "封闭期",
+          "daily_limit": null,
+          "buy_status_history": [
+            {
+              "date": "2026-12-02",
+              "buy_status": "封闭期",
+              "daily_limit": null
+            }
+          ],
+          "buy_rules": [
+            {
+              "condition": "---",
+              "rate": 0.0
+            }
+          ],
+          "sell_rules": [
+            {
+              "condition": "0.0天<持有期限<7天",
+              "rate": 1.5
+            },
+            {
+              "condition": "7天<=持有期限",
+              "rate": 0.0
+            }
+          ],
+          "mgmt_fee": 0.36,
+          "custody_fee": 0.2,
+          "fee": "",
+          "first_buy_rate": 0.0,
+          "sale_service_fee": 0.2,
+          "sell_status": "封闭期",
+          "buy_min": 0.0,
+          "free_hold_days": 7,
+          "error": "'data'"
+        }
+      ],
+      "category": "sp500",
+      "etf_target": null,
+      "display_name": "天弘标普500T",
+      "company_display": "天弘",
+      "series_name": "标普500T",
+      "series_id": "天弘__标普500T__sp500",
+      "company": "天弘",
+      "default_share_code": "031530",
+      "series_scale": 0
     }
   ],
   "total_scale": 178.25

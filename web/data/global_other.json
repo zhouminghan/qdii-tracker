@@ -1,7 +1,7 @@
 {
   "category": "global_other",
   "label": "板块5 · 全球/其他 QDII（场外）",
-  "series_count": 20,
+  "series_count": 28,
   "series": [
     {
       "series_id": "华夏__全球股票__global_other",
@@ -19,7 +19,7 @@
           "currency": "人民币",
           "fund_type": "QDII-普通股票",
           "nav": 1.1894,
-          "nav_cum": 1.3047,
+          "nav_cum": 1.1894,
           "nav_date": "2026-12-01",
           "daily_change": 1.1,
           "chg_1m": -5.12,
@@ -283,7 +283,7 @@
           "currency": "人民币",
           "fund_type": "QDII-普通股票",
           "nav": 2.1352,
-          "nav_cum": 2.178,
+          "nav_cum": 2.1352,
           "nav_date": "2026-12-02",
           "daily_change": 0.04,
           "chg_1m": -0.78,
@@ -433,7 +433,7 @@
           "currency": "人民币",
           "fund_type": "QDII-普通股票",
           "nav": 2.1131,
-          "nav_cum": 2.1562,
+          "nav_cum": 2.1131,
           "nav_date": "2026-12-02",
           "daily_change": 0.04,
           "chg_1m": -0.81,
@@ -576,7 +576,7 @@
           "currency": "人民币",
           "fund_type": "QDII-普通股票",
           "nav": 1.4758,
-          "nav_cum": 1.5529,
+          "nav_cum": 1.4758,
           "nav_date": "2026-12-01",
           "daily_change": 1.14,
           "chg_1m": -3.91,
@@ -678,7 +678,7 @@
           "currency": "人民币",
           "fund_type": "QDII-普通股票",
           "nav": 1.4491,
-          "nav_cum": 1.5252,
+          "nav_cum": 1.4491,
           "nav_date": "2026-12-01",
           "daily_change": 1.14,
           "chg_1m": -3.92,
@@ -862,7 +862,7 @@
           "currency": "人民币",
           "fund_type": "QDII-普通股票",
           "nav": 1.4503,
-          "nav_cum": 1.3228,
+          "nav_cum": 1.4787,
           "nav_date": "2026-12-01",
           "daily_change": -0.92,
           "chg_1m": 11.84,
@@ -992,6 +992,7 @@
           "currency": "人民币",
           "fund_type": "QDII-普通股票",
           "nav": 1.4457,
+          "nav_cum": 1.4457,
           "nav_date": "2026-12-01",
           "daily_change": -0.91,
           "chg_1m": 11.81,
@@ -1086,7 +1087,7 @@
           "scale": 15.59,
           "scale_raw": "15.59亿",
           "established": "2019-01-29",
-          "manager": "IKEDA KAE 俞瑾",
+          "manager": "IKEDA KAE",
           "fund_company": "浦银基金管理有限公司",
           "fund_type_xq": "QDII-股票",
           "full_name": "浦银全球智能科技股票型证券投资基金(QDII)",
@@ -1181,7 +1182,7 @@
           "scale": 31.56,
           "scale_raw": "31.56亿",
           "established": "2021-11-03",
-          "manager": "IKEDA KAE 俞瑾",
+          "manager": "IKEDA KAE",
           "fund_company": "浦银基金管理有限公司",
           "fund_type_xq": "QDII-股票",
           "full_name": "浦银全球智能科技股票型证券投资基金(QDII)",
@@ -1426,7 +1427,7 @@
           "currency": "人民币",
           "fund_type": "QDII-FOF",
           "nav": 1.0512,
-          "nav_cum": 1.0508,
+          "nav_cum": 1.0512,
           "nav_date": "2026-12-01",
           "daily_change": -0.05,
           "chg_1m": 0.0,
@@ -1538,7 +1539,7 @@
           "currency": "人民币",
           "fund_type": "QDII-FOF",
           "nav": 1.0392,
-          "nav_cum": 1.0391,
+          "nav_cum": 1.0392,
           "nav_date": "2026-12-01",
           "daily_change": -0.05,
           "chg_1m": -0.04,
@@ -1640,9 +1641,9 @@
           "share_class": "FOF",
           "currency": "美元",
           "fund_type": "QDII-FOF",
-          "nav": 0.1568,
-          "nav_date": "2026-11-30",
-          "daily_change": 0.0,
+          "nav": 0.1567,
+          "nav_date": "2026-12-01",
+          "daily_change": -0.06,
           "chg_1m": 0.13,
           "chg_3m": 0.19,
           "chg_6m": 0.71,
@@ -1719,9 +1720,9 @@
           "share_class": "FOF",
           "currency": "美元",
           "fund_type": "QDII-FOF",
-          "nav": 0.1568,
-          "nav_date": "2026-11-30",
-          "daily_change": 0.0,
+          "nav": 0.1567,
+          "nav_date": "2026-12-01",
+          "daily_change": -0.06,
           "chg_1m": 0.13,
           "chg_3m": 0.19,
           "chg_6m": 0.71,
@@ -1805,7 +1806,7 @@
           "currency": "人民币",
           "fund_type": "QDII-混合债",
           "nav": 1.0235,
-          "nav_cum": 1.0552,
+          "nav_cum": 1.0235,
           "nav_date": "2026-12-01",
           "daily_change": 0.1,
           "chg_1m": -1.34,
@@ -1915,7 +1916,7 @@
           "currency": "人民币",
           "fund_type": "QDII-混合债",
           "nav": 1.0108,
-          "nav_cum": 1.0426,
+          "nav_cum": 1.0108,
           "nav_date": "2026-12-01",
           "daily_change": 0.09,
           "chg_1m": -1.39,
@@ -2181,7 +2182,7 @@
           "currency": "人民币",
           "fund_type": "QDII-混合平衡",
           "nav": 1.7981,
-          "nav_cum": 1.8398,
+          "nav_cum": 1.7981,
           "nav_date": "2026-12-01",
           "daily_change": 0.41,
           "chg_1m": -1.61,
@@ -2281,7 +2282,7 @@
           "currency": "人民币",
           "fund_type": "QDII-混合平衡",
           "nav": 1.793,
-          "nav_cum": 1.8351,
+          "nav_cum": 1.793,
           "nav_date": "2026-12-01",
           "daily_change": 0.41,
           "chg_1m": -1.63,
@@ -2360,9 +2361,9 @@
           "share_class": "FOF",
           "currency": "美元",
           "fund_type": "QDII-混合平衡",
-          "nav": 0.2669,
-          "nav_date": "2026-11-30",
-          "daily_change": 0.91,
+          "nav": 0.2681,
+          "nav_date": "2026-12-01",
+          "daily_change": 0.45,
           "chg_1m": -1.95,
           "chg_3m": -3.92,
           "chg_6m": -3.58,
@@ -2440,9 +2441,9 @@
           "share_class": "FOF",
           "currency": "美元",
           "fund_type": "QDII-混合平衡",
-          "nav": 0.2669,
-          "nav_date": "2026-11-30",
-          "daily_change": 0.91,
+          "nav": 0.2681,
+          "nav_date": "2026-12-01",
+          "daily_change": 0.45,
           "chg_1m": -1.95,
           "chg_3m": -3.92,
           "chg_6m": -3.58,
@@ -2867,7 +2868,7 @@
           "currency": "人民币",
           "fund_type": "QDII-FOF",
           "nav": 1.0317,
-          "nav_cum": 1.0928,
+          "nav_cum": 1.0317,
           "nav_date": "2026-12-01",
           "daily_change": 0.77,
           "chg_1m": -3.18,
@@ -2991,7 +2992,7 @@
           "currency": "人民币",
           "fund_type": "QDII-FOF",
           "nav": 1.0449,
-          "nav_cum": 1.1064,
+          "nav_cum": 1.0449,
           "nav_date": "2026-12-01",
           "daily_change": 0.77,
           "chg_1m": -3.15,
@@ -3145,7 +3146,7 @@
           "currency": "人民币",
           "fund_type": "QDII-普通股票",
           "nav": 1.985,
-          "nav_cum": 2.016,
+          "nav_cum": 1.985,
           "nav_date": "2026-12-01",
           "daily_change": -0.5,
           "chg_1m": -0.05,
@@ -3441,7 +3442,7 @@
           "currency": "人民币",
           "fund_type": "QDII-普通股票",
           "nav": 0.9197,
-          "nav_cum": 1.1201,
+          "nav_cum": 1.0607,
           "nav_date": "2026-12-01",
           "daily_change": 0.49,
           "chg_1m": -4.52,
@@ -3534,7 +3535,7 @@
           "currency": "人民币",
           "fund_type": "QDII-普通股票",
           "nav": 0.9274,
-          "nav_cum": 1.1278,
+          "nav_cum": 1.0684,
           "nav_date": "2026-12-01",
           "daily_change": 0.5,
           "chg_1m": -4.48,
@@ -3728,11 +3729,11 @@
           "chg_1m": -1.82,
           "chg_3m": -17.1,
           "chg_6m": -24.68,
-          "chg_ytd": -1.57,
+          "chg_ytd": -1.54,
           "chg_1y": 0.11,
-          "chg_2y": 32.26,
-          "chg_3y": 57.5,
-          "chg_since_inception": 80.34,
+          "chg_2y": 40.74,
+          "chg_3y": 69.64,
+          "chg_since_inception": 76.6,
           "scale": 3.68,
           "scale_raw": "3.68亿",
           "established": "2023-03-24",
@@ -3931,7 +3932,7 @@
           "sale_service_fee": 0.0,
           "sell_status": "开放赎回",
           "buy_min": 10.0,
-          "chg_1w": 8.6,
+          "chg_1w": 12.71,
           "free_hold_days": 365,
           "max_sell_rate": 1.5
         },
@@ -3942,7 +3943,7 @@
           "currency": "人民币",
           "fund_type": "QDII-普通股票",
           "nav": 1.7354,
-          "nav_cum": 1.8993,
+          "nav_cum": 1.7354,
           "nav_date": "2026-12-01",
           "daily_change": 3.35,
           "chg_1m": -1.87,
@@ -4162,7 +4163,7 @@
           "currency": "人民币",
           "fund_type": "QDII-混合灵活",
           "nav": 1.2027,
-          "nav_cum": 1.2725,
+          "nav_cum": 1.2027,
           "nav_date": "2026-12-01",
           "daily_change": -0.13,
           "chg_1m": -4.03,
@@ -4269,7 +4270,7 @@
           "currency": "人民币",
           "fund_type": "QDII-混合灵活",
           "nav": 1.1937,
-          "nav_cum": 1.2635,
+          "nav_cum": 1.1937,
           "nav_date": "2026-12-01",
           "daily_change": -0.13,
           "chg_1m": -4.07,
@@ -4614,7 +4615,7 @@
           "currency": "人民币",
           "fund_type": "QDII-混合偏股",
           "nav": 1.4242,
-          "nav_cum": 1.5642,
+          "nav_cum": 1.4242,
           "nav_date": "2026-12-01",
           "daily_change": 1.23,
           "chg_1m": -8.35,
@@ -4721,7 +4722,7 @@
           "currency": "人民币",
           "fund_type": "QDII-混合偏股",
           "nav": 1.4312,
-          "nav_cum": 1.5726,
+          "nav_cum": 1.4312,
           "nav_date": "2026-12-01",
           "daily_change": 1.23,
           "chg_1m": -8.39,
@@ -4829,7 +4830,7 @@
           "currency": "人民币",
           "fund_type": "QDII-普通股票",
           "nav": 1.445,
-          "nav_cum": 1.5292,
+          "nav_cum": 1.445,
           "nav_date": "2026-12-01",
           "daily_change": 0.06,
           "chg_1m": -4.08,
@@ -5028,7 +5029,7 @@
           "currency": "人民币",
           "fund_type": "QDII-混合平衡",
           "nav": 1.6,
-          "nav_cum": 1.6343,
+          "nav_cum": 1.6,
           "nav_date": "2026-12-01",
           "daily_change": 0.19,
           "chg_1m": -1.28,
@@ -5139,7 +5140,7 @@
           "currency": "人民币",
           "fund_type": "QDII-混合平衡",
           "nav": 1.5478,
-          "nav_cum": 1.5815,
+          "nav_cum": 1.5478,
           "nav_date": "2026-12-01",
           "daily_change": 0.19,
           "chg_1m": -1.31,
@@ -5413,7 +5414,7 @@
           "currency": "人民币",
           "fund_type": "QDII-普通股票",
           "nav": 0.8076,
-          "nav_cum": 0.8321,
+          "nav_cum": 0.8076,
           "nav_date": "2026-12-01",
           "daily_change": -0.12,
           "chg_1m": -1.99,
@@ -5524,7 +5525,7 @@
           "currency": "人民币",
           "fund_type": "QDII-普通股票",
           "nav": 0.7922,
-          "nav_cum": 0.8166,
+          "nav_cum": 0.7922,
           "nav_date": "2026-12-01",
           "daily_change": -0.13,
           "chg_1m": -2.04,
@@ -5705,7 +5706,7 @@
           "currency": "人民币",
           "fund_type": "QDII-混合偏股",
           "nav": 1.1312,
-          "nav_cum": 1.2089,
+          "nav_cum": 1.1312,
           "nav_date": "2026-12-01",
           "daily_change": 0.17,
           "chg_1m": -4.66,
@@ -5921,6 +5922,438 @@
       ],
       "default_share_code": "019075",
       "series_scale": 0.319359
+    },
+    {
+      "shares": [
+        {
+          "code": "030472",
+          "name": "摩根全球天然资源混合(QDII)T",
+          "share_class": "默认",
+          "currency": "人民币",
+          "fund_type": "",
+          "scale": null,
+          "scale_raw": "",
+          "established": "2026-11-30",
+          "manager": "张军",
+          "buy_status": "",
+          "daily_limit": 0.0,
+          "buy_rules": [
+            {
+              "condition": "---",
+              "rate": 0.0
+            }
+          ],
+          "sell_rules": [
+            {
+              "condition": "0.0天<持有期限<7天",
+              "rate": 1.5
+            },
+            {
+              "condition": "7天<=持有期限<30天",
+              "rate": 1.0
+            },
+            {
+              "condition": "30天<=持有期限<180天",
+              "rate": 0.5
+            },
+            {
+              "condition": "180天<=持有期限",
+              "rate": 0.0
+            }
+          ],
+          "mgmt_fee": 0.72,
+          "custody_fee": 0.2,
+          "fee": "",
+          "first_buy_rate": 0.0,
+          "sell_status": "",
+          "buy_min": 0.0,
+          "free_hold_days": 180,
+          "error": "'data'"
+        }
+      ],
+      "category": "global_other",
+      "etf_target": null,
+      "display_name": "摩根全球天然资源混合T",
+      "company_display": "摩根",
+      "series_name": "全球天然资源混合T",
+      "series_id": "摩根__全球天然资源混合T__global_other",
+      "company": "摩根",
+      "default_share_code": "030472",
+      "series_scale": 0
+    },
+    {
+      "shares": [
+        {
+          "code": "030545",
+          "name": "易方达全球优质企业混合(QDII)T(人民币份额)",
+          "share_class": "默认",
+          "currency": "人民币",
+          "fund_type": "",
+          "scale": null,
+          "scale_raw": "",
+          "established": "2026-11-30",
+          "manager": "李剑锋",
+          "buy_status": "",
+          "daily_limit": 0.0,
+          "buy_rules": [
+            {
+              "condition": "---",
+              "rate": 0.0
+            }
+          ],
+          "sell_rules": [],
+          "mgmt_fee": 0.72,
+          "custody_fee": 0.2,
+          "fee": "",
+          "first_buy_rate": 0.0,
+          "sale_service_fee": 0.0,
+          "sell_status": "",
+          "buy_min": 0.0,
+          "error": "'data'"
+        }
+      ],
+      "category": "global_other",
+      "etf_target": null,
+      "display_name": "易方达全球优质企业混合T",
+      "company_display": "易方达",
+      "series_name": "全球优质企业混合T",
+      "series_id": "易方达__全球优质企业混合T__global_other",
+      "company": "易方达",
+      "default_share_code": "030545",
+      "series_scale": 0
+    },
+    {
+      "shares": [
+        {
+          "code": "030705",
+          "name": "广发全球稳健配置混合(QDII)人民币T",
+          "share_class": "默认",
+          "currency": "人民币",
+          "fund_type": "",
+          "scale": null,
+          "scale_raw": "",
+          "established": "2026-11-30",
+          "manager": "李耀柱",
+          "buy_status": "",
+          "daily_limit": 0.0,
+          "buy_rules": [
+            {
+              "condition": "---",
+              "rate": 0.0
+            }
+          ],
+          "sell_rules": [],
+          "mgmt_fee": 0.72,
+          "custody_fee": 0.2,
+          "fee": "",
+          "first_buy_rate": 0.0,
+          "sell_status": "",
+          "buy_min": 0.0,
+          "error": "'data'"
+        }
+      ],
+      "category": "global_other",
+      "etf_target": null,
+      "display_name": "广发全球稳健配置混合T",
+      "company_display": "广发",
+      "series_name": "全球稳健配置混合T",
+      "series_id": "广发__全球稳健配置混合T__global_other",
+      "company": "广发",
+      "default_share_code": "030705",
+      "series_scale": 0
+    },
+    {
+      "shares": [
+        {
+          "code": "030824",
+          "name": "南方全球精选配置股票(QDII-FOF)T(人民币)",
+          "share_class": "FOF",
+          "currency": "人民币",
+          "fund_type": "",
+          "scale": null,
+          "scale_raw": "",
+          "established": "2026-11-30",
+          "manager": "张其思",
+          "buy_status": "",
+          "daily_limit": 0.0,
+          "buy_rules": [
+            {
+              "condition": "---",
+              "rate": 0.0
+            }
+          ],
+          "sell_rules": [
+            {
+              "condition": "0.0天<持有期限<7天",
+              "rate": 1.5
+            },
+            {
+              "condition": "7天<=持有期限<30天",
+              "rate": 1.0
+            },
+            {
+              "condition": "30天<=持有期限<180天",
+              "rate": 0.5
+            },
+            {
+              "condition": "180天<=持有期限",
+              "rate": 0.0
+            }
+          ],
+          "mgmt_fee": 0.72,
+          "custody_fee": 0.4,
+          "fee": "",
+          "first_buy_rate": 0.0,
+          "sale_service_fee": 0.4,
+          "sell_status": "",
+          "buy_min": 0.0,
+          "free_hold_days": 180,
+          "error": "'data'"
+        }
+      ],
+      "category": "global_other",
+      "etf_target": null,
+      "display_name": "南方全球精选配置股票T",
+      "company_display": "南方",
+      "series_name": "全球精选配置股票T",
+      "series_id": "南方__全球精选配置股票T__global_other",
+      "company": "南方",
+      "default_share_code": "030824",
+      "series_scale": 0
+    },
+    {
+      "shares": [
+        {
+          "code": "031181",
+          "name": "浦银全球智能科技(QDII)T",
+          "share_class": "默认",
+          "currency": "人民币",
+          "fund_type": "",
+          "scale": null,
+          "scale_raw": "",
+          "established": "2026-11-30",
+          "manager": "IKEDA KAE",
+          "buy_status": "",
+          "daily_limit": 0.0,
+          "buy_rules": [
+            {
+              "condition": "---",
+              "rate": 0.0
+            }
+          ],
+          "sell_rules": [
+            {
+              "condition": "0.0天<持有期限<7天",
+              "rate": 1.5
+            },
+            {
+              "condition": "7天<=持有期限<30天",
+              "rate": 1.0
+            },
+            {
+              "condition": "30天<=持有期限<180天",
+              "rate": 0.5
+            },
+            {
+              "condition": "180天<=持有期限",
+              "rate": 0.0
+            }
+          ],
+          "mgmt_fee": 0.72,
+          "custody_fee": 0.4,
+          "fee": "",
+          "first_buy_rate": 0.0,
+          "sell_status": "",
+          "buy_min": 0.0,
+          "free_hold_days": 180,
+          "error": "'data'"
+        }
+      ],
+      "category": "global_other",
+      "etf_target": null,
+      "display_name": "浦银全球智能科技T",
+      "company_display": "浦银安盛",
+      "series_name": "全球智能科技T",
+      "series_id": "浦银安盛__全球智能科技T__global_other",
+      "company": "浦银安盛",
+      "default_share_code": "031181",
+      "series_scale": 0
+    },
+    {
+      "shares": [
+        {
+          "code": "031567",
+          "name": "创金合信全球芯片产业股票发起(QDII)T",
+          "share_class": "默认",
+          "currency": "人民币",
+          "fund_type": "",
+          "nav": 1.766,
+          "nav_date": "2026-12-01",
+          "daily_change": 3.35,
+          "chg_ytd": 3.35,
+          "chg_since_inception": 3.35,
+          "scale": null,
+          "scale_raw": "",
+          "established": "2026-11-30",
+          "manager": "刘扬",
+          "buy_status": "封闭期",
+          "daily_limit": null,
+          "buy_status_history": [
+            {
+              "date": "2026-12-02",
+              "buy_status": "封闭期",
+              "daily_limit": null
+            }
+          ],
+          "buy_rules": [
+            {
+              "condition": "---",
+              "rate": 0.0
+            }
+          ],
+          "sell_rules": [
+            {
+              "condition": "0.0天<持有期限<7天",
+              "rate": 1.5
+            },
+            {
+              "condition": "7天<=持有期限<30天",
+              "rate": 1.0
+            },
+            {
+              "condition": "30天<=持有期限<180天",
+              "rate": 0.5
+            },
+            {
+              "condition": "180天<=持有期限",
+              "rate": 0.0
+            }
+          ],
+          "mgmt_fee": 0.72,
+          "custody_fee": 0.4,
+          "fee": "",
+          "first_buy_rate": 0.0,
+          "sell_status": "封闭期",
+          "buy_min": 0.0,
+          "free_hold_days": 180,
+          "error": "'data'"
+        }
+      ],
+      "category": "global_other",
+      "etf_target": null,
+      "display_name": "创金合信全球芯片产业股票T",
+      "company_display": "创金合信",
+      "series_name": "全球芯片产业股票T",
+      "series_id": "创金合信__全球芯片产业股票T__global_other",
+      "company": "创金合信",
+      "default_share_code": "031567",
+      "series_scale": 0
+    },
+    {
+      "shares": [
+        {
+          "code": "032151",
+          "name": "招商普盛全球配置(QDII)人民币T",
+          "share_class": "默认",
+          "currency": "人民币",
+          "fund_type": "QDII-混合灵活",
+          "scale": null,
+          "scale_raw": "",
+          "established": "2026-11-30",
+          "manager": "范刚强",
+          "buy_status": "暂停申购",
+          "daily_limit": null,
+          "buy_status_history": [
+            {
+              "date": "2026-12-02",
+              "buy_status": "暂停申购",
+              "daily_limit": null
+            }
+          ],
+          "buy_rules": [
+            {
+              "condition": "---",
+              "rate": 0.0
+            }
+          ],
+          "sell_rules": [
+            {
+              "condition": "0.0天<持有期限<7天",
+              "rate": 1.5
+            },
+            {
+              "condition": "7天<=持有期限<30天",
+              "rate": 1.0
+            },
+            {
+              "condition": "30天<=持有期限<180天",
+              "rate": 0.5
+            },
+            {
+              "condition": "180天<=持有期限",
+              "rate": 0.0
+            }
+          ],
+          "mgmt_fee": 0.72,
+          "custody_fee": 0.2,
+          "fee": "",
+          "first_buy_rate": 0.0,
+          "sell_status": "暂停赎回",
+          "buy_min": 0.0,
+          "free_hold_days": 180,
+          "error": "'data'"
+        }
+      ],
+      "category": "global_other",
+      "etf_target": null,
+      "display_name": "招商普盛全球配置T",
+      "company_display": "招商",
+      "series_name": "普盛全球配置T",
+      "series_id": "招商__普盛全球配置T__global_other",
+      "company": "招商",
+      "default_share_code": "032151",
+      "series_scale": 0
+    },
+    {
+      "shares": [
+        {
+          "code": "032372",
+          "name": "中银全球策略(QDII-FOF)T",
+          "share_class": "FOF",
+          "currency": "人民币",
+          "fund_type": "",
+          "scale": null,
+          "scale_raw": "",
+          "established": "2026-12-11",
+          "manager": "每份累计0.00元（0次）",
+          "buy_status": "",
+          "daily_limit": 0.0,
+          "buy_rules": [
+            {
+              "condition": "---",
+              "rate": 0.0
+            }
+          ],
+          "sell_rules": [],
+          "mgmt_fee": 0.72,
+          "custody_fee": 0.4,
+          "fee": "",
+          "first_buy_rate": 0.0,
+          "sale_service_fee": 0.4,
+          "sell_status": "",
+          "buy_min": 0.0,
+          "error": "'data'"
+        }
+      ],
+      "category": "global_other",
+      "etf_target": null,
+      "display_name": "中银全球策略T",
+      "company_display": "中银",
+      "series_name": "全球策略T",
+      "series_id": "中银__全球策略T__global_other",
+      "company": "中银",
+      "default_share_code": "032372",
+      "series_scale": 0
     }
   ],
   "total_scale": 179.74
