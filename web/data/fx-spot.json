@@ -1,52 +1,52 @@
 {
-  "generated_at": "2026-12-04T00:34:21.139709+08:00",
+  "generated_at": "2026-12-04T02:30:31.122120+08:00",
   "schema_version": 1,
   "source": "新浪财经外汇",
   "as_of": "2026-12-04",
   "items": {
     "fxUSDCNY": {
-      "price": 6.66,
-      "change": 0.0,
-      "change_pct": 0.0,
+      "price": 6.6618,
+      "change": 0.0018,
+      "change_pct": 0.027,
       "as_of": "2026-12-04",
       "source": "新浪财经 fx_susdcny",
-      "source_updated_at": "2026-12-04T00:32:00+08:00",
+      "source_updated_at": "2026-12-04T02:30:00+08:00",
       "derived": false
     },
     "usdcnh": {
-      "price": 6.6616,
-      "change": -0.0016,
-      "change_pct": -0.02,
+      "price": 6.6612,
+      "change": -0.002,
+      "change_pct": -0.03,
       "as_of": "2026-12-04",
       "source": "新浪财经 fx_susdcnh",
-      "source_updated_at": "2026-12-04T00:34:15+08:00",
+      "source_updated_at": "2026-12-04T02:30:24+08:00",
       "derived": false
     },
     "fxUSDJPY": {
-      "price": 160.92,
-      "change": 0.1,
-      "change_pct": 0.06,
+      "price": 160.8,
+      "change": -0.02,
+      "change_pct": -0.01,
       "as_of": "2026-12-04",
       "source": "新浪财经 fx_susdjpy",
-      "source_updated_at": "2026-12-04T00:34:15+08:00",
+      "source_updated_at": "2026-12-04T02:30:24+08:00",
       "derived": false
     },
     "fxUSDHKD": {
-      "price": 7.8337,
-      "change": -0.0009,
+      "price": 7.8338,
+      "change": -0.0008,
       "change_pct": -0.01,
       "as_of": "2026-12-04",
       "source": "新浪财经 fx_susdhkd",
-      "source_updated_at": "2026-12-04T00:34:04+08:00",
+      "source_updated_at": "2026-12-04T02:30:20+08:00",
       "derived": false
     },
     "fxCNYHKD": {
-      "price": 1.17617,
-      "change": 0.00012,
-      "change_pct": 0.01,
+      "price": 1.17625,
+      "change": 0.0002,
+      "change_pct": 0.02,
       "as_of": "2026-12-04",
       "source": "新浪财经 fx_scnyhkd",
-      "source_updated_at": "2026-12-04T00:34:04+08:00",
+      "source_updated_at": "2026-12-04T02:30:20+08:00",
       "derived": false
     }
   }
