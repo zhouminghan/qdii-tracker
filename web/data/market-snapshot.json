@@ -1,97 +1,97 @@
 {
-  "generated_at": "2026-12-05T05:49:54.955531+08:00",
+  "generated_at": "2026-12-05T07:27:31.444056+08:00",
   "schema_version": 1,
   "source": "local data files (offline close snapshot)",
   "market_indices": {
-    "as_of": "2026-12-04",
+    "as_of": "2026-12-07",
     "items": {
       "100.DJIA": {
-        "price": 51075.15,
-        "change": -303.93,
-        "change_pct": -0.591544,
-        "as_of": "2026-12-03",
-        "source_updated_at": "2026-12-04T02:25:46.345649+08:00",
+        "price": 50760.79,
+        "change": -314.36,
+        "change_pct": -0.615485,
+        "as_of": "2026-12-04",
+        "source_updated_at": "2026-12-05T07:28:34.542510+08:00",
         "source": "index-kline/100.DJIA.json",
         "derived": false
       },
       "100.SPX": {
-        "price": 7401.62,
-        "change": -11.76,
-        "change_pct": -0.158632,
-        "as_of": "2026-12-03",
-        "source_updated_at": "2026-12-04T02:25:47.335120+08:00",
+        "price": 7297.07,
+        "change": -104.55,
+        "change_pct": -1.412529,
+        "as_of": "2026-12-04",
+        "source_updated_at": "2026-12-05T07:28:35.156281+08:00",
         "source": "index-kline/100.SPX.json",
         "derived": false
       },
       "100.NDX": {
-        "price": 24773.41,
-        "change": 109.81,
-        "change_pct": 0.445231,
-        "as_of": "2026-12-03",
-        "source_updated_at": "2026-12-04T02:25:48.309577+08:00",
+        "price": 24186.78,
+        "change": -586.63,
+        "change_pct": -2.367982,
+        "as_of": "2026-12-04",
+        "source_updated_at": "2026-12-05T07:28:35.770680+08:00",
         "source": "index-kline/100.NDX.json",
         "derived": false
       },
       "100.NDX100": {
-        "price": 27628.96,
-        "change": 261.4,
-        "change_pct": 0.955145,
-        "as_of": "2026-12-03",
-        "source_updated_at": "2026-12-04T02:25:49.354110+08:00",
+        "price": 26895.39,
+        "change": -733.57,
+        "change_pct": -2.655076,
+        "as_of": "2026-12-04",
+        "source_updated_at": "2026-12-05T07:28:36.393894+08:00",
         "source": "index-kline/100.NDX100.json",
         "derived": false
       },
       "251.SOX": {
-        "price": 9961.54,
-        "change": 308.34,
-        "change_pct": 3.194174,
-        "as_of": "2026-12-03",
-        "source_updated_at": "2026-12-04T02:25:50.360598+08:00",
+        "price": 9362.48,
+        "change": -599.06,
+        "change_pct": -6.013729,
+        "as_of": "2026-12-04",
+        "source_updated_at": "2026-12-05T07:28:36.989520+08:00",
         "source": "index-kline/251.SOX.json",
         "derived": false
       },
       "sh000001": {
-        "price": 3664.02,
-        "change": -3.74,
-        "change_pct": -0.10197,
-        "as_of": "2026-12-03",
-        "source_updated_at": "2026-12-04T02:25:51.398986+08:00",
+        "price": 3618.69,
+        "change": -45.33,
+        "change_pct": -1.237166,
+        "as_of": "2026-12-04",
+        "source_updated_at": "2026-12-05T07:28:37.578907+08:00",
         "source": "index-kline/sh000001.json",
         "derived": false
       },
       "sh000300": {
-        "price": 4059.93,
-        "change": -16.16,
-        "change_pct": -0.396458,
-        "as_of": "2026-12-03",
-        "source_updated_at": "2026-12-04T02:25:52.373910+08:00",
+        "price": 4005.79,
+        "change": -54.14,
+        "change_pct": -1.333521,
+        "as_of": "2026-12-04",
+        "source_updated_at": "2026-12-05T07:28:38.180147+08:00",
         "source": "index-kline/sh000300.json",
         "derived": false
       },
       "sh000688": {
-        "price": 1383.2,
-        "change": -14.54,
-        "change_pct": -1.040251,
-        "as_of": "2026-12-03",
-        "source_updated_at": "2026-12-04T02:25:53.424879+08:00",
+        "price": 1361.08,
+        "change": -22.12,
+        "change_pct": -1.59919,
+        "as_of": "2026-12-04",
+        "source_updated_at": "2026-12-05T07:28:38.798312+08:00",
         "source": "index-kline/sh000688.json",
         "derived": false
       },
       "100.HSI": {
-        "price": 22536.62,
-        "change": -126.73,
-        "change_pct": -0.559185,
-        "as_of": "2026-12-03",
-        "source_updated_at": "2026-12-04T02:25:55.353340+08:00",
+        "price": 22272.52,
+        "change": -264.1,
+        "change_pct": -1.17187,
+        "as_of": "2026-12-04",
+        "source_updated_at": "2026-12-05T07:28:39.964283+08:00",
         "source": "index-kline/100.HSI.json",
         "derived": false
       },
       "124.HSTECH": {
-        "price": 3517.81,
-        "change": -22.54,
-        "change_pct": -0.63666,
-        "as_of": "2026-12-03",
-        "source_updated_at": "2026-12-04T02:25:56.369111+08:00",
+        "price": 3469.14,
+        "change": -48.67,
+        "change_pct": -1.383531,
+        "as_of": "2026-12-04",
+        "source_updated_at": "2026-12-05T07:28:40.538382+08:00",
         "source": "index-kline/124.HSTECH.json",
         "derived": false
       },
@@ -105,20 +105,20 @@
         "derived": false
       },
       "100.KS11": {
-        "price": 5518.27,
-        "change": 169.41,
-        "change_pct": 3.167217,
-        "as_of": "2026-12-03",
-        "source_updated_at": "2026-12-04T02:25:57.336632+08:00",
+        "price": 5241.55,
+        "change": -276.72,
+        "change_pct": -5.014615,
+        "as_of": "2026-12-04",
+        "source_updated_at": "2026-12-05T07:28:41.136349+08:00",
         "source": "index-kline/100.KS11.json",
         "derived": false
       },
       "au9999": {
-        "price": 801.15,
-        "change": 23.09,
-        "change_pct": 2.967637,
-        "as_of": "2026-12-04",
-        "source_updated_at": "2026-12-04T02:25:58.269074+08:00",
+        "price": 806.32,
+        "change": 5.17,
+        "change_pct": 0.645322,
+        "as_of": "2026-12-07",
+        "source_updated_at": "2026-12-05T07:28:41.754507+08:00",
         "source": "index-kline/au9999.json",
         "derived": false
       }
@@ -196,18 +196,18 @@
     "as_of": "2026-12-05",
     "items": {
       "usdcnh": {
-        "price": 6.6668,
-        "change": 0.0073,
-        "change_pct": 0.11,
+        "price": 6.665,
+        "change": 0.0055,
+        "change_pct": 0.08,
         "as_of": "2026-12-05",
-        "source_updated_at": "2026-12-05T05:57:02+08:00",
+        "source_updated_at": "2026-12-05T06:00:00+08:00",
         "source": "新浪财经 fx_susdcnh",
         "derived": false
       },
       "fxUSDCNY": {
         "price": 6.665,
-        "change": 0.0012,
-        "change_pct": 0.018,
+        "change": 0.0,
+        "change_pct": 0.0,
         "as_of": "2026-12-05",
         "source_updated_at": "2026-12-05T03:00:00+08:00",
         "source": "新浪财经 fx_susdcny",
@@ -218,33 +218,33 @@
         "change": -0.17,
         "change_pct": -0.11,
         "as_of": "2026-12-05",
-        "source_updated_at": "2026-12-05T05:56:51+08:00",
+        "source_updated_at": "2026-12-05T05:59:54+08:00",
         "source": "新浪财经 fx_susdjpy",
         "derived": false
       },
       "fxCNYHKD": {
-        "price": 1.17439,
-        "change": -0.00172,
-        "change_pct": -0.15,
+        "price": 1.17441,
+        "change": 0.0,
+        "change_pct": 0.0,
         "as_of": "2026-12-05",
-        "source_updated_at": "2026-12-05T05:57:01+08:00",
+        "source_updated_at": "2026-12-05T06:59:38+08:00",
         "source": "新浪财经 fx_scnyhkd",
         "derived": false
       },
       "fxUSDHKD": {
-        "price": 7.8343,
-        "change": 0.0006,
+        "price": 7.8346,
+        "change": 0.0009,
         "change_pct": 0.01,
         "as_of": "2026-12-05",
-        "source_updated_at": "2026-12-05T05:57:01+08:00",
+        "source_updated_at": "2026-12-05T06:59:37+08:00",
         "source": "新浪财经 fx_susdhkd",
         "derived": false
       },
       "fxCNYJPY": {
-        "price": 24.141896,
-        "change": 0.00218,
-        "change_pct": 0.009031,
-        "as_of": "2026-12-03",
+        "price": 24.108064,
+        "change": -0.033832,
+        "change_pct": -0.140138,
+        "as_of": "2026-12-04",
         "source_updated_at": null,
         "source": "derived:fxUSDJPY/fxUSDCNY",
         "derived": true,
@@ -266,10 +266,10 @@
         ]
       },
       "cnyusd": {
-        "price": 0.150123,
-        "change": 5.2e-05,
-        "change_pct": 0.034528,
-        "as_of": "2026-12-03",
+        "price": 0.150006,
+        "change": -0.000117,
+        "change_pct": -0.078003,
+        "as_of": "2026-12-04",
         "source_updated_at": null,
         "source": "derived:1/fxUSDCNY",
         "derived": true,
@@ -322,35 +322,35 @@
       "derived": false
     },
     "usdcnh": {
-      "price": 6.6668,
-      "change": 0.0073,
-      "change_pct": 0.11,
+      "price": 6.665,
+      "change": 0.0055,
+      "change_pct": 0.08,
       "as_of": "2026-12-05",
-      "source_updated_at": "2026-12-05T05:57:02+08:00",
+      "source_updated_at": "2026-12-05T06:00:00+08:00",
       "source": "新浪财经 fx_susdcnh",
       "derived": false
     },
     "converted_cny_per_gram": {
-      "value": 813.413009,
+      "value": 813.193392,
       "as_of": "2026-12-05",
       "source": "derived:XAU*USDCNH",
       "derived": true
     },
     "premium_cny": {
-      "value": -30.923009,
+      "value": -30.703392,
       "as_of": "2026-12-05",
       "source": "computed:au9999-converted",
       "derived": true
     },
     "premium_pct": {
-      "value": -3.801637,
+      "value": -3.775657,
       "as_of": "2026-12-05",
       "source": "computed:(au9999-converted)/converted",
       "derived": true
     }
   },
   "brand_gold": {
-    "generated_at": "2026-12-05T05:57:09.440315+08:00",
+    "generated_at": "2026-12-05T07:29:48.486058+08:00",
     "as_of": "2026-12-05",
     "source": "证券之星",
     "brands": [
@@ -468,7 +468,7 @@
     "as_of": "2026-12-04"
   },
   "temperature": {
-    "generated_at": "2026-12-05T05:56:53.879541+08:00",
+    "generated_at": "2026-12-05T07:29:33.333831+08:00",
     "schema_version": 1,
     "score": 41,
     "band": "yellow",
@@ -541,10 +541,10 @@
       "10 年期美债收益率 5.08%，压制高估值资产。"
     ],
     "disclaimer": "本评分仅为基于公开数据的量化情绪参考，不构成投资建议。权重与阈值可调，历史表现不代表未来。",
-    "as_of": "2026-12-05T05:56:53.879541+08:00"
+    "as_of": "2026-12-05T07:29:33.333831+08:00"
   },
   "etf_premium": {
-    "generated_at": "2026-12-05T05:49:54.955531+08:00",
+    "generated_at": "2026-12-05T07:27:31.444056+08:00",
     "as_of": "2026-12-04",
     "count": 21,
     "items": {
@@ -824,7 +824,7 @@
     }
   },
   "offshore_live_nav": {
-    "generated_at": "2026-12-05T05:49:54.955531+08:00",
+    "generated_at": "2026-12-05T07:27:31.444056+08:00",
     "as_of": "2026-12-04",
     "count": 98,
     "items": {
