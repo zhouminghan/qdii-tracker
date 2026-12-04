@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-04T02:30:13.184713+08:00",
+  "generated_at": "2026-12-05T05:56:53.879541+08:00",
   "schema_version": 1,
-  "score": 47,
+  "score": 41,
   "band": "yellow",
   "verdict": "黄灯 · 中性区间",
   "summary": "市场处于合理区间，适合定投或谨慎操作。",
@@ -12,7 +12,7 @@
     "dxy": 0.2
   },
   "coverage": {
-    "fresh": 1,
+    "fresh": 2,
     "total": 4,
     "degraded": true
   },
@@ -31,25 +31,25 @@
       "stale": false
     },
     "vix": {
-      "score": 65,
+      "score": 50,
       "label": "情绪偏紧",
       "raw": {
-        "value": 18.19,
-        "date": "2026-12-03"
+        "value": 21.67,
+        "date": "2026-12-04"
       },
-      "note": "VIX 18.2，恐慌情绪中性。",
+      "note": "VIX 21.7，恐慌情绪中性。",
       "source": "Yahoo Finance",
       "stale": false
     },
     "treasury_10y": {
-      "score": 45,
-      "label": "利率中性",
+      "score": 30,
+      "label": "利率压制",
       "raw": {
-        "value": 4.93,
-        "date": "2026-11-30"
+        "value": 5.08,
+        "date": "2026-12-03"
       },
-      "note": "10 年期美债收益率 4.93%。",
-      "source": "东方财富",
+      "note": "10 年期美债收益率 5.08%。",
+      "source": "美国财政部/FRED",
       "stale": false
     },
     "dxy": {
@@ -68,7 +68,8 @@
     "暂无显著利好因子，指标整体中性。"
   ],
   "risks": [
-    "纳指跌破 200 日线，趋势转弱。"
+    "纳指跌破 200 日线，趋势转弱。",
+    "10 年期美债收益率 5.08%，压制高估值资产。"
   ],
   "disclaimer": "本评分仅为基于公开数据的量化情绪参考，不构成投资建议。权重与阈值可调，历史表现不代表未来。"
 }
