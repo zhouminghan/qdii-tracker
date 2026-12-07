@@ -293,6 +293,17 @@ export function PortfolioPage() {
                   </table>
                 </div>
               )}
+              {rows.length > 0 && (
+                <div class="portfolio-mobile-list">
+                  {rows.map((row) => (
+                    <article key={row.position.code} class="portfolio-mobile-card">
+                      <div class="portfolio-mobile-head"><div><strong>{row.name}</strong><span class="mono">{row.position.code} · {row.position.platform || '未标记平台'}</span></div><button class="icon-button table-delete" type="button" aria-label="删除持仓" onClick={() => { setDeleteCode(row.position.code); setDeleteOpen(true) }}><Icon name="trash" size={14} /></button></div>
+                      <div class="portfolio-mobile-metrics"><div><span>市值</span><strong class="mono">¥{formatNumber(row.value)}</strong></div><div><span>持有收益</span><strong class={`mono ${movementClass(row.pnl)}`}>¥{formatNumber(row.pnl)}</strong></div><div><span>收益率</span><strong class={`mono ${movementClass(row.pnlPercent)}`}>{formatPercent(row.pnlPercent)}</strong></div></div>
+                      <div class="portfolio-mobile-cost"><span>{formatNumber(row.position.shares, 2)} 份</span><span>成本 {formatNumber(row.position.avgCost, 4)}</span></div>
+                    </article>
+                  ))}
+                </div>
+              )}
             </div>
           ) : (
             <div class="panel-body no-padding">
