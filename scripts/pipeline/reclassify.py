@@ -6,7 +6,7 @@ import argparse
 import time
 
 from core.constants import CATEGORIES, DATA_DIR, HOLDINGS_DIR, HOLDINGS_CATEGORIES
-from core.utils import read_json, write_json, normalize_share_keys, normalize_holdings_keys, beijing_now_iso, calc_series_scale, fetch_and_save_holdings
+from core.utils import read_json, write_json, normalize_share_keys, beijing_now_iso, calc_series_scale, fetch_and_save_holdings
 from core.config_loader import get_config, save_config
 from sources.akshare_source import fetch_holdings
 

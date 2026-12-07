@@ -10,7 +10,6 @@ scripts/checks/verify_data.py — 数据侧黄金样例校验
     from checks.verify_data import run_verification  # 被 fundctl.py check 调用
 """
 import json
-import sys
 
 from core.constants import ROOT_DIR, DATA_DIR
 FIXTURES_JSON = ROOT_DIR / "scripts" / "checks" / "golden-fixtures.json"

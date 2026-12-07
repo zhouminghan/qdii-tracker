@@ -9,7 +9,7 @@ import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from core.constants import CATEGORIES, OTC_CATEGORIES, ETF_CATEGORIES, CONFIG_DIR, DATA_DIR, ETF_SKIP_FIELDS, ALWAYS_OVERWRITE_FIELDS, ETF_CODE_PREFIXES
-from core.utils import to_float, read_json, write_json, bump_generated_at, normalize_share_keys, beijing_now_iso, calc_series_scale
+from core.utils import read_json, write_json, bump_generated_at, normalize_share_keys, beijing_now_iso, calc_series_scale
 from sources.eastmoney_source import fetch_lsjz, fetch_pzd, fetch_f10, fetch_fee_rules
 from sources.akshare_source import fetch_ytd, fetch_inception_return, fetch_etf_data, fetch_purchase_data, fetch_rank_data
 from sources.ths_source import apply_ths_limit_fallback, merge_purchase_info

@@ -2,8 +2,6 @@
 Agent 规则机器验证：检查 docs/ ↔ AGENTS.md ↔ Skills ↔ 代码的一致性。
 被 fundctl.py check --agent-rules 调用。
 """
-import json
-import os
 import re
 import subprocess
 import sys

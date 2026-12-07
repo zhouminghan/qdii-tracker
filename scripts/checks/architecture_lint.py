@@ -29,7 +29,6 @@ scripts/architecture_lint.py — 目录纪律强制校验
     from architecture_lint import run_lint         # 被 fundctl.py check 调用
 """
 import ast
-import sys
 
 from core.constants import ROOT_DIR
 WEB_DIR = ROOT_DIR / "web"

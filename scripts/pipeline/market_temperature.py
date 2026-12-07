@@ -12,7 +12,6 @@ scripts/pipeline/market_temperature.py — 生成「市场温度」评分数据
 红绿灯：绿 71-100 机会、黄 40-70 中性、红 0-39 防守。
 权重与阈值均可调（本文件顶部配置），调整后必须重跑 sync。
 """
-import json
 from datetime import datetime
 
 from core.constants import DATA_DIR

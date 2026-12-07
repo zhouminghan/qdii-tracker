@@ -5,8 +5,6 @@ scripts/pipeline/premium_history.py — 生成场内 ETF 历史溢价曲线
 注意：历史 IOPV 不公开，此处用「历史净值」替代盘中 IOPV，与前端实时溢价口径一致
 （实时溢价也是「盘中价 vs 最近收盘净值」）。写入 web/data/etf-premium-history.json。
 """
-import json
-
 from core.constants import DATA_DIR
 from core.utils import read_json, write_json, beijing_now_iso
 from sources.eastmoney_source import fetch_etf_kline_history, fetch_lsjz_history
