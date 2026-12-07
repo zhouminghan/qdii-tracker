@@ -4,6 +4,7 @@ import { toasts, dismiss } from './store/ui'
 import { PortfolioPage } from './pages/portfolio'
 import { ResearchPage } from './pages/research'
 import { MarketPage } from './pages/market'
+import { FundsPage } from './pages/funds'
 
 const ROUTES = ['funds', 'market', 'portfolio', 'research'] as const
 type Route = (typeof ROUTES)[number]
@@ -56,12 +57,7 @@ export function App() {
             ? <ResearchPage />
             : route === 'market'
               ? <MarketPage />
-          : (
-              <section class="page-placeholder">
-                <h1>{LABELS[route]}</h1>
-                <p>迁移中：{route} 页面将由 Preact 实现。</p>
-              </section>
-            )}
+              : <FundsPage />}
       </main>
       <div class="toast-region" aria-live="polite">
         {toasts.value.map((item) => (
