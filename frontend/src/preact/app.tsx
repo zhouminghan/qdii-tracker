@@ -30,6 +30,10 @@ export function App() {
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
 
+  useEffect(() => {
+    requestAnimationFrame(() => document.getElementById('main-content')?.focus())
+  }, [route])
+
   function focusMain(): void {
     document.getElementById('main-content')?.focus()
   }

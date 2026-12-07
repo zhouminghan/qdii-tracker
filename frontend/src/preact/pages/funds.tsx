@@ -34,7 +34,7 @@ const SORT_FIELDS: Array<{ key: FundSortKey; label: string }> = [
 export function FundsPage() {
   const [tab, setTab] = useState<'offshore' | 'etf' | 'southbound'>('offshore')
   const [selectedGroup, setSelectedGroup] = useState('sp500')
-  const [search, setSearch] = useState(quickSearch.value)
+  const search = quickSearch
   const [sortKey, setSortKey] = useState<FundSortKey>('series_scale')
   const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('desc')
   const [selectedRow, setSelectedRow] = useState<FundRow | null>(null)
@@ -56,19 +56,19 @@ export function FundsPage() {
 
   const currentRows = useMemo(() => allRows.value.filter((row) => {
     if (tab === 'southbound') return false
-    if (tab === 'offshore') return search ? row.category !== 'etf' : row.category === selectedGroup
-    return row.category === 'etf' && (search || etfGroupOf(row) === selectedGroup)
-  }), [allRows.value, tab, search, selectedGroup])
+    if (tab === 'offshore') return search.value ? row.category !== 'etf' : row.category === selectedGroup
+    return row.category === 'etf' && (search.value || etfGroupOf(row) === selectedGroup)
+  }), [allRows.value, tab, search.value, selectedGroup])
 
   const visibleRows = useMemo(() => currentRows
-    .filter((row) => matchesFundQuery(row, search))
+    .filter((row) => matchesFundQuery(row, search.value))
     .map((row) => {
-      const code = search.trim()
+      const code = search.value.trim()
       if (!/^\d{6}$/.test(code)) return row
       const matched = row.shares.find((share) => share.code === code)
       if (!matched || matched.code === row.default_share_code) return row
       return { ...row, defaultShare: matched, default_share_code: matched.code, starred: isFavorite(matched.code) }
-    }), [currentRows, search])
+    }), [currentRows, search.value])
 
   const totalScale = useMemo(() => visibleRows.reduce((sum, row) => sum + (row.series_scale ?? 0), 0), [visibleRows])
   const visibleNavDate = useMemo(() => representativeNavDate(visibleRows.map((row) => row.defaultShare.nav_date)) ?? catalog.value?.data.summary.newest_nav_date ?? null, [visibleRows, catalog.value])
@@ -111,7 +111,7 @@ export function FundsPage() {
   }, [tab])
 
   const groupPurchaseSummary = useMemo(() => {
-    if (tab !== 'offshore' || search) return null
+    if (tab !== 'offshore' || search.value) return null
     let limited = 0, paused = 0, open = 0, unknown = 0, totalLimit = 0
     for (const row of currentRows) {
       const share = row.shares.find((item) => String(item.share_class).includes('A') && item.currency === '人民币') ?? row.shares.find((item) => String(item.share_class).includes('A'))
@@ -131,7 +131,7 @@ export function FundsPage() {
     parts.push(`限购 ${limited} 只`, `暂停 ${paused} 只`, `开放 ${open} 只`)
     if (unknown) parts.push(`${unknown} 只额度待核验`)
     return parts.join(' · ')
-  }, [tab, search, currentRows])
+  }, [tab, search.value, currentRows])
 
   function etfGroupOf(row: FundRow): string {
     return row.etf_target === 'sp500' || row.etf_target === 'nasdaq100' ? row.etf_target : 'global_other'
@@ -225,11 +225,11 @@ export function FundsPage() {
           )}
 
           <section class="fund-toolbar funds-mobile-search" aria-label="基金筛选">
-            <label class="inline-search"><input value={search} onInput={(event) => setSearch((event.target as HTMLInputElement).value)} type="search" placeholder="代码、名称、公司" aria-label="搜索基金目录（跨分类）" /></label>
+            <label class="inline-search"><input value={search.value} onInput={(event) => { search.value = (event.target as HTMLInputElement).value }} type="search" placeholder="代码、名称、公司" aria-label="搜索基金目录（跨分类）" /></label>
             <div class="mobile-sort"><label><span>排序</span><select class="select" aria-label="排序方式" value={`${sortKey}:${sortDirection}`} onChange={(event) => { const [key, direction] = (event.target as HTMLSelectElement).value.split(':') as [FundSortKey, 'asc' | 'desc']; setSortKey(key); setSortDirection(direction) }}>{sortOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label></div>
           </section>
 
-          {!search && (
+          {!search.value && (
             <div class="chip-row" role="group" aria-label="分类筛选">
               {groups.map((group) => <button key={group.key} class={selectedGroup === group.key ? 'chip active' : 'chip'} type="button" aria-pressed={selectedGroup === group.key} onClick={() => setSelectedGroup(group.key)}>{group.label}<span class="chip-count">{group.count}</span></button>)}
             </div>
@@ -238,8 +238,8 @@ export function FundsPage() {
           {groupPurchaseSummary && <aside class="group-brief group-brief-info"><div><p>{groupPurchaseSummary}</p></div></aside>}
 
           <div class="funds-share-surface">
-            <div class="list-heading"><div><h2>{tab === 'offshore' ? '场外 QDII' : '场内 ETF'}</h2><p>{search ? `跨分类搜索“${search}”` : '规模降序 · 收藏置顶'}</p></div><span class="badge">{visibleRows.length} 个系列</span></div>
-            <FundTable rows={visibleRows} tab={tab} sortKey={sortKey} sortDirection={sortDirection} totalScale={totalScale} navDate={visibleNavDate} categoryLabel={categoryLabel} showCategory={Boolean(search)} onSort={sortBy} onDetail={(row) => { setSelectedRow(row); setDetailOpen(true) }} />
+            <div class="list-heading"><div><h2>{tab === 'offshore' ? '场外 QDII' : '场内 ETF'}</h2><p>{search.value ? `跨分类搜索“${search.value}”` : '规模降序 · 收藏置顶'}</p></div><span class="badge">{visibleRows.length} 个系列</span></div>
+            <FundTable rows={visibleRows} tab={tab} sortKey={sortKey} sortDirection={sortDirection} totalScale={totalScale} navDate={visibleNavDate} categoryLabel={categoryLabel} showCategory={Boolean(search.value)} onSort={sortBy} onDetail={(row) => { setSelectedRow(row); setDetailOpen(true) }} />
           </div>
         </>
       ) : <div class="page-state">正在加载基金目录...</div>}

@@ -175,6 +175,9 @@ export function MarketPage() {
                 <div class="temperature-label"><div class="eyebrow">市场温度</div><button class="icon-button" type="button" aria-label="市场温度说明" onClick={() => { setSelectedKnowledge(['market-temperature']); setKnowledgeTitle('市场温度') }}>?</button></div>
                 <h2>{snapshot.temperature.verdict}</h2>
                 <p>{snapshot.temperature.summary}</p>
+                {snapshot.temperature.coverage?.degraded && (
+                  <div class="temperature-degraded"><span class="badge badge-warn">数据降级</span><small>{snapshot.temperature.coverage.fresh}/{snapshot.temperature.coverage.total} 项数据本次更新成功</small></div>
+                )}
               </div>
             </div>
             <div class="market-pulse-grid">
@@ -199,7 +202,7 @@ export function MarketPage() {
                   <span class="index-name">{MARKET_INDEX_LABELS[key] || key}</span>
                   <strong class="mono">{quote.price === null ? '暂无数据' : formatNumber(quote.price)}</strong>
                   <span class={`mono ${movementClass(quote.change_pct)}`}>{formatPercent(quote.change_pct)}</span>
-                  <small class="index-meta"><span>{formatDate(quote.as_of)}</span></small>
+                  <small class="index-meta"><span>{formatDate(quote.as_of)}</span><span class={`freshness-badge is-${marketFreshness(quote.as_of, 'index').tone}`}>{marketFreshness(quote.as_of, 'index').label}</span></small>
                 </button>
               ))}
             </div>
@@ -222,6 +225,26 @@ export function MarketPage() {
                 {snapshot.brand_gold.brands.slice(0, 7).map((item) => (
                   <div key={item.brand} class="market-list-row gold-row" role="row"><strong role="cell">{item.brand}</strong><span role="cell" class="mono">{formatNumber(item.ornament, 0)}</span><span role="cell" class="mono muted">{formatNumber(item.investment_bar, 0)}</span></div>
                 ))}
+              </div>
+            </article>
+
+            <article class="panel gold-market-panel">
+              <header class="panel-header"><div><h3>黄金多市场</h3><p class="inline-note">{formatDate(snapshot.gold.as_of)} · 独立行情与本地折算参考分开标注</p></div></header>
+              <div class="gold-market-grid">
+                <div class={`gold-market-cell ${movementSurfaceClass(snapshot.gold.au9999.change_pct)}`}>
+                  <span class="source-tag is-independent">独立来源</span><span>上海金 au9999</span><strong class="mono">{formatNumber(snapshot.gold.au9999.price)}</strong>
+                  <small><span class={movementClass(snapshot.gold.au9999.change_pct)}>{formatPercent(snapshot.gold.au9999.change_pct)}</span> · 元 / 克</small>
+                </div>
+                <div class={`gold-market-cell ${movementSurfaceClass(snapshot.gold.xau.change_pct)}`}>
+                  <span class={`source-tag ${snapshot.gold.xau.derived ? 'is-derived' : 'is-independent'}`}>{snapshot.gold.xau.derived ? '折算参考' : '独立来源'}</span><span>XAU / USD</span><strong class="mono">{formatNumber(snapshot.gold.xau.price)}</strong>
+                  <small>{snapshot.gold.xau.derived ? '非独立伦敦金' : '伦敦金现货'}</small>
+                </div>
+                {snapshot.gold.xau.derived === false && snapshot.gold.converted_cny_per_gram.value !== null && snapshot.gold.premium_pct.value !== null && (
+                  <>
+                    <div class="gold-market-cell"><span class="source-tag is-derived">折算</span><span>折合国内价</span><strong class="mono">{formatNumber(snapshot.gold.converted_cny_per_gram.value)}</strong><small class="muted">元 / 克</small></div>
+                    <div class="gold-market-cell"><span class="source-tag is-derived">价差</span><span>国内溢价</span><strong class={`mono ${movementClass(snapshot.gold.premium_pct.value)}`}>{formatPercent(snapshot.gold.premium_pct.value)}</strong><small class="muted">元 / 克</small></div>
+                  </>
+                )}
               </div>
             </article>
           </section>

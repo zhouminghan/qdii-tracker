@@ -5,7 +5,7 @@ test('renders market charts and the DCA strategy matrix', async ({ page }) => {
   await expect(page.getByRole('heading', { name: '市场', exact: true })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'VIX & 纳指100 TTM PE 阶梯定投' })).toBeVisible()
   await expect(page.getByRole('table', { name: 'VIX 与纳指100 TTM PE 阶梯定投矩阵' })).toBeVisible()
-  await expect(page.locator('canvas').first()).toBeVisible()
+  await expect(page.locator('.chart-svg').first()).toBeVisible()
   await expect(page.locator('.annual-heat-cell').first()).toContainText('%')
   await page.getByRole('button', { name: '月度', exact: true }).click()
   await expect(page.locator('.monthly-heat-table')).toBeVisible()
