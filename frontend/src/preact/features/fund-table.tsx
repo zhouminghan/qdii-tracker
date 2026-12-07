@@ -11,6 +11,7 @@ import { formatDate, formatPercent, formatPrice, movementClass, movementSurfaceC
 import { performanceDisplay, type PerformanceKey } from '@/shared/lib/performance'
 import { allRows, catalog } from '../store/data'
 import { isFavorite, resolvedTheme, toggleFavorite } from '../store/settings'
+import { FundShareComparisonTable } from './fund-share-comparison'
 
 export function FundTable(props: {
   rows: FundRow[]
@@ -175,7 +176,7 @@ export function FundTable(props: {
                   <td class="align-center"><button class="table-action" type="button" onClick={(event) => { event.stopPropagation(); props.onDetail(row) }}>详情</button></td>
                 </tr>
                 {props.tab === 'offshore' && expanded.has(row.default_share_code) && (
-                  <tr class="shares-row"><td colspan={columns.length + 1}><div class="shares-panel"><div class="shares-title">{row.display_name} · {row.shares.length} 个份额</div><table class="data-table compact"><thead><tr><th>份额</th><th>代码</th><th>币种</th><th class="align-right">净值</th><th class="align-right">限额</th></tr></thead><tbody>{row.shares.map((share) => <tr key={share.code}><td>{share.share_class}</td><td class="mono">{share.code}</td><td>{share.currency}</td><td class="align-right mono">{formatPrice(share.nav, false)}</td><td class="align-right mono">{share.daily_limit ?? '--'}</td></tr>)}</tbody></table></div></td></tr>
+                  <tr class="shares-row"><td colspan={columns.length + 1}><div class="shares-panel"><div class="shares-title">{row.display_name} · {row.shares.length} 个份额</div><FundShareComparisonTable shares={row.shares} defaultCode={row.default_share_code} navDate={row.defaultShare.nav_date} /></div></td></tr>
                 )}
               </>
             ))}

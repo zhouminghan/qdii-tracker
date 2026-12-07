@@ -10,6 +10,7 @@ import type { BuyStatusHistory, FundShare, HoldingsData, KlineData } from '@/typ
 import { Drawer } from '../components/drawer'
 import { LineChart } from '../charts'
 import { isFavorite, toggleFavorite } from '../store/settings'
+import { FundShareComparisonTable } from './fund-share-comparison'
 
 type Mode = 'overview' | 'trend' | 'holdings' | 'fees'
 
@@ -184,7 +185,7 @@ export function FundDetailDrawer(props: { open: boolean; row: FundRow | null; on
                 ) : <div class="purchase-history-empty">{isEtf ? '场内 ETF，不适用申购额度变化记录。' : '暂无可用的申购状态变化记录。'}</div>}
               </section>
               <h3>全部份额</h3>
-              <table class="share-comparison-table data-table compact"><thead><tr><th>份额</th><th>代码</th><th>币种</th><th class="align-right">净值</th><th class="align-right">日涨跌</th></tr></thead><tbody>{row.shares.map((share) => { const closed = share.nav == null && String(share.buy_status || '').includes('封闭'); return <tr key={share.code}><td>{share.share_class}</td><td class="mono">{share.code}</td><td>{share.currency}</td><td class="align-right mono">{closed ? '封闭期' : formatPrice(share.nav, false)}</td><td class={`align-right mono ${movementClass(share.daily_change)}`}>{closed ? '' : formatPercent(share.daily_change)}</td></tr> })}</tbody></table>
+              <FundShareComparisonTable shares={row.shares} defaultCode={row.default_share_code} navDate={defaultShare.nav_date} />
             </section>
           )}
 
