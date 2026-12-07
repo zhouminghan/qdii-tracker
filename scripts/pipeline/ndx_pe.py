@@ -5,7 +5,7 @@ scripts/pipeline/ndx_pe.py — 纳指100 市盈率（PE）
 写入 web/data/ndx-pe.json。免费档仅提供历史月末快照，非每日实时值。
 """
 from core.constants import DATA_DIR
-from core.utils import beijing_now_iso, read_json, requests_get, write_json
+from core.utils import beijing_now_iso, read_json, requests_get, write_snapshot
 
 URL = "https://siblisresearch.com/api/v1/NDX/pe-trailing"
 HEADERS = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"}
@@ -70,11 +70,7 @@ def build():
 
 
 def main():
-    payload = build()
-    if payload is None:
-        print("❌ 纳指 PE：数据源失败且无历史快照，跳过写入")
-        raise SystemExit(1)
-    write_json(OUTPUT_FP, payload)
+    payload = write_snapshot(OUTPUT_FP, build(), "纳指 PE")
     print(f"✅ 纳指 PE：{payload['pe']}（{payload['date']}，Siblis）")
 
 

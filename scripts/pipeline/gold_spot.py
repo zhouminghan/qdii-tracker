@@ -13,7 +13,7 @@ import re
 from datetime import datetime, timedelta, timezone
 
 from core.constants import DATA_DIR
-from core.utils import beijing_now_iso, read_json, requests_get, safe_float, write_json
+from core.utils import beijing_now_iso, read_json, requests_get, safe_float, write_snapshot
 
 AU_URL = "https://api.jijinhao.com/quoteCenter/realTime.htm?codes=JO_71"
 AU_HEADERS = {
@@ -129,11 +129,7 @@ def build():
 
 
 def main():
-    payload = build()
-    if payload is None:
-        print("❌ 黄金快照：数据源失败且无历史快照，跳过写入")
-        raise SystemExit(1)
-    write_json(OUTPUT_FP, payload)
+    payload = write_snapshot(OUTPUT_FP, build(), "黄金快照")
     au = (payload.get("au9999") or {}).get("price")
     xau = (payload.get("xau") or {}).get("price")
     print(f"✅ 黄金快照：Au9999 {au} 元/克 · XAU/USD {xau}")

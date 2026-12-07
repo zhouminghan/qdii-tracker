@@ -10,7 +10,7 @@ import re
 from datetime import timedelta, timezone
 
 from core.constants import DATA_DIR
-from core.utils import beijing_now_iso, read_json, requests_get, safe_float, write_json
+from core.utils import beijing_now_iso, read_json, requests_get, safe_float, write_snapshot
 
 URL = "https://hq.sinajs.cn/list=fx_susdcny,fx_susdcnh,fx_susdjpy,fx_susdhkd,fx_scnyhkd"
 HEADERS = {
@@ -102,11 +102,7 @@ def build():
 
 
 def main():
-    payload = build()
-    if payload is None:
-        print("❌ 实时汇率：数据源失败且无历史快照，跳过写入")
-        raise SystemExit(1)
-    write_json(OUTPUT_FP, payload)
+    payload = write_snapshot(OUTPUT_FP, build(), "实时汇率")
     keys = ", ".join(sorted((payload.get("items") or {}).keys()))
     print(f"✅ 实时汇率：{keys}（{payload.get('as_of')}）")
 

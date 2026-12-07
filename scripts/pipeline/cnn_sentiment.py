@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 import requests
 
 from core.constants import DATA_DIR
-from core.utils import beijing_now_iso, read_json, write_json
+from core.utils import beijing_now_iso, read_json, write_snapshot
 
 OUTPUT_FP = DATA_DIR / "cnn-fear-greed.json"
 
@@ -122,11 +122,7 @@ def build():
 
 
 def main():
-    payload = build()
-    if payload is None:
-        print("❌ CNN 恐慌贪婪：全部数据源失败且无历史快照，跳过写入")
-        raise SystemExit(1)
-    write_json(OUTPUT_FP, payload)
+    payload = write_snapshot(OUTPUT_FP, build(), "CNN 恐慌贪婪")
     print(f"✅ CNN 恐慌贪婪：{payload['score']:.1f} 分 · {payload['label']}")
 
 

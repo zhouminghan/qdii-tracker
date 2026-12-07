@@ -143,6 +143,15 @@ def write_json(path: Path, data: dict, compact: bool = False):
     tmp.replace(path)  # 原子 rename (POSIX)
 
 
+def write_snapshot(path: Path, payload: dict, label: str) -> dict:
+    """写快照；payload 为 None 时打印失败并退出。"""
+    if payload is None:
+        print(f"❌ {label}：数据源失败且无历史快照，跳过写入")
+        raise SystemExit(1)
+    write_json(path, payload)
+    return payload
+
+
 def call_ak(func, timeout, *args, **kwargs):
     """给 akshare/雪球调用加超时。
     signal.alarm 仅在主线程可用；fill 的 Pass 3/4 在子线程里跑逐只接口，

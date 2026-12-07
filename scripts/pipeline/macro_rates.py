@@ -5,7 +5,7 @@ scripts/pipeline/macro_rates.py — 宏观利率（美债 2/10/30 年收益率�
 本模块负责组装输出并写入 web/data/macro-rates.json。
 """
 from core.constants import DATA_DIR
-from core.utils import beijing_now_iso, read_json, write_json
+from core.utils import beijing_now_iso, read_json, write_snapshot
 from sources.treasury_source import fetch_treasury
 
 OUTPUT_FP = DATA_DIR / "macro-rates.json"
@@ -31,11 +31,7 @@ def build():
 
 
 def main():
-    payload = build()
-    if payload is None:
-        print("❌ 宏观利率：数据源失败且无历史快照，跳过写入")
-        raise SystemExit(1)
-    write_json(OUTPUT_FP, payload)
+    payload = write_snapshot(OUTPUT_FP, build(), "宏观利率")
     t = payload["treasury"]
     print(f"✅ 宏观利率：2y {t['y2']}% · 10y {t['y10']}% · 30y {t['y30']}%")
 

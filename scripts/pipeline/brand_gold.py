@@ -8,7 +8,7 @@ scripts/pipeline/brand_gold.py — 品牌实物金价
 import re
 
 from core.constants import DATA_DIR
-from core.utils import beijing_now_iso, read_json, requests_get, write_json
+from core.utils import beijing_now_iso, read_json, requests_get, write_snapshot
 
 URL = "https://quote.stockstar.com/gold/salegold.shtml"
 HEADERS = {
@@ -92,11 +92,7 @@ def build():
 
 
 def main():
-    payload = build()
-    if payload is None:
-        print("❌ 品牌金价：数据源失败且无历史快照，跳过写入")
-        raise SystemExit(1)
-    write_json(OUTPUT_FP, payload)
+    payload = write_snapshot(OUTPUT_FP, build(), "品牌金价")
     names = "、".join(b["brand"] for b in payload["brands"])
     print(f"✅ 品牌金价：{len(payload['brands'])} 家（{names}）")
 
