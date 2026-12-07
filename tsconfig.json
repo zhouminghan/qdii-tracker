@@ -26,7 +26,6 @@
   "include": [
     "frontend/src/**/*.ts",
     "frontend/src/**/*.tsx",
-    "frontend/src/**/*.vue",
     "vite.config.ts",
     "playwright.config.ts"
   ]

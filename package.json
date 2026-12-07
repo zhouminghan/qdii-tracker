@@ -12,10 +12,8 @@
   },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "dev:preact": "vite --config vite.preact.config.ts --host 127.0.0.1",
-    "build": "vue-tsc --noEmit && vite build",
-    "build:preact": "vue-tsc --noEmit && vite build --config vite.preact.config.ts",
-    "typecheck": "vue-tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
     "lint": "eslint frontend/src test/frontend test/e2e",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -34,31 +32,22 @@
   "dependencies": {
     "@preact/signals": "^2.11.4",
     "dexie": "^4.4.7",
-    "echarts": "^6.1.0",
     "html-to-image": "^1.11.13",
-    "pinia": "^4.1.0",
-    "preact": "^11.3.0",
-    "vue": "^3.5.45",
-    "vue-router": "^5.5.1"
+    "preact": "^11.3.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
     "@eslint/js": "^10.0.1",
-    "@lucide/vue": "^1.73.0",
     "@playwright/test": "^1.65.1",
     "@preact/preset-vite": "^2.10.6",
     "@types/node": "^26.6.6",
-    "@vitejs/plugin-vue": "^6.0.11",
     "@vitest/coverage-v8": "^5.1.0",
-    "@vue/test-utils": "^2.5.1",
     "eslint": "^10.15.0",
-    "eslint-plugin-vue": "^10.12.1",
     "fake-indexeddb": "^6.2.8",
     "happy-dom": "^21.0.4",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.72.2",
     "vite": "^8.3.8",
-    "vitest": "^5.1.0",
-    "vue-tsc": "^3.3.14"
+    "vitest": "^5.1.0"
   }
 }

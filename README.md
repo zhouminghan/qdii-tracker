@@ -205,7 +205,6 @@ qdii-tracker/
 ├── frontend/
 │   ├── public/
 │   ├── src/
-│   ├── index-preact.html
 │   └── index.html
 ├── harness/
 │   └── state.json
@@ -234,8 +233,7 @@ qdii-tracker/
 ├── package.json
 ├── playwright.config.ts
 ├── tsconfig.json
-├── vite.config.ts
-└── vite.preact.config.ts
+└── vite.config.ts
 ```
 <!-- DOCSYNC END: tree -->
 
