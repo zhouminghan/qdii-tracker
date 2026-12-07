@@ -11,31 +11,15 @@ scripts/checks/verify_purchase.py — 申购状态 / 日限额 / 变更历史 �
     python3 scripts/checks/verify_purchase.py          # 独立运行
     from checks.verify_purchase import run_verification  # 被 fundctl.py check 调用
 """
-import json
-
-from core.constants import DATA_DIR, CATEGORIES, ETF_CODE_PREFIXES
-
-
-def _load_shares():
-    """遍历所有分类 JSON，产出 (cat, share) 迭代器。"""
-    for cat in CATEGORIES:
-        fp = DATA_DIR / f"{cat}.json"
-        if not fp.exists():
-            continue
-        try:
-            data = json.loads(fp.read_text(encoding="utf-8"))
-        except (json.JSONDecodeError, OSError):
-            continue
-        for series in data.get("series", []):
-            for share in series.get("shares", []):
-                yield cat, share
+from core.constants import ETF_CODE_PREFIXES
+from core.utils import iter_category_shares
 
 
 def run_verification() -> list:
     """执行校验，返回错误列表（空列表 = 全部通过）。"""
     errors = []
 
-    for cat, sh in _load_shares():
+    for cat, sh in iter_category_shares():
         code = sh.get("code", "")
         name = sh.get("name", code)
         label = f"{cat}/{name}({code})"

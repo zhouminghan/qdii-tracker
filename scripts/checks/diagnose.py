@@ -3,12 +3,12 @@
 CI 修复白名单：仅数据刷新，不扫描/不重试/修复后必验证。
 """
 import json
-import os
 import subprocess
 import sys
 from datetime import datetime
 
-from core.constants import ROOT_DIR, DATA_DIR, ETF_CODE_PREFIXES
+from core.constants import ROOT_DIR, ETF_CODE_PREFIXES
+from core.utils import iter_category_shares
 SCRIPTS_DIR = ROOT_DIR / "scripts"
 
 
@@ -23,26 +23,6 @@ def diagnose_all():
     return suggestions
 
 
-def _data_files():
-    """获取所有数据文件路径"""
-    files = []
-    for f in os.listdir(DATA_DIR):
-        if f.endswith(".json") and f not in ("meta.json", "holdings.json"):
-            files.append(os.path.join(DATA_DIR, f))
-    return files
-
-
-def _load_cat(path):
-    """加载分类JSON"""
-    with open(path) as f:
-        return json.load(f)
-
-
-def _cat_label(path):
-    """从文件路径得到分类名（供 --cat 过滤与输出展示使用）。"""
-    return os.path.splitext(os.path.basename(path))[0]
-
-
 def _today():
     return datetime.now().date()
 
@@ -51,77 +31,65 @@ def _check_missing_nav():
     """净值缺失检测：当前交易日应有的净值未拉取。跳过入库<3天的新基金"""
     issues = []
     today = _today()
-    for path in _data_files():
-        data = _load_cat(path)
-        cat_name = _cat_label(path)
-        for series in data.get("series", []):
-            for share in series.get("shares", []):
-                # 场内 ETF 无 nav 字段（用 etf_price），跳过净值缺失检测
-                if share.get("code", "").startswith(ETF_CODE_PREFIXES):
-                    continue
-                if not share.get("nav") or share.get("nav") == 0:
-                    added_raw = share.get("added_date", "")
-                    if added_raw:
-                        try:
-                            added_dt = datetime.strptime(added_raw, "%Y-%m-%d").date()
-                            if (today - added_dt).days <= 3:
-                                continue
-                        except ValueError:
-                            pass
-                    issues.append({
-                        "severity": "warning",
-                        "category": "missing_nav",
-                        "fund_code": share["code"],
-                        "fund_name": share.get("name", "?"),
-                        "cat": cat_name,
-                        "suggestion": f"python3 fundctl.py refresh --code {share['code']}",
-                        "auto_fix": True
-                    })
+    for cat, share in iter_category_shares():
+        # 场内 ETF 无 nav 字段（用 etf_price），跳过净值缺失检测
+        if str(share.get("code", "")).startswith(ETF_CODE_PREFIXES):
+            continue
+        if not share.get("nav") or share.get("nav") == 0:
+            added_raw = share.get("added_date", "")
+            if added_raw:
+                try:
+                    added_dt = datetime.strptime(added_raw, "%Y-%m-%d").date()
+                    if (today - added_dt).days <= 3:
+                        continue
+                except ValueError:
+                    pass
+            issues.append({
+                "severity": "warning",
+                "category": "missing_nav",
+                "fund_code": share["code"],
+                "fund_name": share.get("name", "?"),
+                "cat": cat,
+                "suggestion": f"python3 fundctl.py refresh --code {share['code']}",
+                "auto_fix": True
+            })
     return issues
 
 
 def _check_buy_status_anomaly():
     """申购状态异常：暂停申购却没有标注日期"""
     issues = []
-    for path in _data_files():
-        data = _load_cat(path)
-        cat_name = _cat_label(path)
-        for series in data.get("series", []):
-            for share in series.get("shares", []):
-                status = share.get("buy_status", "")
-                if status in ("暂停申购", "封闭期") and not share.get("buy_status_date"):
-                    issues.append({
-                        "severity": "info",
-                        "category": "buy_status_no_date",
-                        "fund_code": share["code"],
-                        "fund_name": share.get("name", "?"),
-                        "cat": cat_name,
-                        "suggestion": "申购状态日期缺失，下一次 fill 会自动补充",
-                        "auto_fix": False
-                    })
+    for cat, share in iter_category_shares():
+        status = share.get("buy_status", "")
+        if status in ("暂停申购", "封闭期") and not share.get("buy_status_date"):
+            issues.append({
+                "severity": "info",
+                "category": "buy_status_no_date",
+                "fund_code": share["code"],
+                "fund_name": share.get("name", "?"),
+                "cat": cat,
+                "suggestion": "申购状态日期缺失，下一次 fill 会自动补充",
+                "auto_fix": False
+            })
     return issues
 
 
 def _check_missing_limit():
     """限购份额缺额度：buy_status 含「限」但 daily_limit 为空/0，提示人工确认或补数据源。"""
     issues = []
-    for path in _data_files():
-        data = _load_cat(path)
-        cat_name = _cat_label(path)
-        for series in data.get("series", []):
-            for share in series.get("shares", []):
-                status = share.get("buy_status", "") or ""
-                limit = share.get("daily_limit")
-                if "限" in status and (limit is None or limit <= 0):
-                    issues.append({
-                        "severity": "warning",
-                        "category": "missing_limit",
-                        "fund_code": share["code"],
-                        "fund_name": share.get("name", "?"),
-                        "cat": cat_name,
-                        "suggestion": "限购但无额度：补 sources.ths_source 人工覆盖或同花顺数据源",
-                        "auto_fix": False
-                    })
+    for cat, share in iter_category_shares():
+        status = share.get("buy_status", "") or ""
+        limit = share.get("daily_limit")
+        if "限" in status and (limit is None or limit <= 0):
+            issues.append({
+                "severity": "warning",
+                "category": "missing_limit",
+                "fund_code": share["code"],
+                "fund_name": share.get("name", "?"),
+                "cat": cat,
+                "suggestion": "限购但无额度：补 sources.ths_source 人工覆盖或同花顺数据源",
+                "auto_fix": False
+            })
     return issues
 
 
@@ -129,51 +97,44 @@ def _check_nav_regression():
     """净值停滞检测：任一分类的最新 nav_date 早于今天 3 天以上则告警。"""
     issues = []
     today = _today()
-    for path in _data_files():
-        data = _load_cat(path)
-        newest = ""
-        for series in data.get("series", []):
-            for share in series.get("shares", []):
-                nav_date = share.get("nav_date") or ""
-                if nav_date > newest:
-                    newest = nav_date
-        if newest:
-            try:
-                nav_dt = datetime.strptime(newest, "%Y-%m-%d").date()
-                if (today - nav_dt).days > 3:
-                    issues.append({
-                        "severity": "error",
-                        "category": "nav_stale",
-                        "fund_code": "",
-                        "fund_name": _cat_label(path),
-                        "cat": _cat_label(path),
-                        "suggestion": "数据超过 3 天未更新，检查 pipeline.fill 是否正常运行",
-                        "auto_fix": False
-                    })
-            except ValueError:
-                pass
+    newest_by_cat = {}
+    for cat, share in iter_category_shares():
+        nav_date = share.get("nav_date") or ""
+        if nav_date > newest_by_cat.get(cat, ""):
+            newest_by_cat[cat] = nav_date
+    for cat, newest in newest_by_cat.items():
+        try:
+            nav_dt = datetime.strptime(newest, "%Y-%m-%d").date()
+        except ValueError:
+            continue
+        if (today - nav_dt).days > 3:
+            issues.append({
+                "severity": "error",
+                "category": "nav_stale",
+                "fund_code": "",
+                "fund_name": cat,
+                "cat": cat,
+                "suggestion": "数据超过 3 天未更新，检查 pipeline.fill 是否正常运行",
+                "auto_fix": False
+            })
     return issues
 
 
 def _check_fee_anomalies():
     """费率异常：管理费+托管费为 0"""
     issues = []
-    for path in _data_files():
-        data = _load_cat(path)
-        cat_name = _cat_label(path)
-        for series in data.get("series", []):
-            for share in series.get("shares", []):
-                mgmt_fee = share.get("mgmt_fee", 0)
-                if mgmt_fee == 0:
-                    issues.append({
-                        "severity": "warning",
-                        "category": "missing_fee",
-                        "fund_code": share["code"],
-                        "fund_name": share.get("name", "?"),
-                        "cat": cat_name,
-                        "suggestion": "python3 fundctl.py sync（重跑完整流水线补充费率数据）",
-                        "auto_fix": False
-                    })
+    for cat, share in iter_category_shares():
+        mgmt_fee = share.get("mgmt_fee", 0)
+        if mgmt_fee == 0:
+            issues.append({
+                "severity": "warning",
+                "category": "missing_fee",
+                "fund_code": share["code"],
+                "fund_name": share.get("name", "?"),
+                "cat": cat,
+                "suggestion": "python3 fundctl.py sync（重跑完整流水线补充费率数据）",
+                "auto_fix": False
+            })
     return issues
 
 def auto_fix(issues, max_rounds=3):

@@ -12,7 +12,7 @@ from pathlib import Path
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from core.constants import DATA_DIR, HTTP_TIMEOUT, STANDARD_SHARE_KEY_ORDER, STANDARD_HOLDINGS_KEY_ORDER, STANDARD_HOLDING_ITEM_KEY_ORDER
+from core.constants import CATEGORIES, DATA_DIR, HTTP_TIMEOUT, STANDARD_SHARE_KEY_ORDER, STANDARD_HOLDINGS_KEY_ORDER, STANDARD_HOLDING_ITEM_KEY_ORDER
 
 # ==================== 北京时间 ====================
 BEIJING_TZ = ZoneInfo("Asia/Shanghai")
@@ -93,6 +93,24 @@ def read_json(path: Path) -> dict:
     """统一 JSON 读取"""
     with open(path, encoding="utf-8") as f:
         return json.load(f)
+
+
+def iter_category_shares(data_dir=None, categories=None):
+    """遍历各分类文件里的 (category, share)，跳过不存在或损坏的文件。"""
+    data_dir = data_dir or DATA_DIR
+    categories = categories or CATEGORIES
+    for category in categories:
+        path = data_dir / f"{category}.json"
+        if not path.exists():
+            continue
+        try:
+            data = read_json(path)
+        except (OSError, ValueError):
+            continue
+        for series in data.get("series", []):
+            for share in series.get("shares", []):
+                if isinstance(share, dict):
+                    yield category, share
 
 
 def write_json(path: Path, data: dict, compact: bool = False):
