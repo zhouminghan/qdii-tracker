@@ -14,8 +14,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from core.constants import DATA_DIR
-from core.utils import read_json
+from core.constants import ETF_CODE_PREFIXES
+from core.utils import iter_category_shares
 from sources.eastmoney_source import fetch_lsjz, fetch_pzd
 
 
@@ -31,48 +31,37 @@ def run_cross_validation(sample_size: int = 20) -> tuple:
     checked = 0
     compared = 0
 
-    for cat_file in sorted(DATA_DIR.glob("*.json")):
-        if cat_file.name == "meta.json":
-            continue
+    for cat, share in iter_category_shares():
         if checked >= sample_size:
             break
+        code = share.get("code")
+        if not code or str(code).startswith(ETF_CODE_PREFIXES):
+            continue  # 场内 ETF 的净值口径不同，不参与场外跨源对比
+
+        checked += 1
         try:
-            data = read_json(cat_file)
+            lsjz_records = fetch_lsjz(code)
+            pzd_records = fetch_pzd(code)
+
+            lsjz_nav = _latest_nav(lsjz_records)
+            pzd_nav = _latest_nav(pzd_records)
+
+            if lsjz_nav is None or pzd_nav is None:
+                continue  # 数据源不完整，跳过
+
+            deviation = abs(lsjz_nav - pzd_nav) / lsjz_nav * 100
+            compared += 1
+            if deviation > 0.5:
+                anomalies.append({
+                    "code": code,
+                    "name": share.get("name", ""),
+                    "cat": cat,
+                    "lsjz_nav": round(lsjz_nav, 4),
+                    "pzd_nav": round(pzd_nav, 4),
+                    "deviation": round(deviation, 2),
+                })
         except Exception:
-            continue
-        for series in data.get("series", []):
-            for share in series.get("shares", []):
-                if checked >= sample_size:
-                    break
-                code = share.get("code")
-                if not code or code in {"513500", "510500", "159941"}:
-                    continue  # skip ETFs (no nav in same format)
-
-                checked += 1
-                try:
-                    # 从两个数据源取最新净值
-                    lsjz_records = fetch_lsjz(code)
-                    pzd_records = fetch_pzd(code)
-
-                    lsjz_nav = _latest_nav(lsjz_records)
-                    pzd_nav = _latest_nav(pzd_records)
-
-                    if lsjz_nav is None or pzd_nav is None:
-                        continue  # 数据源不完整，跳过
-
-                    deviation = abs(lsjz_nav - pzd_nav) / lsjz_nav * 100
-                    compared += 1
-                    if deviation > 0.5:
-                        anomalies.append({
-                            "code": code,
-                            "name": share.get("name", ""),
-                            "cat": cat_file.stem,
-                            "lsjz_nav": round(lsjz_nav, 4),
-                            "pzd_nav": round(pzd_nav, 4),
-                            "deviation": round(deviation, 2),
-                        })
-                except Exception:
-                    continue  # 单只基金失败不阻塞整体
+            continue  # 单只基金失败不阻塞整体
 
     return compared, anomalies
 

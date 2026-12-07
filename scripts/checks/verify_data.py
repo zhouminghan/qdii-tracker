@@ -11,7 +11,8 @@ scripts/checks/verify_data.py — 数据侧黄金样例校验
 """
 import json
 
-from core.constants import ROOT_DIR, DATA_DIR
+from core.constants import ROOT_DIR
+from core.utils import iter_category_series
 FIXTURES_JSON = ROOT_DIR / "scripts" / "checks" / "golden-fixtures.json"
 
 
@@ -23,21 +24,11 @@ def _load_fixtures() -> list:
 def _load_all_series() -> dict:
     """遍历 web/data/*.json，建立 share_code -> (series, category) 的索引。"""
     from_code = {}
-    if not DATA_DIR.exists():
-        return from_code
-    for fp in DATA_DIR.glob("*.json"):
-        if fp.name in ("meta.json",):
-            continue
-        try:
-            d = json.loads(fp.read_text(encoding="utf-8"))
-        except (json.JSONDecodeError, OSError):
-            continue
-        category = d.get("category", fp.stem)
-        for s in d.get("series", []):
-            for sh in s.get("shares", []):
-                code = sh.get("code")
-                if code:
-                    from_code[code] = {"series": s, "share": sh, "category": category}
+    for category, series in iter_category_series():
+        for sh in series.get("shares", []):
+            code = sh.get("code")
+            if code:
+                from_code[code] = {"series": series, "share": sh, "category": category}
     return from_code
 
 

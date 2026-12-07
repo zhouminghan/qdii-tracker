@@ -97,6 +97,22 @@ def read_json(path: Path) -> dict:
 
 def iter_category_shares(data_dir=None, categories=None):
     """遍历各分类文件里的 (category, share)，跳过不存在或损坏的文件。"""
+    for category, data in _load_categories(data_dir, categories):
+        for series in data.get("series", []):
+            for share in series.get("shares", []):
+                if isinstance(share, dict):
+                    yield category, share
+
+
+def iter_category_series(data_dir=None, categories=None):
+    """遍历各分类文件里的 (category, series)，跳过不存在或损坏的文件。"""
+    for category, data in _load_categories(data_dir, categories):
+        for series in data.get("series", []):
+            if isinstance(series, dict):
+                yield category, series
+
+
+def _load_categories(data_dir=None, categories=None):
     data_dir = data_dir or DATA_DIR
     categories = categories or CATEGORIES
     for category in categories:
@@ -104,13 +120,9 @@ def iter_category_shares(data_dir=None, categories=None):
         if not path.exists():
             continue
         try:
-            data = read_json(path)
+            yield category, read_json(path)
         except (OSError, ValueError):
             continue
-        for series in data.get("series", []):
-            for share in series.get("shares", []):
-                if isinstance(share, dict):
-                    yield category, share
 
 
 def write_json(path: Path, data: dict, compact: bool = False):
