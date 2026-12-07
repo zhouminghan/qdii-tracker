@@ -9,7 +9,7 @@ export function MetricKnowledgeDrawer(props: {
 }) {
   if (!props.open) return null
   return (
-    <Drawer open title={props.title} eyebrow="指标知识" width="min(760px, 100vw)" onClose={props.onClose}>
+    <Drawer open title={props.title} eyebrow="Market 知识" width="min(760px, 100vw)" onClose={props.onClose}>
       {props.metricIds.map((id) => {
         const metric = MARKET_METRIC_KNOWLEDGE[id]
         if (!metric) return null

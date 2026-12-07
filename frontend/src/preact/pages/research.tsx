@@ -219,7 +219,7 @@ export function ResearchPage() {
 
       {activeView === 'knowledge' && (
         <section class="knowledge-section">
-          <div class="research-toolbar"><div><strong>知识库</strong><p>{filteredArticles.length} 篇 · 全部展开，按主题阅读关键概念</p></div><button class="button button-primary" type="button" onClick={() => openNote()}>新建笔记</button></div>
+          <div class="research-toolbar"><div><strong>知识库</strong><p>{filteredArticles.length} 篇 · 全部展开，按主题阅读关键概念</p></div><button class="button button-primary" type="button" onClick={() => openNote()}><Icon name="plus" size={15} />新建笔记</button></div>
           <div class="chip-row" role="group" aria-label="知识分类">
             {KNOWLEDGE_CATEGORIES.map((category) => <button key={category.key} class={knowledgeFilter === category.key ? 'chip active' : 'chip'} type="button" aria-pressed={knowledgeFilter === category.key} onClick={() => setKnowledgeFilter(category.key)}>{category.label}</button>)}
           </div>
