@@ -6,7 +6,7 @@ import json
 import re
 
 from core.constants import CATEGORIES, DATA_DIR, CATEGORY_LABELS, ETF_CODE_PREFIXES, DATA_SCHEMA_VERSION
-from core.utils import normalize_share_keys, beijing_now_iso, write_json
+from core.utils import normalize_share_keys, beijing_now_iso, write_json, category_aggregates
 from core.config_loader import get_config
 from sources.akshare_source import fetch_fund_names
 
@@ -403,7 +403,7 @@ def main():
         out = dict(old_top)
         out["category"] = cat
         out["label"] = label_map[cat]
-        out["series_count"] = len(merged)
+        out["series_count"], out["total_scale"] = category_aggregates(merged)
         out["series"] = merged
         normalize_share_keys(out)
         write_json(fp, out)

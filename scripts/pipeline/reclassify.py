@@ -6,7 +6,7 @@ import argparse
 import time
 
 from core.constants import CATEGORIES, DATA_DIR, HOLDINGS_DIR, HOLDINGS_CATEGORIES
-from core.utils import read_json, write_json, normalize_share_keys, beijing_now_iso, calc_series_scale, fetch_and_save_holdings
+from core.utils import read_json, write_json, normalize_share_keys, beijing_now_iso, calc_series_scale, category_aggregates, fetch_and_save_holdings
 from core.config_loader import get_config, save_config
 from sources.akshare_source import fetch_holdings
 
@@ -51,15 +51,6 @@ def update_meta(now: str):
 
     write_json(meta_fp, meta)
     print(f"  ✅ meta.json updated")
-
-
-def update_series_count(data: dict):
-    data["series_count"] = len(data.get("series", []))
-
-
-def update_total_scale(data: dict):
-    total = sum(s.get("series_scale") or 0 for s in data.get("series", []))
-    data["total_scale"] = round(total, 2)
 
 
 def fetch_holdings_for_code(code: str) -> bool:
@@ -130,16 +121,14 @@ def main():
     print(f"🎯 找到: {display_name} ({shares_count} 只份额) 在 {from_cat}")
 
     from_data["series"].pop(idx)
-    update_series_count(from_data)
-    update_total_scale(from_data)
+    from_data["series_count"], from_data["total_scale"] = category_aggregates(from_data["series"])
 
     update_series_category(series, to_cat)
     recalc_series_scale(series)
 
     to_data["series"].append(series)
     to_data["series"].sort(key=lambda s: -(s.get("series_scale") or 0))
-    update_series_count(to_data)
-    update_total_scale(to_data)
+    to_data["series_count"], to_data["total_scale"] = category_aggregates(to_data["series"])
 
     normalize_share_keys(from_data)
     normalize_share_keys(to_data)
