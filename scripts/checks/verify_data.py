@@ -6,8 +6,8 @@ scripts/checks/verify_data.py — 数据侧黄金样例校验
 与 web/data/*.json 逐条核对。
 
 用法：
-    python3 scripts/pipeline/verify_data.py          # 独立运行
-    from pipeline.verify_data import run_verification  # 被 fundctl.py check 调用
+    python3 scripts/checks/verify_data.py            # 独立运行
+    from checks.verify_data import run_verification  # 被 fundctl.py check 调用
 """
 import json
 import sys

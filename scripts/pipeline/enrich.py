@@ -1,16 +1,70 @@
-"""
-丰富基金数据：涨跌幅/限额/申购状态/规模/基金经理/成立时间/费率。
-原 enrich_data.py 逻辑搬迁，import core+sources。
-"""
-import json
+"""丰富基金数据：涨跌幅/限额/申购状态/规模/基金经理/成立时间/费率。"""
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from core.constants import CATEGORIES, DATA_DIR, CURRENCY_RANK, SHARE_CLASS_RANK, RATE_LIMIT_DELAY, ETF_CODE_PREFIXES
-from core.utils import read_json, write_json, bump_generated_at, normalize_share_keys, calc_series_scale
+from core.utils import read_json, write_json, bump_generated_at, normalize_share_keys, calc_series_scale, RequestPacer
 from sources.akshare_source import fetch_rank_data, fetch_purchase_data, fetch_etf_data
 from sources.eastmoney_source import fetch_lsjz
 from sources.ths_source import apply_ths_limit_fallback, merge_purchase_info
 from sources.xueqiu_source import fetch_basic_info, fetch_fee_detail
+
+# 雪球逐只接口为纯 HTTP 请求，可并发。
+# 用全局起搏器把请求速率限制在 ~MIN_REQUEST_INTERVAL 秒/次，兼顾速度与反爬。
+MAX_WORKERS = 6
+MIN_REQUEST_INTERVAL = 0.1
+
+
+_pacer = RequestPacer(MIN_REQUEST_INTERVAL)
+_print_lock = threading.Lock()
+
+
+def _safe_print(*args, **kwargs):
+    with _print_lock:
+        print(*args, **kwargs)
+
+
+def _fetch_xueqiu_details(code: str) -> tuple[str, dict, dict]:
+    """单只基金的雪球基础信息 + 费率详情，返回 (code, basic, fee)。"""
+    _pacer.wait()
+    try:
+        basic = fetch_basic_info(code)
+    except Exception as exc:  # noqa: BLE001
+        basic = {"scale": None, "scale_raw": "", "established": "", "manager": "", "error": str(exc)[:100]}
+    _pacer.wait()
+    try:
+        fee = fetch_fee_detail(code)
+    except Exception as exc:  # noqa: BLE001
+        fee = {"buy_rules": [], "sell_rules": [], "error": str(exc)[:100]}
+    return code, basic, fee
+
+
+def _fetch_all_xueqiu_details(codes: list[str]) -> tuple[dict, dict]:
+    """并行抓取全部基金的雪球详情，返回 (basic_info_map, fee_detail_map)。"""
+    basic_info_map: dict = {}
+    fee_detail_map: dict = {}
+    if not codes:
+        return basic_info_map, fee_detail_map
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
+        futures = {executor.submit(_fetch_xueqiu_details, code): code for code in codes}
+        for i, future in enumerate(as_completed(futures), 1):
+            code = futures[future]
+            try:
+                code, basic, fee = future.result()
+            except Exception as exc:  # noqa: BLE001
+                _safe_print(f"  [{i}/{len(codes)}] ❌ {code} 雪球详情异常: {exc}")
+                basic = {"scale": None, "scale_raw": "", "established": "", "manager": "", "error": str(exc)[:100]}
+                fee = {"buy_rules": [], "sell_rules": [], "error": str(exc)[:100]}
+            basic_info_map[code] = basic
+            fee_detail_map[code] = fee
+            if i % 10 == 0 or i == len(codes):
+                fd = fee
+                _safe_print(
+                    f"  进度: {i}/{len(codes)}  最新: {code} 规模={basic.get('scale_raw', '--')} "
+                    f"首档买入={fd.get('first_buy_rate')} 免费持有={fd.get('free_hold_days')}天"
+                )
+    return basic_info_map, fee_detail_map
 
 
 def share_sort_key(share: dict) -> tuple:
@@ -55,22 +109,11 @@ def main():
     total = len(all_codes)
     print(f"\n🔍 需要补基础信息的基金: {total} 只")
 
-    # Step 3: 逐只拉取基础信息（慢，带进度）
-    basic_info_map = {}
-    fee_detail_map = {}
+    # Step 3: 并行拉取基础信息（慢，带进度）
     filtered_codes = [c for c in all_codes if not only_codes or c in only_codes]
-    print(f"⏳ 开始抓取规模/经理/成立时间 + 费率详情（逐只调用雪球接口）..."
+    print(f"⏳ 开始抓取规模/经理/成立时间 + 费率详情（并行调用雪球接口，{MAX_WORKERS} 线程）..."
           + (f"（仅 {len(filtered_codes)} 只）" if only_codes else ""))
-    for i, code in enumerate(filtered_codes, 1):
-        basic = fetch_basic_info(code)
-        basic_info_map[code] = basic
-        fee_detail_map[code] = fetch_fee_detail(code)
-        if i % 10 == 0 or i == total:
-            fd = fee_detail_map[code]
-            free_days = fd.get('free_hold_days')
-            buy_rate = fd.get('first_buy_rate')
-            print(f"  进度: {i}/{total}  最新: {code} 规模={basic.get('scale_raw', '--')} 首档买入={buy_rate} 免费持有={free_days}天")
-        time.sleep(RATE_LIMIT_DELAY)
+    basic_info_map, fee_detail_map = _fetch_all_xueqiu_details(filtered_codes)
 
     # Step 4: 合并所有数据到 series 里
     print("\n🔀 合并数据并计算默认份额（按规模最大）...")

@@ -6,8 +6,8 @@ scripts/pipeline/cross_validate.py — 跨源交叉验证
 偏差 > 0.5% 标记为异常。防止管线通过但数据错误（Goodhart's Law）。
 
 用法：
-    python3 scripts/pipeline/cross_validate.py          # 独立运行
-    from pipeline.cross_validate import run_cross_validation  # 被 fundctl.py check 调用
+    python3 scripts/checks/cross_validate.py                 # 独立运行
+    from checks.cross_validate import run_cross_validation   # 被 fundctl.py check 调用
 """
 import sys
 from pathlib import Path

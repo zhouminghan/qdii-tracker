@@ -72,8 +72,8 @@ function clearSearch(): void {
         <Search :size="15" aria-hidden="true" />
         <input
           id="header-fund-search"
-          name="fund-search"
           v-model="search"
+          name="fund-search"
           type="search"
           aria-label="搜索基金代码、名称或公司"
           placeholder="搜索基金"

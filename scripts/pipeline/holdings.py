@@ -1,14 +1,27 @@
-"""
-抓取基金持仓（Top10 重仓股）。
-原 fetch_holdings.py 逻辑搬迁，import core+sources。
-"""
+"""抓取基金持仓（Top10 重仓股）。"""
 import json
-import time
+import threading
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from core.constants import DATA_DIR, HOLDINGS_DIR, HOLDINGS_CATEGORIES, HOLDINGS_RATE_LIMIT
-from core.utils import write_json, normalize_holdings_keys, fetch_and_save_holdings
+from core.utils import fetch_and_save_holdings, RequestPacer
 from core.config_loader import get_config
 from sources.akshare_source import fetch_holdings
+
+
+MAX_WORKERS = 6
+_pacer = RequestPacer(HOLDINGS_RATE_LIMIT)
+_print_lock = threading.Lock()
+
+
+def _safe_print(*args, **kwargs):
+    with _print_lock:
+        print(*args, **kwargs)
+
+
+def _fetch_one_holding(code: str, holdings_dir, prefix: str) -> tuple[str, bool]:
+    _pacer.wait()
+    return code, fetch_and_save_holdings(code, holdings_dir, fetch_holdings, prefix)
 
 
 def main():
@@ -52,17 +65,29 @@ def main():
     print(f"📁 输出：{holdings_dir}")
     print()
 
+    selected = [
+        (i, code) for i, (code, _name) in enumerate(target_codes, 1)
+        if not only_codes or code in only_codes
+    ]
     success = 0
     fail = 0
-    for i, (code, name) in enumerate(target_codes, 1):
-        if only_codes and code not in only_codes:
-            continue
-        ok = fetch_and_save_holdings(code, holdings_dir, fetch_holdings, f"[{i}/{total}] ")
-        if ok:
-            success += 1
-        else:
-            fail += 1
-        time.sleep(HOLDINGS_RATE_LIMIT)
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
+        futures = {
+            executor.submit(_fetch_one_holding, code, holdings_dir, f"[{i}/{total}] "): (i, code)
+            for i, code in selected
+        }
+        for future in as_completed(futures):
+            i, code = futures[future]
+            try:
+                _code, ok = future.result()
+            except Exception as exc:  # noqa: BLE001
+                _safe_print(f"  [{i}/{total}] ❌ {code} 持仓抓取异常: {exc}")
+                fail += 1
+                continue
+            if ok:
+                success += 1
+            else:
+                fail += 1
 
     print()
     print(f"✅ 完成：成功 {success} 失败 {fail}")

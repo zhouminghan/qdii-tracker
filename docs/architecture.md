@@ -19,7 +19,7 @@
 
 | 属性 | 内容 |
 |------|------|
-| **职责** | 批量拉取涨跌幅/限额/申购状态，逐只拉取规模/经理/成立时间/费率 |
+| **职责** | 批量拉取涨跌幅/限额/申购状态，并行拉取规模/经理/成立时间/费率 |
 | **输入文件** | `web/data/{cat}.json`（6 个分类） |
 | **输出文件** | 同文件覆写 |
 | **依赖** | `core.constants`、`core.utils`、`sources.akshare_source`、`sources.eastmoney_source`、`sources.xueqiu_source`、`sources.ths_source` |
@@ -37,7 +37,7 @@
 
 | 属性 | 内容 |
 |------|------|
-| **职责** | 逐只抓取主动基金 + 全球/其他 QDII 的 Top10 重仓股 |
+| **职责** | 并行抓取主动基金 + 全球/其他 QDII 的 Top10 重仓股 |
 | **输入文件** | `web/data/{active,global_other}.json`（仅 HOLDINGS_CATEGORIES） |
 | **输出文件** | `web/data/holdings/{code}.json`（每只一个文件） |
 | **依赖** | `core.constants`、`core.utils`、`core.config_loader`、`sources.akshare_source` |

@@ -281,9 +281,10 @@ def _build_gold(fx: dict[str, Any]) -> dict[str, Any]:
     if live_xau:
         xau = live_xau
     elif au["price"] is not None and cnh["price"] is not None and cnh["price"] > 0:
+        # 上海金（元/克）÷ USDCNH（元/美元）× 每盎司克数 = 伦敦金（美元/盎司）。
         xau = _quote_from_points(
-            [(_oldest_asof([au, cnh]), au["price"] * cnh["price"] / OZ_TO_GRAM)],
-            "derived:au9999*USDCNH",
+            [(_oldest_asof([au, cnh]), au["price"] / cnh["price"] * OZ_TO_GRAM)],
+            "derived:au9999/USDCNH",
             derived=True,
             derived_from=["au9999", "usdcnh"],
         )

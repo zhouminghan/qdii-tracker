@@ -7,6 +7,7 @@ import os
 import re
 import signal
 import threading
+import time
 from pathlib import Path
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -121,6 +122,23 @@ def call_ak(func, timeout, *args, **kwargs):
 def make_timeout_caller(timeout):
     """返回绑定了超时的调用器，消除 sources/ 里重复的 _call_ak 包装。"""
     return lambda func, *args, **kwargs: call_ak(func, timeout, *args, **kwargs)
+
+
+class RequestPacer:
+    """线程安全的全局请求起搏器，把并发请求展开成均匀的速率上限。"""
+
+    def __init__(self, min_interval: float):
+        self._min_interval = min_interval
+        self._lock = threading.Lock()
+        self._next = 0.0
+
+    def wait(self):
+        with self._lock:
+            now = time.monotonic()
+            delay = max(0.0, self._next - now)
+            self._next = max(now, self._next) + self._min_interval
+        if delay:
+            time.sleep(delay)
 
 
 def requests_get(url, headers=None, timeout=None, retries=2, backoff=0.5):
