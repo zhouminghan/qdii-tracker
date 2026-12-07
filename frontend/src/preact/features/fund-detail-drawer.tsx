@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'preact/hooks'
 import type { FundRow } from '@/shared/lib/funds'
-import { buyStatusLabel, dailyLimitDisplay, limitScopeLabel, purchaseActionLabel } from '@/shared/lib/funds'
+import { buyStatusLabel, dailyLimitDisplay, limitChannelSummary, limitScopeLabel, purchaseActionLabel } from '@/shared/lib/funds'
 import { asNumber, daysSince, formatDate, formatPercent, formatPrice, movementClass, movementSurfaceClass } from '@/shared/lib/format'
 import { annualFeeDetail, cleanRuleCondition, formatHoldPeriod, formatRuleRate, freeHoldDays, sellRuleLabel, totalAnnualFee } from '@/shared/lib/fund-rules'
 import { performanceDisplay, type PerformanceKey } from '@/shared/lib/performance'
@@ -173,6 +173,9 @@ export function FundDetailDrawer(props: { open: boolean; row: FundRow | null; on
               <section class="purchase-history-block" aria-labelledby="purchase-history-title">
                 <h3 id="purchase-history-title">申购状态变化</h3>
                 <p>默认份额 · {defaultShare.currency}{!isEtf && ` · 单日限购 ${dailyLimitDisplay(defaultShare)} · ${limitScopeLabel(defaultShare)}`}{!isEtf && ` · ${purchaseActionLabel(defaultShare)}`} · 由新到旧</p>
+                {!isEtf && limitChannelSummary(defaultShare) && (
+                  <div class="limit-evidence-note"><span>{limitChannelSummary(defaultShare)}</span>{defaultShare.limit_source_url && <a href={defaultShare.limit_source_url} target="_blank" rel="noreferrer">查看公告</a>}</div>
+                )}
                 {buyStatusHistory.length ? (
                   <ol class="purchase-history-list" aria-label="申购状态变化记录，由新到旧">
                     {buyStatusHistory.map((entry, index) => (
