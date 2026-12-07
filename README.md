@@ -166,6 +166,7 @@ qdii-tracker/
 ├── docs/    # 人读文档 — 踩坑 / 架构
 │   ├── decisions/
 │   ├── governance/
+│   ├── architecture-review.md
 │   ├── architecture.md
 │   ├── audit.md
 │   ├── data-contract.md
