@@ -318,7 +318,7 @@ build_snapshot.py ──────► core.constants, core.utils, pipeline.mar
 > 注：`checks/` 模块通过 `fundctl.py` 统一调用；除 `build_snapshot → pipeline` 与
 > `check_agent_rules → doc_sync` 两条已显式标注的方向外，checks 不依赖其他 checks 兄弟模块。
 
-## frontend/ — Vue 应用
+## frontend/ — Preact 应用
 
 ```text
 pages/
@@ -328,10 +328,10 @@ pages/
   ResearchPage   -> knowledge.ts + notes/*.md + Dexie(notes/watchlist/strategyLogs/noteHistory)
 
 stores/
-  data           -> 公共 JSON 唯一加载入口
-  settings       -> 主题、涨跌配色、收藏
-  portfolio      -> 持仓/交易计算与持久化
-  research       -> 笔记/观察/策略
+  preact/store/data           -> 公共 JSON 唯一加载入口
+  preact/store/settings       -> 主题、涨跌配色、收藏
+  preact/store/portfolio      -> 持仓/交易计算与持久化
+  preact/store/research       -> 笔记/观察/策略
 ```
 
 依赖方向固定为 `pages → features/widgets/stores → shared/infrastructure/lib/components`。
@@ -342,6 +342,6 @@ stores/
 ```text
 sources/ → pipeline/ → web/data/*.json
 web/data/*.json → public_catalog.py → catalog.json
-catalog.json + market-snapshot.json → Vue stores → pages/components
+catalog.json + market-snapshot.json → Preact stores → pages/components
 pages/components → Dexie personal data → JSON backup
 ```

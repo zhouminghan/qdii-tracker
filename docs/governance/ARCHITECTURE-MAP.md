@@ -4,9 +4,9 @@
 
 ## 1. 技术栈
 
-- 前端：Vue 3 + TypeScript + Vite + Pinia + Vue Router；Apache ECharts、
-  Dexie/IndexedDB、html-to-image、Lucide 图标。
-- 测试：Vitest + Vue Test Utils + Playwright（仅 Chromium）+ axe-core。
+- 前端：Preact + @preact/signals + TypeScript + Vite；自写 SVG 图表、
+  Dexie/IndexedDB、html-to-image、内联 SVG 图标。
+- 测试：Vitest + Playwright（仅 Chromium）+ axe-core。
 - 数据：Python + AKShare / 东方财富 / 雪球 / 天天基金 / 新浪 / Yahoo 等公开源，
   产出静态 JSON 到 `web/data/`，GitHub Pages 纯静态部署。
 
@@ -54,7 +54,7 @@ config/              业务配置 SSOT（funds.json 经 fundctl 变更）
 sources → pipeline → web/data/*.json
   → public_catalog.py → catalog.json
   → market_snapshot.py → market-snapshot.json
-catalog.json + market-snapshot.json → Vue stores → pages/components
+catalog.json + market-snapshot.json → Preact signals stores → pages/components
 pages/components → Dexie 个人数据 → JSON 备份
 ```
 

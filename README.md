@@ -4,7 +4,7 @@
 
 线上地址：<https://zhouminghan.github.io/qdii-tracker/>
 
-前端为 Vue 3 + TypeScript + Vite；Python 负责数据采集、丰富与质量门禁。站点保持纯静态部署，无后端、无账号、无云端个人数据同步。
+前端为 Preact + TypeScript + Vite；Python 负责数据采集、丰富与质量门禁。站点保持纯静态部署，无后端、无账号、无云端个人数据同步。
 
 ## 功能
 
@@ -54,7 +54,7 @@
   → web/data/*.json
   → public_catalog.py
   → catalog.json + market-snapshot.json
-  → Vue pages / Pinia stores
+  → Preact pages / signals stores
   → IndexedDB 个人数据
 ```
 
@@ -66,11 +66,10 @@
 
 ## 技术栈
 
-- Vue 3、TypeScript、Vite、Vue Router、Pinia。
-- 纯函数排序层。
-- Apache ECharts。
+- Preact + @preact/signals、TypeScript、Vite。
+- 自写 SVG 图表（折线 / 柱状 / 热力 / 饼图）。
 - Dexie / IndexedDB。
-- Vitest、Vue Test Utils、Playwright、axe-core。
+- Vitest、Playwright、axe-core。
 - Python、AKShare、静态 JSON、GitHub Pages。
 
 ## 本地开发
