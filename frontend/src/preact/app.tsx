@@ -3,6 +3,7 @@ import { resolvedTheme, toggleTheme, applyTheme, syncSystemTheme } from './store
 import { toasts, dismiss } from './store/ui'
 import { PortfolioPage } from './pages/portfolio'
 import { ResearchPage } from './pages/research'
+import { MarketPage } from './pages/market'
 
 const ROUTES = ['funds', 'market', 'portfolio', 'research'] as const
 type Route = (typeof ROUTES)[number]
@@ -53,6 +54,8 @@ export function App() {
           ? <PortfolioPage />
           : route === 'research'
             ? <ResearchPage />
+            : route === 'market'
+              ? <MarketPage />
           : (
               <section class="page-placeholder">
                 <h1>{LABELS[route]}</h1>
