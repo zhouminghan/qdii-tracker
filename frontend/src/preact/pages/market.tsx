@@ -162,10 +162,10 @@ export function MarketPage() {
       {snapshot ? (
         <>
           <nav class="anchor-bar" aria-label="市场分区">
-            <a href="#market-overview" class={activeSection === 'market-overview' ? 'active' : ''} onClick={() => scrollToSection('market-overview')}>概览</a>
-            <a href="#market-global" class={activeSection === 'market-global' ? 'active' : ''} onClick={() => scrollToSection('market-global')}>全球指数</a>
-            <a href="#market-macro" class={activeSection === 'market-macro' ? 'active' : ''} onClick={() => scrollToSection('market-macro')}>宏观与汇率</a>
-            <a href="#market-nasdaq" class={activeSection === 'market-nasdaq' ? 'active' : ''} onClick={() => scrollToSection('market-nasdaq')}>纳指分析</a>
+            <a href="#market-overview" class={activeSection === 'market-overview' ? 'active' : ''} aria-current={activeSection === 'market-overview' ? 'location' : undefined} onClick={(event) => { event.preventDefault(); scrollToSection('market-overview') }}>概览</a>
+            <a href="#market-global" class={activeSection === 'market-global' ? 'active' : ''} aria-current={activeSection === 'market-global' ? 'location' : undefined} onClick={(event) => { event.preventDefault(); scrollToSection('market-global') }}>全球指数</a>
+            <a href="#market-macro" class={activeSection === 'market-macro' ? 'active' : ''} aria-current={activeSection === 'market-macro' ? 'location' : undefined} onClick={(event) => { event.preventDefault(); scrollToSection('market-macro') }}>宏观与汇率</a>
+            <a href="#market-nasdaq" class={activeSection === 'market-nasdaq' ? 'active' : ''} aria-current={activeSection === 'market-nasdaq' ? 'location' : undefined} onClick={(event) => { event.preventDefault(); scrollToSection('market-nasdaq') }}>纳指分析</a>
           </nav>
 
           <section id="market-overview" class="market-overview-band">

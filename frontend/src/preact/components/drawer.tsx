@@ -1,4 +1,5 @@
 import type { ComponentChildren } from 'preact'
+import { useEffect } from 'preact/hooks'
 
 export function Drawer(props: {
   open: boolean
@@ -10,6 +11,15 @@ export function Drawer(props: {
   onClose: () => void
   children: ComponentChildren
 }) {
+  useEffect(() => {
+    if (!props.open) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') props.onClose()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [props.open])
+
   if (!props.open) return null
   return (
     <div class="drawer-layer" onClick={(event) => {

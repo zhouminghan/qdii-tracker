@@ -25,6 +25,7 @@ export function App() {
     applyTheme()
     syncSystemTheme()
     void loadData()
+    if (!window.location.hash) window.history.replaceState(null, '', '#/funds')
     const onHash = () => setRoute(currentRoute())
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)

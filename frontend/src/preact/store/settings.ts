@@ -112,6 +112,7 @@ export function applyTheme(): void {
 }
 
 effect(() => {
+  if (typeof document !== 'undefined') applyTheme()
   localStorage.setItem(STORAGE_KEY, JSON.stringify({
     theme: theme.value,
     colorMode: colorMode.value,
