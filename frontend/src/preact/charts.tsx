@@ -1,3 +1,4 @@
+import { useState } from 'preact/hooks'
 import type { JSX } from 'preact'
 
 export interface SeriesPoint {
@@ -59,20 +60,49 @@ export function LineChart(props: {
   const [y0, y1] = extent(ys)
   const ticks = niceTicks([y0, y1])
   const path = linePath(props.points, width, height)
+  const [hoverIndex, setHoverIndex] = useState<number | null>(null)
+
+  function onMove(event: MouseEvent): void {
+    if (!props.points.length) return
+    const rect = (event.currentTarget as SVGSVGElement).getBoundingClientRect()
+    const ratio = (event.clientX - rect.left) / rect.width
+    setHoverIndex(Math.max(0, Math.min(props.points.length - 1, Math.floor(ratio * props.points.length))))
+  }
+
+  function tooltipRows(): JSX.Element {
+    if (hoverIndex === null) return <></>
+    const value = props.points[hoverIndex].y
+    const previous = props.points[hoverIndex - 1]?.y
+    const daily = previous && previous !== 0 ? (value / previous - 1) * 100 : null
+    const first = props.points.find((p) => Number.isFinite(p.y) && p.y > 0)?.y
+    const range = first && first !== 0 ? (value / first - 1) * 100 : null
+    const fmt = props.formatY ?? ((v: number) => v.toFixed(2))
+    return (
+      <div class="chart-tooltip">
+        <div class="chart-tooltip-date">{props.points[hoverIndex].x}</div>
+        <div class="chart-tooltip-row"><span>数值</span><strong>{fmt(value)}</strong></div>
+        {daily !== null && <div class="chart-tooltip-row"><span>日涨幅</span><strong class={daily > 0 ? 'is-up' : 'is-down'}>{daily > 0 ? '+' : ''}{daily.toFixed(2)}%</strong></div>}
+        {range !== null && <div class="chart-tooltip-row"><span>区间涨幅</span><strong class={range > 0 ? 'is-up' : 'is-down'}>{range > 0 ? '+' : ''}{range.toFixed(2)}%</strong></div>}
+      </div>
+    )
+  }
 
   return (
-    <svg viewBox={`0 0 ${width} ${height}`} class="chart-svg" role="img" preserveAspectRatio="none">
-      {ticks.map((tick) => {
-        const y = height - 4 - ((tick - y0) / (y1 - y0 || 1)) * (height - 8)
-        return (
-          <g key={tick}>
-            <line x1="0" x2={width} y1={y} y2={y} class="chart-grid" />
-            <text x="2" y={y - 2} style={AXIS_STYLE}>{props.formatY ? props.formatY(tick) : tick}</text>
-          </g>
-        )
-      })}
-      <path d={path} fill="none" stroke={color} stroke-width="1.5" vector-effect="non-scaling-stroke" />
-    </svg>
+    <div class="chart-wrap">
+      <svg viewBox={`0 0 ${width} ${height}`} class="chart-svg" role="img" preserveAspectRatio="none" onMouseMove={onMove} onMouseLeave={() => setHoverIndex(null)}>
+        {ticks.map((tick) => {
+          const y = height - 4 - ((tick - y0) / (y1 - y0 || 1)) * (height - 8)
+          return (
+            <g key={tick}>
+              <line x1="0" x2={width} y1={y} y2={y} class="chart-grid" />
+              <text x="2" y={y - 2} style={AXIS_STYLE}>{props.formatY ? props.formatY(tick) : tick}</text>
+            </g>
+          )
+        })}
+        <path d={path} fill="none" stroke={color} stroke-width="1.5" vector-effect="non-scaling-stroke" />
+      </svg>
+      {tooltipRows()}
+    </div>
   )
 }
 

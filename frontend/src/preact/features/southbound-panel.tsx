@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'preact/hooks'
 import { fetchJson } from '@/shared/infrastructure/http'
 import { formatDate, formatNumber, formatPercent, movementClass } from '@/shared/lib/format'
 import type { SouthboundData, SouthboundProduct, SouthboundShare } from '@/types/data'
+import { quickSearch } from '../store/ui'
 
 function normalized(value: unknown): string {
   return String(value ?? '').toLowerCase().replace(/[\s（）()【】·•,，。._/\\-]+/g, '')
@@ -35,8 +36,6 @@ export function SouthboundPanel() {
   const [payload, setPayload] = useState<SouthboundData | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
-  const [search, setSearch] = useState('')
-
   useEffect(() => { void load() }, [])
 
   async function load(): Promise<void> {
@@ -52,11 +51,11 @@ export function SouthboundPanel() {
   }
 
   const groups = useMemo(() => {
-    const tokens = queryTokens(search)
+    const tokens = queryTokens(quickSearch.value)
     return (payload?.products ?? [])
       .map((product) => ({ product, shares: product.shares.filter((share) => shareMatches(product, share, tokens)) }))
       .filter((group) => group.shares.length > 0)
-  }, [payload, search])
+  }, [payload, quickSearch.value])
 
   if (loading) return <div class="page-state">正在加载南向通资料...</div>
   if (error) return <div class="notice notice-danger">{error}</div>
@@ -65,7 +64,7 @@ export function SouthboundPanel() {
   return (
     <section class="southbound-view" aria-labelledby="southbound-title">
       <div class="fund-toolbar southbound-toolbar southbound-mobile-search">
-        <label class="inline-search"><input value={search} onInput={(event) => setSearch((event.target as HTMLInputElement).value)} type="search" placeholder="产品名、代码、ISIN、银行码、币种" aria-label="搜索南向通基金代码和份额" />{search && <button type="button" aria-label="清空南向通搜索" onClick={() => setSearch('')}>×</button>}</label>
+        <label class="inline-search"><input value={quickSearch.value} onInput={(event) => { quickSearch.value = (event.target as HTMLInputElement).value }} type="search" placeholder="产品名、代码、ISIN、银行码、币种" aria-label="搜索南向通基金代码和份额" />{quickSearch.value && <button type="button" aria-label="清空南向通搜索" onClick={() => { quickSearch.value = '' }}>×</button>}</label>
       </div>
       <div class="southbound-coverage"><p>{payload.coverage_note}</p>{payload.coverage_source_url && <a href={payload.coverage_source_url} target="_blank" rel="noreferrer">查看银行完整名单 ↗</a>}</div>
       <div class="table-shell fund-table-shell southbound-table-shell">

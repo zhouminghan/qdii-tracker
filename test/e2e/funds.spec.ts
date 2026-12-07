@@ -154,7 +154,7 @@ test.describe('funds workflow', () => {
     await expect(dialog.getByRole('button', { name: '10年' })).toBeVisible()
     await expect(dialog.getByRole('columnheader', { name: '单位净值' })).toBeVisible()
     await expect(dialog.locator('.trend-history-shell tbody tr').first()).toBeVisible()
-    const chart = dialog.locator('.echart').first()
+    const chart = dialog.locator('.chart-svg').first()
     await expect(chart).toBeVisible()
     const box = await chart.boundingBox()
     if (box) await page.mouse.move(box.x + box.width * 0.62, box.y + box.height * 0.42)
