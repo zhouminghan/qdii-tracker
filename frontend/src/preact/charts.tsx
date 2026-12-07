@@ -91,6 +91,7 @@ export function LineChart(props: {
   return (
     <div class="chart-wrap">
       <svg viewBox={`0 0 ${width} ${height}`} class="chart-svg" role="img" aria-label={props.label} preserveAspectRatio="none" onMouseMove={onMove} onMouseLeave={() => setHoverIndex(null)}>
+        <title>{props.label ?? '折线图'}</title>
         {ticks.map((tick) => {
           const y = height - 4 - ((tick - y0) / (y1 - y0 || 1)) * (height - 8)
           return (
@@ -122,6 +123,7 @@ export function BarChart(props: {
 
   return (
     <svg viewBox={`0 0 ${width} ${height}`} class="chart-svg" role="img" preserveAspectRatio="none">
+      <title>柱状图</title>
       {ticks.map((tick) => {
         const y = height - 4 - ((tick - lo) / (hi - lo || 1)) * (height - 8)
         return (
@@ -167,6 +169,7 @@ export function Heatmap(props: {
 
   return (
     <svg viewBox={`0 0 ${width} ${height}`} class="chart-svg" role="img">
+      <title>热力图</title>
       {props.yLabels.map((label, row) => (
         <text key={label} x="0" y={row * (cell + gap) + cell / 2 + 4} style={AXIS_STYLE}>{label}</text>
       ))}
@@ -200,6 +203,7 @@ export function PieChart(props: {
 
   return (
     <svg viewBox={`0 0 ${size} ${size}`} height={height} class="chart-svg" role="img">
+      <title>饼图</title>
       {props.items.map((item, index) => {
         const sweep = (item.value / total) * Math.PI * 2
         const x0 = center + Math.cos(angle) * center * 0.72

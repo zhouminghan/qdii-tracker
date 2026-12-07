@@ -308,7 +308,7 @@ export function MarketPage() {
                         </div>
                       )}
                       {heatmapMode === 'year' ? (
-                        <div class="annual-heat-grid" role="list" aria-label="纳指年度涨跌热力图">
+                        <div class="annual-heat-grid" aria-label="纳指年度涨跌热力图">
                           {nasdaq?.annual.map((item) => (
                             <article key={item.year} class={`annual-heat-cell ${item.return_pct > 0 ? 'heat-up' : item.return_pct < 0 ? 'heat-down' : 'heat-flat'} ${item.is_ytd ? 'is-ytd' : ''}`} style={heatCellStyle(item.return_pct)}>
                               <span>{item.year}{item.is_ytd && <small class="ytd-tag">YTD</small>}</span><strong>{formatPercent(item.return_pct)}</strong><small>日线回撤 {formatPercent(item.max_drawdown_pct)}</small>

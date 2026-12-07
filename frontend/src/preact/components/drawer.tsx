@@ -76,7 +76,7 @@ export function Drawer(props: {
           </div>
           <button class="icon-button" type="button" aria-label="关闭" onClick={props.onClose}>×</button>
         </header>
-        <div class="drawer-body">{props.children}</div>
+        <div class="drawer-body" tabindex={0}>{props.children}</div>
         {props.footer && <footer class="drawer-footer">{props.footer}</footer>}
       </section>
     </div>
