@@ -68,12 +68,6 @@ export function movementSurfaceClass(value: unknown): string {
   return number > 0 ? 'surface-up' : 'surface-down'
 }
 
-export function formatFee(value: unknown): string {
-  const number = asNumber(value)
-  if (number === null || number <= 0) return '--'
-  return `${parseFloat(number.toFixed(2))}%`
-}
-
 export function daysSince(value: string | null | undefined, now = new Date()): number | null {
   if (!value) return null
   const parsed = new Date(`${value.slice(0, 10)}T00:00:00+08:00`)

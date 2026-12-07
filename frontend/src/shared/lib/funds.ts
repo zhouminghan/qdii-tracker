@@ -35,16 +35,6 @@ export function representativeNavDate(dates: Array<string | null | undefined>): 
   return best
 }
 
-export function fundPrice(series: FundSeries, isEtf: boolean): number | null {
-  const share = getDefaultShare(series)
-  return asNumber(isEtf ? share.etf_price ?? share.nav : share.nav)
-}
-
-export function fundChange(series: FundSeries, isEtf: boolean): number | null {
-  const share = getDefaultShare(series)
-  return asNumber(isEtf ? share.etf_change_pct ?? share.daily_change : share.daily_change)
-}
-
 export function compareMissingLast(a: unknown, b: unknown): number {
   const left = asNumber(a)
   const right = asNumber(b)

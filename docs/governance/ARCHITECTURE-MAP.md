@@ -4,8 +4,8 @@
 
 ## 1. 技术栈
 
-- 前端：Vue 3 + TypeScript + Vite + Pinia + Vue Router；TanStack Table（部分）、
-  Apache ECharts、Dexie/IndexedDB、html-to-image、Lucide 图标。
+- 前端：Vue 3 + TypeScript + Vite + Pinia + Vue Router；Apache ECharts、
+  Dexie/IndexedDB、html-to-image、Lucide 图标。
 - 测试：Vitest + Vue Test Utils + Playwright（仅 Chromium）+ axe-core。
 - 数据：Python + AKShare / 东方财富 / 雪球 / 天天基金 / 新浪 / Yahoo 等公开源，
   产出静态 JSON 到 `web/data/`，GitHub Pages 纯静态部署。

@@ -67,7 +67,7 @@
 ## 技术栈
 
 - Vue 3、TypeScript、Vite、Vue Router、Pinia。
-- TanStack Table PoC 与纯函数排序层。
+- 纯函数排序层。
 - Apache ECharts。
 - Dexie / IndexedDB。
 - Vitest、Vue Test Utils、Playwright、axe-core。

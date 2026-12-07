@@ -75,7 +75,7 @@ Python 分为 `sources/ -> pipeline/ -> checks/`，职责边界基本清楚，�
 | 旧实现 | 新归属 |
 |--------|--------|
 | `main.js` 数据加载 | `shared/infrastructure` + Pinia store |
-| `main.js` 表格/筛选/排序 | `features/funds` + TanStack Table |
+| `main.js` 表格/筛选/排序 | `features/funds` + 纯函数排序层 |
 | `main.js` 详情/走势入口 | `features/funds` drawer + ECharts |
 | 市场模块 | `pages/MarketPage` + 共享指标组件 |
 | `portfolio.js` | `features/portfolio` + Dexie repository |
