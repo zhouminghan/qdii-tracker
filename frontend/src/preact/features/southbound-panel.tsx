@@ -67,7 +67,7 @@ export function SouthboundPanel() {
         <label class="inline-search"><input value={quickSearch.value} onInput={(event) => { quickSearch.value = (event.target as HTMLInputElement).value }} type="search" placeholder="产品名、代码、ISIN、银行码、币种" aria-label="搜索南向通基金代码和份额" />{quickSearch.value && <button type="button" aria-label="清空南向通搜索" onClick={() => { quickSearch.value = '' }}>×</button>}</label>
       </div>
       <div class="southbound-coverage"><p>{payload.coverage_note}</p>{payload.coverage_source_url && <a href={payload.coverage_source_url} target="_blank" rel="noreferrer">查看银行完整名单 ↗</a>}</div>
-      <div class="table-shell fund-table-shell southbound-table-shell">
+      <div class="table-shell fund-table-shell southbound-table-shell" tabindex={0}>
         <table class="data-table fund-table southbound-table">
           <caption id="southbound-title">跨境理财通南向通基金份额</caption>
           <thead><tr><th scope="col">产品 / 份额</th><th scope="col">币种</th><th scope="col">银行码</th><th scope="col">官方代码</th><th scope="col" class="align-right">净值</th><th scope="col" class="align-right">近 1 年</th><th scope="col">销售渠道</th></tr></thead>
