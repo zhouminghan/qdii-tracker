@@ -1,5 +1,6 @@
 import type { ComponentChildren } from 'preact'
 import { useEffect, useRef } from 'preact/hooks'
+import { createPortal } from 'preact/compat'
 
 export function Drawer(props: {
   open: boolean
@@ -55,7 +56,7 @@ export function Drawer(props: {
   }, [props.open])
 
   if (!props.open) return null
-  return (
+  return createPortal((
     <div class="drawer-layer" onClick={(event) => {
       if (event.target === event.currentTarget) props.onClose()
     }}>
@@ -79,5 +80,5 @@ export function Drawer(props: {
         {props.footer && <footer class="drawer-footer">{props.footer}</footer>}
       </section>
     </div>
-  )
+  ), document.body)
 }
