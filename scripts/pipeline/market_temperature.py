@@ -16,7 +16,7 @@ import json
 from datetime import datetime
 
 from core.constants import DATA_DIR
-from core.utils import beijing_now_iso, read_json, requests_get, write_json
+from core.utils import beijing_now_iso, read_json, requests_get, safe_float, write_json
 
 # ============================================================
 # 可配置：权重 / 区间 / 指标映射锚点
@@ -187,22 +187,14 @@ def build_interpretation(raw, scores):
 # ============================================================
 # 数据抓取（每个函数独立容错，返回 raw dict 或 None）
 # ============================================================
-def _to_float(v):
-    try:
-        f = float(v)
-        return f if f == f else None
-    except (TypeError, ValueError):
-        return None
-
-
 def fetch_nasdaq_trend():
     import akshare as ak
 
     df = ak.index_us_stock_sina(symbol=".NDX")
     if df is None or len(df) == 0:
         return None
-    close = _to_float(df.iloc[-1]["close"])
-    ma200 = _to_float(df["close"].tail(200).mean())
+    close = safe_float(df.iloc[-1]["close"])
+    ma200 = safe_float(df["close"].tail(200).mean())
     if close is None or ma200 is None or ma200 <= 0:
         return None
     pct = (close - ma200) / ma200 * 100
@@ -232,7 +224,7 @@ def fetch_treasury_10y():
     df = ak.bond_zh_us_rate(start_date=start)
     if df is None or len(df) == 0:
         return None
-    value = _to_float(df.iloc[-1].get("美国国债收益率10年"))
+    value = safe_float(df.iloc[-1].get("美国国债收益率10年"))
     if value is None:
         return None
     return {"value": round(value, 2), "date": str(df.iloc[-1]["日期"])[:10], "source": "东方财富"}
@@ -244,7 +236,7 @@ def fetch_dxy():
     df = ak.index_global_hist_em(symbol="美元指数")
     if df is None or len(df) == 0:
         return None
-    value = _to_float(df.iloc[-1].get("最新价"))
+    value = safe_float(df.iloc[-1].get("最新价"))
     if value is None:
         return None
     return {"value": round(value, 2), "date": str(df.iloc[-1]["日期"])[:10]}
@@ -261,7 +253,7 @@ def _fetch_vix_yahoo():
     value = None
     date = None
     for ts, close in zip(timestamps, closes):
-        f = _to_float(close)
+        f = safe_float(close)
         if f is not None:
             value = f
             date = datetime.utcfromtimestamp(ts).strftime("%Y-%m-%d")

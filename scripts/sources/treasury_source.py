@@ -11,7 +11,7 @@ import csv
 import io
 from datetime import datetime, timedelta
 
-from core.utils import beijing_now, requests_get
+from core.utils import beijing_now, requests_get, safe_float
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)"}
 TREASURY_URL = (
@@ -23,20 +23,13 @@ FRED_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}&cosd=
 
 
 def _to_float(v):
-    try:
-        f = float(v)
-        return round(f, 2) if f == f else None
-    except (TypeError, ValueError):
-        return None
+    number = safe_float(v)
+    return round(number, 2) if number is not None else None
 
 
 def _to_float_raw(v):
     """不四舍五入的安全转浮点（供 FRED CSV 解析，精度由调用方决定）。"""
-    try:
-        f = float(v)
-        return f if f == f else None
-    except (TypeError, ValueError):
-        return None
+    return safe_float(v)
 
 
 def _normalize_date(raw):

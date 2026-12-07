@@ -16,7 +16,7 @@ import html
 from datetime import datetime, timezone
 
 from core.constants import DATA_DIR, CATEGORIES, ROOT_DIR
-from core.utils import write_json
+from core.utils import safe_float, write_json
 from pipeline import market_snapshot, public_catalog
 
 
@@ -27,16 +27,6 @@ def _load_categories():
         if fp.exists():
             out[cat] = json.loads(fp.read_text(encoding="utf-8"))
     return out
-
-
-def _to_float(v):
-    if v is None or v == "":
-        return None
-    try:
-        f = float(v)
-        return f if f == f else None
-    except (TypeError, ValueError):
-        return None
 
 
 def build_snapshot():
@@ -81,21 +71,21 @@ def build_snapshot():
 
 def build_rss(snapshot, generated_at):
     items = sorted(
-        [f for f in snapshot["funds"] if _to_float(f.get("daily_change")) is not None],
-        key=lambda f: abs(_to_float(f.get("daily_change"))),
+        [f for f in snapshot["funds"] if safe_float(f.get("daily_change")) is not None],
+        key=lambda f: abs(safe_float(f.get("daily_change"))),
         reverse=True,
     )[:20]
 
     pub = datetime.now(timezone.utc).strftime("%a, %d %b %Y %H:%M:%S GMT")
     rows = []
     for f in items:
-        chg = _to_float(f.get("daily_change"))
+        chg = safe_float(f.get("daily_change"))
         title = f"{f['name']} {chg:+.2f}%"
         desc = (
             f"代码 {f.get('code')} · 分类 {f.get('category')} · "
             f"净值/价格 {f.get('nav')} · 净值日 {f.get('nav_date')} · "
             f"申购 {f.get('buy_status') or '--'}"
-            + (f" · 溢价 {_to_float(f.get('etf_premium')):+.2f}%" if f.get("etf_premium") is not None else "")
+            + (f" · 溢价 {safe_float(f.get('etf_premium')):+.2f}%" if f.get("etf_premium") is not None else "")
         )
         rows.append(
             "  <item>\n"

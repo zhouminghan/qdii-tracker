@@ -38,6 +38,11 @@ def _load_cat(path):
         return json.load(f)
 
 
+def _cat_label(path):
+    """从文件路径得到分类名（供 --cat 过滤与输出展示使用）。"""
+    return os.path.splitext(os.path.basename(path))[0]
+
+
 def _today():
     return datetime.now().date()
 
@@ -48,7 +53,7 @@ def _check_missing_nav():
     today = _today()
     for path in _data_files():
         data = _load_cat(path)
-        cat_name = data.get("meta", {}).get("name", os.path.basename(path))
+        cat_name = _cat_label(path)
         for series in data.get("series", []):
             for share in series.get("shares", []):
                 # 场内 ETF 无 nav 字段（用 etf_price），跳过净值缺失检测
@@ -80,7 +85,7 @@ def _check_buy_status_anomaly():
     issues = []
     for path in _data_files():
         data = _load_cat(path)
-        cat_name = data.get("meta", {}).get("name", os.path.basename(path))
+        cat_name = _cat_label(path)
         for series in data.get("series", []):
             for share in series.get("shares", []):
                 status = share.get("buy_status", "")
@@ -102,7 +107,7 @@ def _check_missing_limit():
     issues = []
     for path in _data_files():
         data = _load_cat(path)
-        cat_name = data.get("meta", {}).get("name", os.path.basename(path))
+        cat_name = _cat_label(path)
         for series in data.get("series", []):
             for share in series.get("shares", []):
                 status = share.get("buy_status", "") or ""
@@ -121,28 +126,31 @@ def _check_missing_limit():
 
 
 def _check_nav_regression():
-    """净值日期回退检测"""
+    """净值停滞检测：任一分类的最新 nav_date 早于今天 3 天以上则告警。"""
     issues = []
+    today = _today()
     for path in _data_files():
         data = _load_cat(path)
-        meta = data.get("meta", {})
-        last_nav = meta.get("last_nav_date", "")
-        generated = meta.get("generated_at", "")
-        if generated and last_nav:
+        newest = ""
+        for series in data.get("series", []):
+            for share in series.get("shares", []):
+                nav_date = share.get("nav_date") or ""
+                if nav_date > newest:
+                    newest = nav_date
+        if newest:
             try:
-                gen_dt = datetime.fromisoformat(generated.replace("Z", "+00:00"))
-                nav_dt = datetime.strptime(last_nav, "%Y-%m-%d")
-                if (gen_dt.date() - nav_dt.date()).days > 3:
+                nav_dt = datetime.strptime(newest, "%Y-%m-%d").date()
+                if (today - nav_dt).days > 3:
                     issues.append({
                         "severity": "error",
                         "category": "nav_stale",
                         "fund_code": "",
-                        "fund_name": meta.get("name", "?"),
-                        "cat": meta.get("name", os.path.basename(path)),
+                        "fund_name": _cat_label(path),
+                        "cat": _cat_label(path),
                         "suggestion": "数据超过 3 天未更新，检查 pipeline.fill 是否正常运行",
                         "auto_fix": False
                     })
-            except Exception:
+            except ValueError:
                 pass
     return issues
 
@@ -152,7 +160,7 @@ def _check_fee_anomalies():
     issues = []
     for path in _data_files():
         data = _load_cat(path)
-        cat_name = data.get("meta", {}).get("name", os.path.basename(path))
+        cat_name = _cat_label(path)
         for series in data.get("series", []):
             for share in series.get("shares", []):
                 mgmt_fee = share.get("mgmt_fee", 0)

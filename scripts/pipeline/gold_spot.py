@@ -13,7 +13,7 @@ import re
 from datetime import datetime, timedelta, timezone
 
 from core.constants import DATA_DIR
-from core.utils import beijing_now_iso, read_json, requests_get, write_json
+from core.utils import beijing_now_iso, read_json, requests_get, safe_float, write_json
 
 AU_URL = "https://api.jijinhao.com/quoteCenter/realTime.htm?codes=JO_71"
 AU_HEADERS = {
@@ -29,16 +29,8 @@ OUTPUT_FP = DATA_DIR / "gold-spot.json"
 BJ = timezone(timedelta(hours=8))
 
 
-def _finite(value):
-    try:
-        number = float(value)
-        return number if number == number else None
-    except (TypeError, ValueError):
-        return None
-
-
 def _stamp(ms):
-    value = _finite(ms)
+    value = safe_float(ms)
     if value is None or value <= 0:
         return None
     # jijinhao returns milliseconds.
@@ -53,14 +45,14 @@ def parse_au9999(text):
         return None
     payload = json.loads(match.group(1))
     quote = payload.get("JO_71") or {}
-    price = _finite(quote.get("q64"))
+    price = safe_float(quote.get("q64"))
     if price is None or price <= 0:
         return None
     updated = _stamp(quote.get("time"))
     return {
         "price": round(price, 2),
-        "change": _finite(quote.get("q70")),
-        "change_pct": _finite(quote.get("q80")),
+        "change": safe_float(quote.get("q70")),
+        "change_pct": safe_float(quote.get("q80")),
         "as_of": updated[:10] if updated else None,
         "source": "金投网 Au9999",
         "source_updated_at": updated,
@@ -76,8 +68,8 @@ def parse_xau(text):
     fields = match.group(1).split(",")
     if len(fields) < 14:
         return None
-    price = _finite(fields[0])
-    previous = _finite(fields[7])
+    price = safe_float(fields[0])
+    previous = safe_float(fields[7])
     if price is None or price <= 0:
         return None
     change = price - previous if previous and previous > 0 else None

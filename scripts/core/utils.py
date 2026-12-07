@@ -76,6 +76,19 @@ def to_float(v):
         return None
 
 
+def safe_float(v):
+    """不带清洗的最小安全转浮点：失败或 NaN 返回 None。
+
+    与 to_float 的差别：不剥离 % / 千分位，也不处理 pandas NA。
+    供解析 CSV/JSON 数字字段的模块共用，避免各自再写一遍 float()。
+    """
+    try:
+        number = float(v)
+        return number if number == number else None
+    except (TypeError, ValueError):
+        return None
+
+
 def read_json(path: Path) -> dict:
     """统一 JSON 读取"""
     with open(path, encoding="utf-8") as f:

@@ -10,7 +10,7 @@ import re
 from datetime import timedelta, timezone
 
 from core.constants import DATA_DIR
-from core.utils import beijing_now_iso, read_json, requests_get, write_json
+from core.utils import beijing_now_iso, read_json, requests_get, safe_float, write_json
 
 URL = "https://hq.sinajs.cn/list=fx_susdcny,fx_susdcnh,fx_susdjpy,fx_susdhkd,fx_scnyhkd"
 HEADERS = {
@@ -29,14 +29,6 @@ SYMBOL_MAP = {
 }
 
 
-def _finite(value):
-    try:
-        number = float(value)
-        return number if number == number else None
-    except (TypeError, ValueError):
-        return None
-
-
 def parse_quote_line(line):
     """解析单行 Sina 外汇报价；返回 (symbol, quote) 或 (None, None)。"""
     match = re.match(r'var hq_str_(\w+)="([^"]*)"', line.strip())
@@ -46,7 +38,7 @@ def parse_quote_line(line):
     fields = body.split(",")
     if len(fields) < 18:
         return None, None
-    price = _finite(fields[8])
+    price = safe_float(fields[8])
     if price is None or price <= 0:
         return None, None
     date = fields[17] or ""
@@ -54,8 +46,8 @@ def parse_quote_line(line):
     updated = f"{date}T{clock}+08:00" if date and clock else None
     return symbol, {
         "price": round(price, 6),
-        "change": _finite(fields[11]),
-        "change_pct": _finite(fields[10]),
+        "change": safe_float(fields[11]),
+        "change_pct": safe_float(fields[10]),
         "as_of": date or None,
         "source": f"新浪财经 {symbol}",
         "source_updated_at": updated,

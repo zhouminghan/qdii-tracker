@@ -19,7 +19,7 @@ from datetime import datetime, timedelta, timezone
 import requests
 
 from core.constants import DATA_DIR
-from core.utils import beijing_now_iso, beijing_year, read_json, write_json
+from core.utils import beijing_now_iso, beijing_year, read_json, safe_float, write_json
 
 # ============================================================
 # 可配置：标的与输出
@@ -47,14 +47,6 @@ UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)"}
 # ============================================================
 # 纯计算（可单测）
 # ============================================================
-def _to_float(v):
-    try:
-        f = float(v)
-        return f if f == f else None
-    except (TypeError, ValueError):
-        return None
-
-
 def _dedupe_points(points):
     """把 [(year, month, close)] 按年月去重（后值覆盖），返回升序列表。"""
     seen = {}
@@ -68,7 +60,7 @@ def _dedupe_daily(points):
     """把 [(year, month, day, close)] 按日去重（后值覆盖），返回升序列表。"""
     seen = {}
     for y, m, d, c in points:
-        value = _to_float(c)
+        value = safe_float(c)
         if value is not None:
             seen[(int(y), int(m), int(d))] = value
     return [(y, m, d, c) for (y, m, d), c in sorted(seen.items())]
@@ -289,7 +281,7 @@ def _yahoo_daily_chunk(symbol, period1, period2, retries=3):
             closes = (result.get("indicators", {}).get("quote") or [{}])[0].get("close") or []
             points = []
             for t, c in zip(ts, closes):
-                f = _to_float(c)
+                f = safe_float(c)
                 if f is None:
                     continue
                 d = datetime.fromtimestamp(t, tz=timezone.utc)
@@ -328,7 +320,7 @@ def _parse_sina_daily(symbol=".NDX"):
     points = []
     for _, row in df.iterrows():
         date = str(row.get("date"))[:10]
-        close = _to_float(row.get("close"))
+        close = safe_float(row.get("close"))
         if not date or close is None:
             continue
         try:
