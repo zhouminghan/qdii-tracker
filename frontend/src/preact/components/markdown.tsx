@@ -7,7 +7,11 @@ function Inline(props: { tokens: MarkdownToken[] }): JSX.Element {
       {props.tokens.map((token, index) => {
         if (token.type === 'link') return <a key={index} href={token.href} target="_blank" rel="noreferrer">{token.text}</a>
         if (token.type === 'strong') return <strong key={index}>{token.text}</strong>
-        if (token.type === 'image') return <img key={index} src={token.href} alt={token.text} loading="lazy" />
+        if (token.type === 'image') return (
+          <a key={index} class="markdown-image-link" href={token.href} target="_blank" rel="noreferrer">
+            <img src={token.href} alt={token.text} loading="lazy" referrerpolicy="no-referrer" />
+          </a>
+        )
         return <span key={index}>{token.text}</span>
       })}
     </>

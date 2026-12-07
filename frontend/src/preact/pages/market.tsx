@@ -9,7 +9,7 @@ import {
   movementSurfaceClass,
 } from '@/shared/lib/format'
 import { fxLabel } from '@/shared/lib/market'
-import { marketFreshness } from '@/shared/lib/market-freshness'
+import { marketFreshness, quoteFreshness } from '@/shared/lib/market-freshness'
 import { DCA_BANDS, strategyOf } from '@/shared/lib/dca'
 import { dailyChange, filterTimeSeries, TIME_RANGES, type TimeRange } from '@/shared/lib/time-series'
 import { MARKET_INDEX_LABELS, TECH_LABELS } from '@/shared/constants/funds'
@@ -152,6 +152,11 @@ export function MarketPage() {
 
   const techItems = Object.entries(snapshot?.big_tech.items ?? {})
 
+  function indexFreshness(key: string, fallbackAsOf: string | null | undefined) {
+    const live = liveIndices.value[key]
+    return live?.asOf ? quoteFreshness(live, 'index') : marketFreshness(fallbackAsOf, 'index')
+  }
+
   function infoButton(label: string, ids: string[], title: string) {
     return <button class="icon-button" type="button" aria-label={`了解 ${label}`} onClick={() => { setSelectedKnowledge(ids); setKnowledgeTitle(title) }}>?</button>
   }
@@ -209,7 +214,7 @@ export function MarketPage() {
                   <span class="index-name">{MARKET_INDEX_LABELS[key] || key}</span>
                   <strong class="mono">{quote.price === null ? '暂无数据' : formatNumber(quote.price)}</strong>
                   <span class={`mono ${movementClass(quote.change_pct)}`}>{formatPercent(quote.change_pct)}</span>
-                  <small class="index-meta"><span>{formatDate(quote.as_of)}</span><span class={`freshness-badge is-${marketFreshness(quote.as_of, 'index').tone}`}>{marketFreshness(quote.as_of, 'index').label}</span></small>
+                  <small class="index-meta"><span>{formatDate(quote.as_of)}</span><span class={`freshness-badge is-${indexFreshness(key, quote.as_of).tone}`}>{indexFreshness(key, quote.as_of).label}</span></small>
                 </button>
               ))}
             </div>
