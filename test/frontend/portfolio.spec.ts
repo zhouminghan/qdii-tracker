@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { applySell } from '@/stores/portfolio'
+import { applySell } from '@/shared/lib/portfolio-math'
 import type { Position } from '@/types/local'
 
 const position: Position = {
