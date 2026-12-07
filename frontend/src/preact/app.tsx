@@ -1,20 +1,17 @@
 import { useEffect, useState } from 'preact/hooks'
-import { resolvedTheme, toggleTheme, applyTheme, syncSystemTheme } from './store/settings'
+import { applyTheme, syncSystemTheme } from './store/settings'
 import { toasts, dismiss } from './store/ui'
 import { PortfolioPage } from './pages/portfolio'
 import { ResearchPage } from './pages/research'
 import { MarketPage } from './pages/market'
 import { FundsPage } from './pages/funds'
+import { load as loadData } from './store/data'
+import { AppHeader } from './widgets/app-header'
+import { BottomNav } from './widgets/bottom-nav'
+import { SettingsDrawer } from './widgets/settings-drawer'
 
 const ROUTES = ['funds', 'market', 'portfolio', 'research'] as const
 type Route = (typeof ROUTES)[number]
-
-const LABELS: Record<Route, string> = {
-  funds: '基金',
-  market: '市场',
-  portfolio: '账户',
-  research: '笔记',
-}
 
 function currentRoute(): Route {
   const hash = window.location.hash.replace(/^#\/?/, '')
@@ -27,30 +24,21 @@ export function App() {
   useEffect(() => {
     applyTheme()
     syncSystemTheme()
+    void loadData()
     const onHash = () => setRoute(currentRoute())
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
 
+  function focusMain(): void {
+    document.getElementById('main-content')?.focus()
+  }
+
   return (
-    <div class="app-shell">
-      <header class="app-header">
-        <a class="app-brand" href="#/funds">
-          <strong>QDII Tracker</strong>
-          <span>个人基金与笔记终端</span>
-        </a>
-        <nav class="main-nav" aria-label="主导航">
-          {ROUTES.map((key) => (
-            <a key={key} href={`#/${key}`} class={key === route ? 'nav-link active' : 'nav-link'}>
-              {LABELS[key]}
-            </a>
-          ))}
-        </nav>
-        <button class="icon-button" type="button" onClick={toggleTheme} aria-label="切换主题">
-          {resolvedTheme.value === 'dark' ? '☀' : '☾'}
-        </button>
-      </header>
-      <main id="main-content" class="app-main">
+    <>
+      <a class="skip-link" href="#main-content" onClick={(event) => { event.preventDefault(); focusMain() }}>跳到主内容</a>
+      <AppHeader route={route} />
+      <main id="main-content" class="app-main" tabindex={-1}>
         {route === 'portfolio'
           ? <PortfolioPage />
           : route === 'research'
@@ -59,6 +47,8 @@ export function App() {
               ? <MarketPage />
               : <FundsPage />}
       </main>
+      <BottomNav route={route} />
+      <SettingsDrawer />
       <div class="toast-region" aria-live="polite">
         {toasts.value.map((item) => (
           <div key={item.id} class={`toast toast-${item.tone}`} role="status">
@@ -67,6 +57,6 @@ export function App() {
           </div>
         ))}
       </div>
-    </div>
+    </>
   )
 }

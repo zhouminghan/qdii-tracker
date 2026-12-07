@@ -37,6 +37,8 @@ let etfLivePromise: Promise<void> | null = null
 let indexLivePromise: Promise<void> | null = null
 
 const categories = computed(() => catalog.value?.data.categories ?? null)
+export const generatedAt = computed(() => catalog.value?.generated_at ?? '')
+export const quality = computed(() => catalog.value?.quality ?? null)
 
 export const allRows = computed<FundRow[]>(() => {
   const cats = categories.value
