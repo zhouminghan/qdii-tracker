@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
 import requests
 
 from core.utils import (
-    to_float, read_json, write_json, parse_scale, calc_series_scale,
+    to_float, read_json, write_json, parse_scale, calc_series_scale, category_aggregates,
     call_ak, requests_get, normalize_share_keys, normalize_holdings_keys,
     bump_generated_at,
 )
@@ -48,6 +48,15 @@ def test_parse_scale():
     assert parse_scale("31.11亿份") == 31.11
     assert parse_scale("") is None
     assert parse_scale("nan") is None
+
+
+def test_category_aggregates_rounds_scale_and_counts_series():
+    series = [
+        {"series_scale": 1.5},
+        {"series_scale": None},
+        {"series_scale": 2.5},
+    ]
+    assert category_aggregates(series) == (3, 4.0)
 
 def test_calc_series_scale():
     shares = [

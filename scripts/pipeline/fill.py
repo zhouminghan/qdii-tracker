@@ -9,7 +9,7 @@ import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from core.constants import CATEGORIES, OTC_CATEGORIES, ETF_CATEGORIES, CONFIG_DIR, DATA_DIR, ETF_SKIP_FIELDS, ALWAYS_OVERWRITE_FIELDS, ETF_CODE_PREFIXES
-from core.utils import read_json, write_json, bump_generated_at, normalize_share_keys, beijing_now_iso, calc_series_scale
+from core.utils import read_json, write_json, bump_generated_at, normalize_share_keys, beijing_now_iso, calc_series_scale, category_aggregates
 from sources.eastmoney_source import fetch_lsjz, fetch_pzd, fetch_f10, fetch_fee_rules
 from sources.akshare_source import fetch_ytd, fetch_inception_return, fetch_etf_data, fetch_purchase_data, fetch_rank_data
 from sources.ths_source import apply_ths_limit_fallback, merge_purchase_info
@@ -461,6 +461,7 @@ def _write_back(data_dir, loaded_data):
             a_rmb = [sh for sh in s["shares"] if sh.get("share_class") in ("A", "默认") and sh.get("currency", "人民币") == "人民币"]
             if a_rmb and a_rmb[0].get("scale"): s["series_scale"] = a_rmb[0]["scale"]
             elif not s.get("series_scale"): s["series_scale"] = next((sh.get("scale") for sh in s["shares"] if sh.get("scale")), 0)
+        d["series_count"], d["total_scale"] = category_aggregates(d["series"])
         fp = data_dir / f"{cat}.json"
         normalize_share_keys(d)
         write_json(fp, d)
@@ -488,7 +489,7 @@ def _fill_etf_prices(data_dir, only_codes):
                 etf_updated += 1
         # 场内每系列单份额，series_scale 直接跟随份额规模；total_scale 同步重算
         series["series_scale"] = calc_series_scale(series.get("shares", []))
-    etf_data["total_scale"] = round(sum(s.get("series_scale") or 0 for s in etf_data.get("series", [])), 2)
+    etf_data["series_count"], etf_data["total_scale"] = category_aggregates(etf_data.get("series", []))
     normalize_share_keys(etf_data)
     write_json(etf_fp, etf_data)
     print(f"  💾 ETF 场内价/规模 {etf_updated} 只")

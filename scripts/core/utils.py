@@ -251,6 +251,12 @@ def calc_series_scale(shares: list) -> float:
     return next((s.get("scale") for s in shares if s.get("scale")), 0)
 
 
+def category_aggregates(series: list) -> tuple[int, float]:
+    """返回分类的 (series_count, total_scale)，供写盘与门禁共用同一口径。"""
+    total = round(sum(s.get("series_scale") or 0 for s in series), 2)
+    return len(series), total
+
+
 def parse_scale(scale_str: str) -> float:
     """
     解析规模字符串 '31.11亿' -> 31.11（亿元）。

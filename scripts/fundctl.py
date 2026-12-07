@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from core.constants import CATEGORIES, DATA_DIR, DATA_SCHEMA_VERSION, HOLDINGS_CATEGORIES, ROOT_DIR
 from core.config_loader import get_config, save_config, validate_config
-from core.utils import write_json
+from core.utils import category_aggregates, write_json
 
 # pipeline / checks 模块按命令惰性导入：check / probe / --help 等轻量命令
 # 不应因顶层 import 连带拉取 requests / akshare / pypdf。
@@ -132,6 +132,7 @@ def cmd_remove(args):
             new_series.append(s)
         if len(new_series) != len(data.get("series", [])):
             data["series"] = new_series
+            data["series_count"], data["total_scale"] = category_aggregates(new_series)
             write_json(fp, data)
 
     if not found_any:
@@ -249,6 +250,11 @@ def _all_share_codes() -> set:
         if not fp.exists():
             continue
         d = json.loads(fp.read_text(encoding="utf-8"))
+        expected_count, expected_scale = category_aggregates(d.get("series", []))
+        if d.get("series_count") != expected_count:
+            errors.append(f"{cat}: series_count {d.get('series_count')!r} != 实际 {expected_count}")
+        if d.get("total_scale") != expected_scale:
+            errors.append(f"{cat}: total_scale {d.get('total_scale')!r} != 期望 {expected_scale}")
         for s in d.get("series", []):
             for sh in s.get("shares", []):
                 c = sh.get("code")
