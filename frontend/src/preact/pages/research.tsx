@@ -8,6 +8,7 @@ import { MarkdownNote } from '../components/markdown'
 import { load as loadData, fundByCode } from '../store/data'
 import * as research from '../store/research'
 import { toast } from '../store/ui'
+import { Icon } from '../components/icon'
 
 type View = 'knowledge' | 'notes' | 'watchlist' | 'strategies'
 type EditorType = 'note' | 'watch' | 'strategy'
@@ -179,17 +180,17 @@ export function ResearchPage() {
       </header>
 
       <div class="research-tabs" role="tablist" aria-label="笔记工作区">
-        <button type="button" role="tab" class={activeView === 'notes' ? 'active' : ''} aria-selected={activeView === 'notes'} onClick={() => setActiveView('notes')}>笔记 <span>{research.notes.value.length}</span></button>
-        <button type="button" role="tab" class={activeView === 'knowledge' ? 'active' : ''} aria-selected={activeView === 'knowledge'} onClick={() => setActiveView('knowledge')}>知识库</button>
-        <button type="button" role="tab" class={activeView === 'watchlist' ? 'active' : ''} aria-selected={activeView === 'watchlist'} onClick={() => setActiveView('watchlist')}>观察清单 <span>{research.watchlist.value.length}</span></button>
-        <button type="button" role="tab" class={activeView === 'strategies' ? 'active' : ''} aria-selected={activeView === 'strategies'} onClick={() => setActiveView('strategies')}>策略记录 <span>{research.strategyLogs.value.length}</span></button>
+        <button type="button" role="tab" class={activeView === 'notes' ? 'active' : ''} aria-selected={activeView === 'notes'} onClick={() => setActiveView('notes')}><Icon name="notes" size={16} />笔记 <span>{research.notes.value.length}</span></button>
+        <button type="button" role="tab" class={activeView === 'knowledge' ? 'active' : ''} aria-selected={activeView === 'knowledge'} onClick={() => setActiveView('knowledge')}><Icon name="info" size={16} />知识库</button>
+        <button type="button" role="tab" class={activeView === 'watchlist' ? 'active' : ''} aria-selected={activeView === 'watchlist'} onClick={() => setActiveView('watchlist')}><Icon name="star" size={16} />观察清单 <span>{research.watchlist.value.length}</span></button>
+        <button type="button" role="tab" class={activeView === 'strategies' ? 'active' : ''} aria-selected={activeView === 'strategies'} onClick={() => setActiveView('strategies')}><Icon name="chart" size={16} />策略记录 <span>{research.strategyLogs.value.length}</span></button>
       </div>
 
       {activeView === 'notes' && (
         <section class="research-workspace">
           <div class="research-toolbar">
             <label class="inline-search"><input value={noteSearch} onInput={(event) => setNoteSearch((event.target as HTMLInputElement).value)} type="search" placeholder="搜索标题、正文、代码或标签" aria-label="搜索笔记" /></label>
-            <button class="button button-primary" type="button" onClick={() => openNote()}>新建笔记</button>
+            <button class="button button-primary" type="button" onClick={() => openNote()}><Icon name="plus" size={15} />新建笔记</button>
           </div>
           {!filteredNotes.length ? (
             <div class="page-state">

@@ -17,6 +17,7 @@ import { SouthboundPanel } from '../features/southbound-panel'
 import { allRows, catalog, etfLiveError, etfLiveLoading, load as loadData, refreshEtfQuotes } from '../store/data'
 import { isFavorite } from '../store/settings'
 import { quickSearch, toast } from '../store/ui'
+import { Icon } from '../components/icon'
 
 const SORT_FIELDS: Array<{ key: FundSortKey; label: string }> = [
   { key: 'series_scale', label: '规模' },
@@ -246,7 +247,7 @@ export function FundsPage() {
           )}
 
           <section class="fund-toolbar funds-mobile-search" aria-label="基金筛选">
-            <label class="inline-search"><input value={search.value} onInput={(event) => { search.value = (event.target as HTMLInputElement).value }} type="search" placeholder="代码、名称、公司" aria-label="搜索基金目录（跨分类）" /></label>
+            <label class="inline-search"><input value={search.value} onInput={(event) => { search.value = (event.target as HTMLInputElement).value }} type="search" placeholder="代码、名称、公司" aria-label="搜索基金目录（跨分类）" />{search.value && <button type="button" aria-label="清空搜索" onClick={() => { search.value = '' }}><Icon name="x" size={14} /></button>}</label>
             <div class="mobile-sort"><label><span>排序</span><select class="select" aria-label="排序方式" value={`${sortKey}:${sortDirection}`} onChange={(event) => { const [key, direction] = (event.target as HTMLSelectElement).value.split(':') as [FundSortKey, 'asc' | 'desc']; setSortKey(key); setSortDirection(direction) }}>{sortOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label></div>
           </section>
 

@@ -22,6 +22,7 @@ import { indexLiveError, indexLiveLoading, liveIndices, market, load as loadData
 import { colorMode } from '../store/settings'
 import { toast } from '../store/ui'
 import { MARKET_INDEX_KNOWLEDGE_IDS } from '@/features/market/metricKnowledge'
+import { Icon } from '../components/icon'
 
 const MONTH_LABELS = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月']
 
@@ -158,7 +159,7 @@ export function MarketPage() {
   }
 
   function infoButton(label: string, ids: string[], title: string) {
-    return <button class="icon-button" type="button" aria-label={`了解 ${label}`} onClick={() => { setSelectedKnowledge(ids); setKnowledgeTitle(title) }}>?</button>
+    return <button class="icon-button" type="button" aria-label={`了解 ${label}`} onClick={() => { setSelectedKnowledge(ids); setKnowledgeTitle(title) }}><Icon name="info" size={14} /></button>
   }
 
   return (
@@ -184,7 +185,7 @@ export function MarketPage() {
             <div class="temperature-panel">
               <div class={`temperature-orbit ${snapshot.temperature.band}`} aria-hidden="true"><span>{snapshot.temperature.score}</span></div>
               <div>
-                <div class="temperature-label"><div class="eyebrow">市场温度</div><button class="icon-button" type="button" aria-label="市场温度说明" onClick={() => { setSelectedKnowledge(['market-temperature']); setKnowledgeTitle('市场温度') }}>?</button></div>
+                <div class="temperature-label"><div class="eyebrow">市场温度</div><button class="icon-button" type="button" aria-label="了解 市场温度" onClick={() => { setSelectedKnowledge(['market-temperature']); setKnowledgeTitle('市场温度') }}><Icon name="info" size={14} /></button></div>
                 <h2>{snapshot.temperature.verdict}</h2>
                 <p>{snapshot.temperature.summary}</p>
                 {snapshot.temperature.coverage?.degraded && (

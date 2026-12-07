@@ -1,3 +1,8 @@
+button svg,
+a svg {
+  pointer-events: none;
+}
+
 .button,
 .icon-button,
 .segmented button,

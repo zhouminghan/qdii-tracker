@@ -9,6 +9,7 @@ import { Drawer } from '../components/drawer'
 import { allRows, fundByCode, load as loadData } from '../store/data'
 import * as portfolio from '../store/portfolio'
 import { toast } from '../store/ui'
+import { Icon } from '../components/icon'
 
 type View = 'positions' | 'trades'
 
@@ -285,7 +286,7 @@ export function PortfolioPage() {
                           <td class="align-right mono">¥{formatNumber(row.value)}</td>
                           <td class={`align-right mono ${movementClass(row.pnl)}`}>¥{formatNumber(row.pnl)}</td>
                           <td class={`align-right mono ${movementClass(row.pnlPercent)}`}>{formatPercent(row.pnlPercent)}</td>
-                          <td class="align-center"><button class="icon-button table-delete" type="button" aria-label="删除持仓" onClick={() => { setDeleteCode(row.position.code); setDeleteOpen(true) }}>×</button></td>
+                          <td class="align-center"><button class="icon-button table-delete" type="button" aria-label="删除持仓" onClick={() => { setDeleteCode(row.position.code); setDeleteOpen(true) }}><Icon name="trash" size={14} /></button></td>
                         </tr>
                       ))}
                     </tbody>

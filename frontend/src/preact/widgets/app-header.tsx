@@ -1,5 +1,6 @@
 import { resolvedTheme, settingsOpen, toggleTheme } from '../store/settings'
 import { quickSearch } from '../store/ui'
+import { Icon } from '../components/icon'
 
 const ITEMS = [
   { to: '/market', label: '市场' },
@@ -28,12 +29,12 @@ export function AppHeader(props: { route: string }) {
         </nav>
         <form class="header-search" role="search" onSubmit={applySearch}>
           <input id="header-fund-search" name="fund-search" type="search" aria-label="搜索基金代码、名称或公司" placeholder="搜索基金" autocomplete="off" value={quickSearch.value} onInput={(event) => { quickSearch.value = (event.target as HTMLInputElement).value }} onKeyDown={(event) => { if ((event as KeyboardEvent).key === 'Escape') quickSearch.value = '' }} />
-          {quickSearch.value && <button class="header-search-clear" type="button" aria-label="清空基金搜索" onClick={() => { quickSearch.value = '' }}>×</button>}
+          {quickSearch.value && <button class="header-search-clear" type="button" aria-label="清空基金搜索" onClick={() => { quickSearch.value = '' }}><Icon name="x" size={13} /></button>}
         </form>
         <div class="header-actions">
-          <a class="icon-button" href="https://github.com/zhouminghan/qdii-tracker" target="_blank" rel="noreferrer" aria-label="打开 GitHub 仓库" title="GitHub 仓库">gh</a>
-          <button class="icon-button" type="button" aria-label={resolvedTheme.value === 'dark' ? '切换到浅色主题' : '切换到深色主题'} title={resolvedTheme.value === 'dark' ? '浅色主题' : '深色主题'} onClick={toggleTheme}>{resolvedTheme.value === 'dark' ? '☀' : '☾'}</button>
-          <button class="icon-button" type="button" aria-label="打开设置" title="设置" onClick={() => { settingsOpen.value = true }}>⚙</button>
+          <a class="icon-button" href="https://github.com/zhouminghan/qdii-tracker" target="_blank" rel="noreferrer" aria-label="打开 GitHub 仓库" title="GitHub 仓库"><Icon name="github" size={17} /></a>
+          <button class="icon-button" type="button" aria-label={resolvedTheme.value === 'dark' ? '切换到浅色主题' : '切换到深色主题'} title={resolvedTheme.value === 'dark' ? '浅色主题' : '深色主题'} onClick={toggleTheme}><Icon name={resolvedTheme.value === 'dark' ? 'sun' : 'moon'} size={17} /></button>
+          <button class="icon-button" type="button" aria-label="打开设置" title="设置" onClick={() => { settingsOpen.value = true }}><Icon name="settings" size={17} /></button>
         </div>
       </div>
     </header>

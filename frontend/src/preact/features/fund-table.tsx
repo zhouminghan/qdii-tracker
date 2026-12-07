@@ -12,6 +12,7 @@ import { performanceDisplay, type PerformanceKey } from '@/shared/lib/performanc
 import { allRows, catalog } from '../store/data'
 import { isFavorite, resolvedTheme, toggleFavorite } from '../store/settings'
 import { FundShareComparisonTable } from './fund-share-comparison'
+import { Icon } from '../components/icon'
 
 export function FundTable(props: {
   rows: FundRow[]
@@ -153,7 +154,7 @@ export function FundTable(props: {
                   </td>
                   <td>
                     <div class="fund-identity">
-                      <button class={`favorite-button ${isFavorite(row.default_share_code) ? 'active' : ''}`} type="button" aria-label={isFavorite(row.default_share_code) ? '取消收藏' : '收藏基金'} onClick={(event) => { event.stopPropagation(); toggleFavorite(row.default_share_code) }}>★</button>
+                      <button class={`favorite-button ${isFavorite(row.default_share_code) ? 'active' : ''}`} type="button" aria-label={isFavorite(row.default_share_code) ? '取消收藏' : '收藏基金'} onClick={(event) => { event.stopPropagation(); toggleFavorite(row.default_share_code) }}><Icon name="star" size={14} /></button>
                       <span class={`fund-logo ${logoLetter(row.company).length > 1 ? 'compact' : ''}`} style={{ color: logoColor(row.company), background: `${logoColor(row.company)}16` }}>{logoLetter(row.company)}</span>
                       <div class="fund-name-block">
                         <strong>{props.tab === 'etf' ? row.defaultShare.name : row.display_name}</strong>
@@ -193,7 +194,7 @@ export function FundTable(props: {
                 <span class={`fund-logo ${logoLetter(row.company).length > 1 ? 'compact' : ''}`} style={{ color: logoColor(row.company), background: `${logoColor(row.company)}16` }}>{logoLetter(row.company)}</span>
                 <div class="fund-name-block"><strong>{props.tab === 'etf' ? row.defaultShare.name : row.display_name}</strong><span><span class="mono">{row.default_share_code}</span>{companySuffix(row) && ` · ${companySuffix(row)}`}</span></div>
               </div>
-              <button class={`favorite-button ${isFavorite(row.default_share_code) ? 'active' : ''}`} type="button" aria-label={isFavorite(row.default_share_code) ? '取消收藏' : '收藏基金'} onClick={() => toggleFavorite(row.default_share_code)}>★</button>
+              <button class={`favorite-button ${isFavorite(row.default_share_code) ? 'active' : ''}`} type="button" aria-label={isFavorite(row.default_share_code) ? '取消收藏' : '收藏基金'} onClick={() => toggleFavorite(row.default_share_code)}><Icon name="star" size={16} /></button>
             </div>
             <div class="fund-mobile-metrics">
               <div><span>最新</span><strong class="mono">{priceDisplay(row)}</strong>{showRowNavDate(row) && <small class="row-nav-date">{formatDate(row.defaultShare.nav_date!)}</small>}</div>
