@@ -79,4 +79,5 @@ docs/test-report.md
 
 # Vite 生成资源由构建产生；HTML 与 data 仍追踪
 web/assets/
+.preact-dist/
 *.tsbuildinfo

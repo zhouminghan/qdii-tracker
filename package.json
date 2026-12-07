@@ -12,7 +12,9 @@
   },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
+    "dev:preact": "vite --config vite.preact.config.ts --host 127.0.0.1",
     "build": "vue-tsc --noEmit && vite build",
+    "build:preact": "vue-tsc --noEmit && vite build --config vite.preact.config.ts",
     "typecheck": "vue-tsc --noEmit",
     "lint": "eslint frontend/src test/frontend test/e2e",
     "test": "vitest run",
@@ -30,10 +32,12 @@
     "check": "npm run typecheck && npm run lint && npm run test && npm run build"
   },
   "dependencies": {
+    "@preact/signals": "^2.11.4",
     "dexie": "^4.4.7",
     "echarts": "^6.1.0",
     "html-to-image": "^1.11.13",
     "pinia": "^4.1.0",
+    "preact": "^11.3.0",
     "vue": "^3.5.45",
     "vue-router": "^5.5.1"
   },
@@ -42,6 +46,7 @@
     "@eslint/js": "^10.0.1",
     "@lucide/vue": "^1.73.0",
     "@playwright/test": "^1.65.1",
+    "@preact/preset-vite": "^2.10.6",
     "@types/node": "^26.6.6",
     "@vitejs/plugin-vue": "^6.0.11",
     "@vitest/coverage-v8": "^5.1.0",
