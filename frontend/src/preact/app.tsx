@@ -2,6 +2,7 @@ import { useEffect, useState } from 'preact/hooks'
 import { resolvedTheme, toggleTheme, applyTheme, syncSystemTheme } from './store/settings'
 import { toasts, dismiss } from './store/ui'
 import { PortfolioPage } from './pages/portfolio'
+import { ResearchPage } from './pages/research'
 
 const ROUTES = ['funds', 'market', 'portfolio', 'research'] as const
 type Route = (typeof ROUTES)[number]
@@ -50,6 +51,8 @@ export function App() {
       <main id="main-content" class="app-main">
         {route === 'portfolio'
           ? <PortfolioPage />
+          : route === 'research'
+            ? <ResearchPage />
           : (
               <section class="page-placeholder">
                 <h1>{LABELS[route]}</h1>
