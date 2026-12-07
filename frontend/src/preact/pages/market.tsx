@@ -88,6 +88,9 @@ export function MarketPage() {
     return { key, top: rows.slice(0, 3), bottom: rows.slice(-3).reverse(), complete: rows.length === 12 }
   }), [nasdaq])
 
+  const fullYearCount = useMemo(() => (nasdaq?.annual ?? []).filter((item) => !item.is_ytd).length, [nasdaq])
+  const annualYtd = nasdaq?.annual.find((item) => item.is_ytd) ?? null
+
   const filteredKline = useMemo(() => kline
     ? filterTimeSeries(kline.dates ?? [], kline.close ?? [], indexRange)
     : { startIndex: 0, dates: [], values: [] }, [kline, indexRange])
@@ -149,6 +152,10 @@ export function MarketPage() {
 
   const techItems = Object.entries(snapshot?.big_tech.items ?? {})
 
+  function infoButton(label: string, ids: string[], title: string) {
+    return <button class="icon-button" type="button" aria-label={`了解 ${label}`} onClick={() => { setSelectedKnowledge(ids); setKnowledgeTitle(title) }}>?</button>
+  }
+
   return (
     <div class="page market-page">
       <header class="page-header">
@@ -183,7 +190,7 @@ export function MarketPage() {
             <div class="market-pulse-grid">
               {pulseCards.map((card) => (
                 <article key={card.key} class="pulse-card surface-flat">
-                  <div class="pulse-label"><span>{card.label}</span></div>
+                  <div class="pulse-label"><span>{card.label}</span>{infoButton(card.key === 'vix' ? 'VIX' : '纳指100 TTM PE', [card.key === 'vix' ? 'vix' : 'ttm-pe'], card.label)}</div>
                   <strong class="mono">{card.value}{card.suffix}</strong>
                   <div class="pulse-meta"><small class="mono muted">{formatDate(card.as_of)}</small><span class={`freshness-badge is-${card.freshness.tone}`}>{card.freshness.label}</span></div>
                 </article>
@@ -229,7 +236,7 @@ export function MarketPage() {
             </article>
 
             <article class="panel gold-market-panel">
-              <header class="panel-header"><div><h3>黄金多市场</h3><p class="inline-note">{formatDate(snapshot.gold.as_of)} · 独立行情与本地折算参考分开标注</p></div></header>
+              <header class="panel-header"><div><h3>黄金多市场</h3><p class="inline-note">{formatDate(snapshot.gold.as_of)} · 独立行情与本地折算参考分开标注</p></div>{infoButton('伦敦金 XAU/USD', ['xau-usd'], '伦敦金 XAU/USD')}</header>
               <div class="gold-market-grid">
                 <div class={`gold-market-cell ${movementSurfaceClass(snapshot.gold.au9999.change_pct)}`}>
                   <span class="source-tag is-independent">独立来源</span><span>上海金 au9999</span><strong class="mono">{formatNumber(snapshot.gold.au9999.price)}</strong>
@@ -264,7 +271,7 @@ export function MarketPage() {
           </section>
 
           <section id="market-nasdaq" class="section">
-            <div class="section-header"><div><div class="eyebrow">纳指 100 历史</div><h2>纳指分析</h2></div></div>
+            <div class="section-header"><div><div class="eyebrow">纳指 100 历史</div><h2>纳指分析</h2></div>{nasdaq && <span class="badge">{fullYearCount} 个完整年度{annualYtd && ` + ${annualYtd.year} YTD`}</span>}</div>
             {extraLoading ? <div class="page-state">正在加载历史图谱...</div> : extraError ? <div class="notice notice-warn">{extraError}</div> : (
               <>
                 {nasdaq && (
@@ -310,7 +317,7 @@ export function MarketPage() {
                             <tbody>
                               {nasdaq?.heatmap.rows.map((row, rowIndex) => (
                                 <tr key={nasdaq.heatmap.years[rowIndex]}>
-                                  <th scope="row">{nasdaq.heatmap.years[rowIndex]}</th>
+                                  <th scope="row">{nasdaq.heatmap.years[rowIndex]}{nasdaq.heatmap.years[rowIndex] === nasdaq.heatmap.partial_year && <small class="ytd-tag">进行中</small>}</th>
                                   {row.map((value, monthIndex) => <td key={`${rowIndex}-${monthIndex}`} class={value > 0 ? 'heat-up' : value < 0 ? 'heat-down' : 'heat-flat'} style={heatCellStyle(value)}>{formatPercent(value)}</td>)}
                                 </tr>
                               ))}
@@ -340,8 +347,8 @@ export function MarketPage() {
                           <table class="seasonality-table">
                             <thead><tr><th scope="col">区间</th><th scope="col">月份</th><th scope="col">均值</th><th scope="col">上涨占比</th><th scope="col">样本</th></tr></thead>
                             <tbody>
-                              {window.top.map((row) => <tr key={`${window.key}-top-${row.month}`}><td><span class="badge">最强</span></td><td>{row.month}月</td><td class={`mono ${movementClass(row.avg_pct)}`}>{formatPercent(row.avg_pct)}</td><td class="mono">{formatPercent(row.positive_ratio)}</td><td class="mono">{row.n}</td></tr>)}
-                              {window.bottom.map((row) => <tr key={`${window.key}-bottom-${row.month}`}><td><span class="badge badge-warn">最弱</span></td><td>{row.month}月</td><td class={`mono ${movementClass(row.avg_pct)}`}>{formatPercent(row.avg_pct)}</td><td class="mono">{formatPercent(row.positive_ratio)}</td><td class="mono">{row.n}</td></tr>)}
+                              {window.top.map((row) => <tr key={`${window.key}-top-${row.month}`}><td><span class="badge">最强</span></td><td>{row.month}月</td><td class={`mono ${movementClass(row.avg_pct)}`}>{formatPercent(row.avg_pct)}</td><td class="mono">{formatPercent(row.positive_ratio)}</td><td class="mono">n={row.n}</td></tr>)}
+                              {window.bottom.map((row) => <tr key={`${window.key}-bottom-${row.month}`}><td><span class="badge badge-warn">最弱</span></td><td>{row.month}月</td><td class={`mono ${movementClass(row.avg_pct)}`}>{formatPercent(row.avg_pct)}</td><td class="mono">{formatPercent(row.positive_ratio)}</td><td class="mono">n={row.n}</td></tr>)}
                             </tbody>
                           </table>
                         </section>
@@ -351,7 +358,7 @@ export function MarketPage() {
                 )}
 
                 <article class="panel dca-panel">
-                  <header class="panel-header"><div><h3>VIX &amp; 纳指100 TTM PE 阶梯定投</h3></div>{dca.band ? <span class={`badge dca-${dca.band.tone}`}>{dca.band.label}</span> : <span class="badge badge-warn">数据不足</span>}</header>
+                  <header class="panel-header"><div><h3>VIX &amp; 纳指100 TTM PE 阶梯定投</h3></div>{infoButton('估值指标 PE', ['pe', 'ttm-pe', 'forward-pe', 'cape'], '估值指标')}{dca.band ? <span class={`badge dca-${dca.band.tone}`}>{dca.band.label}</span> : <span class="badge badge-warn">数据不足</span>}</header>
                   <div class="panel-body dca-body">
                     <div class="dca-verdict"><span class="eyebrow">当前动作</span>{dca.band ? <><h3>{dca.band.action}</h3><p>{dca.band.strategy}</p></> : <><h3>无法生成有效策略</h3><p>恐慌贪婪指数缺失，暂不给出定投动作。</p></>}<div class="dca-checks"><span class="badge">{dca.peLabel}</span></div>{dca.note && <p class="inline-note">{dca.note}</p>}</div>
                     <div class="dca-matrix" role="table" aria-label="VIX 与纳指100 TTM PE 阶梯定投矩阵" tabindex={0}>
