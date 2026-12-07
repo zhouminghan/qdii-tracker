@@ -39,37 +39,6 @@
   gap: 12px;
 }
 
-.southbound-summary {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  color: var(--color-text-tertiary);
-  font-size: 0.75rem;
-  white-space: nowrap;
-}
-
-.southbound-summary strong {
-  color: var(--color-text-primary);
-  font-family: var(--font-mono);
-}
-
-.southbound-meta-row {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 9px;
-}
-
-.text-button {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--color-accent);
-  font-size: 0.7rem;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
 .southbound-mobile-search {
   display: none;
 }
@@ -223,10 +192,6 @@
 
 .southbound-channels .chip {
   font-size: 0.66rem;
-}
-
-.southbound-official-link {
-  white-space: nowrap;
 }
 
 .southbound-notes {
@@ -662,13 +627,6 @@
   color: var(--color-text);
 }
 
-.column-info {
-  display: inline-flex;
-  margin-left: 3px;
-  color: var(--color-text-tertiary);
-  vertical-align: -1px;
-}
-
 .expand-col {
   width: 30px;
   padding-right: 0 !important;
@@ -698,10 +656,6 @@
 
 .compare-picker > .button-secondary {
   justify-self: end;
-}
-
-.compare-chip {
-  border: 0;
 }
 
 .expand-button {
@@ -1009,16 +963,6 @@
   gap: 8px;
 }
 
-.purchase-history-heading {
-  align-items: flex-start;
-}
-
-.purchase-history-heading p {
-  margin-top: 2px;
-  color: var(--color-text-tertiary);
-  font-size: 0.7rem;
-}
-
 .limit-evidence-note {
   display: flex;
   flex-wrap: wrap;
@@ -1083,15 +1027,6 @@
   font-size: 0.73rem;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-}
-
-.purchase-history-current {
-  padding: 1px 5px;
-  border: 1px solid color-mix(in srgb, var(--color-accent) 32%, var(--color-border));
-  border-radius: var(--radius-sm);
-  color: var(--color-accent);
-  font-size: 0.66rem;
-  font-weight: 700;
 }
 
 .purchase-history-event {
@@ -1202,11 +1137,6 @@
 
 .fee-rule:last-child {
   border-bottom: 0;
-}
-
-.echart {
-  width: 100%;
-  min-width: 0;
 }
 
 .fund-mobile-list {

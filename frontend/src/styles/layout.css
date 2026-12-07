@@ -24,14 +24,6 @@
   min-width: 190px;
 }
 
-.brand-symbol {
-  display: block;
-  width: 34px;
-  height: 34px;
-  flex: none;
-  border-radius: 9px;
-}
-
 .brand-copy {
   display: flex;
   flex-direction: column;

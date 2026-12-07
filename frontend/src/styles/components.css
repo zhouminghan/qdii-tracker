@@ -307,32 +307,12 @@ a svg {
   color: var(--color-accent);
 }
 
-.status-dot {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--color-text-tertiary);
-}
-
 .status-dot.ok {
   background: var(--color-negative);
 }
 
 .status-dot.warn {
   background: var(--color-warn);
-}
-
-.live-status {
-  align-self: center;
-  color: var(--color-accent);
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  white-space: nowrap;
-}
-
-.live-status.is-error {
-  color: var(--color-danger);
 }
 
 .page-state {
@@ -347,11 +327,6 @@ a svg {
   background: var(--color-surface-raised);
   color: var(--color-text-secondary);
   text-align: center;
-}
-
-.page-state-error {
-  border-color: color-mix(in srgb, var(--color-danger) 35%, var(--color-border));
-  color: var(--color-danger);
 }
 
 .inline-note {
