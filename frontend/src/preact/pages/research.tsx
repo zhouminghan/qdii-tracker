@@ -289,7 +289,7 @@ export function ResearchPage() {
         {formError && <p class="form-error" role="alert">{formError}</p>}
       </Drawer>
 
-      <Drawer open={readerOpen} title={readerNote?.title || '笔记'} eyebrow="笔记全文" side="responsive" onClose={() => setReaderOpen(false)} footer={<><button class="button button-secondary" type="button" onClick={() => readerNote && exportNoteMarkdown(readerNote)}>导出 Markdown</button><button class="button button-primary" type="button" onClick={() => { setReaderOpen(false); readerNote && openNote(readerNote) }}>编辑笔记</button></>}>
+      <Drawer open={readerOpen} title={readerNote?.title || '笔记'} eyebrow="笔记全文" side="responsive" onClose={() => setReaderOpen(false)} footer={<><button class="button button-secondary" type="button" onClick={() => { if (readerNote) exportNoteMarkdown(readerNote) }}>导出 Markdown</button><button class="button button-primary" type="button" onClick={() => { setReaderOpen(false); if (readerNote) openNote(readerNote) }}>编辑笔记</button></>}>
         {readerNote && <article class="note-reader">
           <div class="note-reader-meta"><time datetime={readerNote.updatedAt.slice(0, 10)}>{readerNote.updatedAt.slice(0, 10)}</time><span class="mono">{readerNote.fundCode || '通用'}</span>{readerNote.tags.map((tag) => <span key={tag} class="badge">{tag}</span>)}</div>
           <MarkdownNote text={readerNote.body} />

@@ -1,7 +1,7 @@
 import { createReadStream, existsSync, statSync } from 'node:fs'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import path from 'node:path'
-import vue from '@vitejs/plugin-vue'
+import preact from '@preact/preset-vite'
 import { defineConfig } from 'vitest/config'
 
 const projectRoot = import.meta.dirname
@@ -33,7 +33,7 @@ export default defineConfig({
   root: 'frontend',
   base: './',
   plugins: [
-    vue(),
+    preact(),
     {
       name: 'qdii-public-data',
       configureServer(server) {
@@ -44,6 +44,8 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(import.meta.dirname, 'frontend/src'),
+      react: 'preact/compat',
+      'react-dom': 'preact/compat',
     },
   },
   build: {
