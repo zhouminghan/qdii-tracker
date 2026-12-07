@@ -151,6 +151,13 @@ def cmd_remove(args):
         import datetime
         meta = json.loads(meta_fp.read_text(encoding="utf-8"))
         meta["generated_at"] = datetime.datetime.now().isoformat()
+        for cat in CATEGORIES:
+            cfp = DATA_DIR / f"{cat}.json"
+            if cfp.exists():
+                d = json.loads(cfp.read_text(encoding="utf-8"))
+                series = d.get("series", [])
+                meta.setdefault(cat, {})["series"] = len(series)
+                meta.setdefault(cat, {})["funds"] = sum(len(s.get("shares", [])) for s in series)
         write_json(meta_fp, meta)
 
     # 5. 重新生成前端公共契约
