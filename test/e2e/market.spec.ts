@@ -37,8 +37,11 @@ test('opens an index history drawer and closes it with Escape', async ({ page })
 
 test('uses broker-style movement surfaces on index and pulse cards', async ({ page }) => {
   await page.goto('/#/market')
-  await expect(page.locator('.index-card.surface-up').first()).toBeVisible()
-  await expect(page.locator('.index-card.surface-down').first()).toBeVisible()
+  // 行情方向随交易日变化，不绑定「必有上涨/下跌」；改为校验每张指数卡都带红绿面。
+  const indexCards = page.locator('.index-card')
+  await expect(indexCards.first()).toBeVisible()
+  expect(await indexCards.filter('.surface-up, .surface-down, .surface-flat').count())
+    .toBe(await indexCards.count())
 
   // 指数彼此独立，不再给出合计涨跌家数或平均涨跌幅。
   await expect(page.getByRole('group', { name: '市场广度摘要' })).toHaveCount(0)
@@ -165,9 +168,9 @@ test('opens metric knowledge for indices, VIX, TTM PE, and gold', async ({ page 
 test('recolors movement surfaces across theme and color preference', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'chromium-desktop', 'color preference switch is covered on desktop')
   await page.goto('/#/market')
-  const down = page.locator('.index-card.surface-down').first()
-  await expect(down).toBeVisible()
-  const redUpBackground = await down.evaluate((el) => getComputedStyle(el).backgroundColor)
+  const movement = page.locator('.index-card.surface-down, .index-card.surface-up').first()
+  await expect(movement).toBeVisible()
+  const redUpBackground = await movement.evaluate((el) => getComputedStyle(el).backgroundColor)
 
   await page.getByRole('button', { name: '打开设置' }).click()
   await page.getByLabel('主题', { exact: true }).selectOption('dark')
@@ -176,10 +179,9 @@ test('recolors movement surfaces across theme and color preference', async ({ pa
   await expect(page.locator('html')).toHaveAttribute('data-color-mode', 'green-up')
   await page.keyboard.press('Escape')
 
-  const greenUpBackground = await down.evaluate((el) => getComputedStyle(el).backgroundColor)
+  const greenUpBackground = await movement.evaluate((el) => getComputedStyle(el).backgroundColor)
   expect(greenUpBackground).not.toBe(redUpBackground)
-  await expect(page.locator('.index-card.surface-up').first()).toBeVisible()
-  await expect(page.locator('.index-card.surface-down').first()).toBeVisible()
+  await expect(page.locator('.index-card.surface-up, .index-card.surface-down').first()).toBeVisible()
 })
 
 test('keeps Market metrics and knowledge usable at 375, 390, and 768 widths', async ({ page }, testInfo) => {
