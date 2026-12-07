@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest'
 import type { FundSeries } from '@/types/data'
 import {
   buyStatusLabel,
-  compareMissingLast,
   confirmedDailyLimit,
   dailyLimitDisplay,
   dailyLimitTitle,
@@ -57,13 +56,6 @@ describe('fund view-model helpers', () => {
     expect(representativeNavDate(['2026-11-13', '2026-11-13', '2026-11-16'])).toBe('2026-11-13')
     expect(representativeNavDate(['2026-11-13', '2026-11-16'])).toBe('2026-11-16')
     expect(representativeNavDate([null, undefined])).toBeNull()
-  })
-
-  it('keeps missing numeric values last in both directions', () => {
-    expect(compareMissingLast(10, 5)).toBeGreaterThan(0)
-    expect(compareMissingLast(null, 5)).toBe(1)
-    expect(compareMissingLast(5, null)).toBe(-1)
-    expect(compareMissingLast(null, null)).toBe(0)
   })
 
   it('pins favorites before applying the selected sort', () => {

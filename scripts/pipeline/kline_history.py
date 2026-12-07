@@ -224,42 +224,8 @@ def fetch_kline_fx_boc(pair, beg=FULL_BEG):
     return out or None
 
 
-def fetch_kline_tencent(sym, limit=640):
-    """腾讯日 K 回退（A 股指数 / 场内 ETF）。"""
-    limit = min(int(limit), 640)  # 腾讯单次最多 640 根，超过会返回 param error
-    url = (
-        "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get"
-        f"?param={sym},day,,,{limit},qfq"
-    )
-    r = requests_get(url, headers=HEADERS_EASTMONEY)
-    if r is None:
-        return None
-    try:
-        data = r.json()
-    except ValueError:
-        return None
-    node = (data.get("data") or {}).get(sym) or {}
-    rows = node.get("day") or node.get("qfqday") or []
-    out = []
-    for p in rows:
-        if len(p) < 6:
-            continue
-        try:
-            out.append({
-                "date": p[0],
-                "open": float(p[1]),
-                "close": float(p[2]),
-                "high": float(p[3]),
-                "low": float(p[4]),
-                "volume": float(p[5]),
-            })
-        except ValueError:
-            continue
-    return out or None
-
-
 def fetch_kline_for_target(target, beg):
-    """优先东财；失败时按标的类型回退 Sina / 腾讯。"""
+    """优先东财；失败时按标的类型回退 Sina。"""
     points = fetch_kline_em(target["secid"], beg=beg)
     if points:
         return points
@@ -267,7 +233,7 @@ def fetch_kline_for_target(target, beg):
 
 
 def fetch_kline_fallback(target, beg=FULL_BEG):
-    """跳过东财，直接走 Sina / 腾讯回退（限流严重时用）。"""
+    """跳过东财，直接走 Sina 回退（限流严重时用）。"""
     if target["kind"] == "index":
         if target["key"] in ("sh000001", "sh000300", "sh000688"):
             return fetch_kline_ashare_sina(target["key"])

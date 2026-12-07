@@ -35,15 +35,6 @@ export function representativeNavDate(dates: Array<string | null | undefined>): 
   return best
 }
 
-export function compareMissingLast(a: unknown, b: unknown): number {
-  const left = asNumber(a)
-  const right = asNumber(b)
-  if (left === null && right === null) return 0
-  if (left === null) return 1
-  if (right === null) return -1
-  return left - right
-}
-
 export type FundSortKey =
   | 'series_scale'
   | 'price'

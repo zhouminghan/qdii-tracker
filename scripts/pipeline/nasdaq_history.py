@@ -47,15 +47,6 @@ UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)"}
 # ============================================================
 # 纯计算（可单测）
 # ============================================================
-def _dedupe_points(points):
-    """把 [(year, month, close)] 按年月去重（后值覆盖），返回升序列表。"""
-    seen = {}
-    for y, m, c in points:
-        if c is not None:
-            seen[(int(y), int(m))] = c
-    return [(y, m, c) for (y, m), c in sorted(seen.items())]
-
-
 def _dedupe_daily(points):
     """把 [(year, month, day, close)] 按日去重（后值覆盖），返回升序列表。"""
     seen = {}
