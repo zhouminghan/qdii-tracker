@@ -15,6 +15,17 @@ export interface PortfolioRow {
   isEtf: boolean
 }
 
+const POSITION_EPSILON = 1e-9
+
+export function applySell(existing: Position, qty: number): Position | null {
+  if (qty > existing.shares + POSITION_EPSILON) {
+    throw new Error('卖出份额超过当前持仓')
+  }
+  const nextShares = existing.shares - qty
+  if (nextShares <= POSITION_EPSILON) return null
+  return { ...existing, shares: nextShares, updatedAt: new Date().toISOString() }
+}
+
 export const usePortfolioStore = defineStore('portfolio', () => {
   const data = useDataStore()
   const positions = ref<Position[]>([])
@@ -136,10 +147,9 @@ export const usePortfolioStore = defineStore('portfolio', () => {
         }
       } else {
         if (!existing) throw new Error('没有该基金持仓')
-        const soldQty = Math.min(qty, existing.shares)
-        const nextShares = existing.shares - soldQty
-        if (nextShares <= 1e-9) await db.positions.delete(input.code)
-        else await db.positions.put({ ...existing, shares: nextShares, updatedAt: new Date().toISOString() })
+        const next = applySell(existing, qty)
+        if (next) await db.positions.put(next)
+        else await db.positions.delete(input.code)
       }
       await db.trades.add({
         date: input.date,
