@@ -55,6 +55,9 @@
 - **`diagnose` 的 nav_stale 从未触发**：读取了分类文件里不存在的 `data["meta"]`。
 - **组合持仓超卖静默截断**：卖出份额超过持仓时，持仓被清空但交易流水记录原始数量，
   两边对不上。改为明确拒绝。
+- **分类聚合字段漂移**：`fill` 写回与 `fundctl.py remove` 不重算 `series_count` /
+  `total_scale`，`etf.json` 曾出现 `total_scale=0`。统一由 `core.utils.category_aggregates`
+  计算，并新增门禁 Layer 4 校验。
 
 ## 4. 记录在案但未改的风险
 
