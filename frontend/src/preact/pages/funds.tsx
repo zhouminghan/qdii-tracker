@@ -7,6 +7,7 @@ import { qualityStatusLabel, qualityWarningText } from '@/shared/lib/data-qualit
 import { formatDateTime } from '@/shared/lib/format'
 import { fetchJson } from '@/shared/infrastructure/http'
 import type { KlineData } from '@/types/data'
+import type { FundLimitChannel } from '@/types/data'
 import { Drawer } from '../components/drawer'
 import { LineChart } from '../charts'
 import { FundTable } from '../features/fund-table'
@@ -72,6 +73,32 @@ export function FundsPage() {
   const totalScale = useMemo(() => visibleRows.reduce((sum, row) => sum + (row.series_scale ?? 0), 0), [visibleRows])
   const visibleNavDate = useMemo(() => representativeNavDate(visibleRows.map((row) => row.defaultShare.nav_date)) ?? catalog.value?.data.summary.newest_nav_date ?? null, [visibleRows, catalog.value])
   const qualityLabel = qualityStatusLabel(catalog.value?.quality?.status)
+
+  const sharedLimitGroups = useMemo(() => {
+    const groups = new Map<string, { key: string; name: string; shareCodes: string[]; shareClasses: string[]; channels: FundLimitChannel[]; effectiveDate: string | null; source: string | null; sourceUrl: string | null }>()
+    for (const row of allRows.value) {
+      const shared = row.shares.filter((share) => share.limit_scope === 'series_shared' && share.limit_group_id)
+      if (!shared.length) continue
+      const first = shared[0]
+      const key = first.limit_group_id as string
+      if (groups.has(key)) continue
+      groups.set(key, {
+        key,
+        name: row.display_name,
+        shareCodes: shared.map((share) => share.code),
+        shareClasses: [...new Set(shared.map((share) => share.share_class))],
+        channels: first.limit_channels ?? [],
+        effectiveDate: first.limit_effective_date ?? null,
+        source: first.limit_source ?? null,
+        sourceUrl: first.limit_source_url ?? null,
+      })
+    }
+    return [...groups.values()].sort((left, right) => left.name.localeCompare(right.name, 'zh-CN'))
+  }, [allRows.value])
+
+  function channelAmount(channel: FundLimitChannel): string {
+    return `${formatDailyLimit(channel.amount, channel.currency)}/日`
+  }
 
   const sortOptions = useMemo(() => {
     const fields = tab === 'etf'
@@ -176,6 +203,7 @@ export function FundsPage() {
           {catalog.value && <span class="data-stamp">数据 {formatDateTime(catalog.value.generated_at)}</span>}
           <button class="button button-secondary" type="button" onClick={exportRows}>CSV</button>
           {tab === 'etf' && <button class="button button-secondary" type="button" disabled={etfLiveLoading.value} onClick={() => void refreshLive()}>实时行情</button>}
+          {sharedLimitGroups.length > 0 && <button class="button button-secondary" type="button" onClick={() => setLimitBoardOpen(true)}>共用额度 {sharedLimitGroups.length}</button>}
           <button class={compareRows.length ? 'button button-primary' : 'button button-secondary'} type="button" onClick={() => setCompareOpen(true)}>对比{compareRows.length ? ` ${compareRows.length}` : ''}</button>
         </div>
       </header>
@@ -226,7 +254,18 @@ export function FundsPage() {
       </Drawer>
 
       <Drawer open={limitBoardOpen} title="共用额度看板" eyebrow="公告口径" width="min(760px, 100vw)" onClose={() => setLimitBoardOpen(false)}>
-        <div class="page-state">共用额度看板迁移中。</div>
+        <p class="inline-note">仅展示公募基金公告正文明确写明“多份额合计”或“合并计算”的记录。</p>
+        {sharedLimitGroups.length ? (
+          <div class="limit-board-list">
+            {sharedLimitGroups.map((group) => (
+              <article key={group.key} class="limit-board-item">
+                <header><div><h3>{group.name}</h3><p>{group.shareClasses.join(' / ')} 共用 · {group.shareCodes.join(' · ')}</p></div><span class="badge badge-accent">公告已核验</span></header>
+                <div class="limit-channel-grid">{group.channels.length ? group.channels.map((channel) => <div key={`${group.key}-${channel.channel}-${channel.amount}`} class="limit-channel"><span>{channel.channel}</span><strong class="mono">{channelAmount(channel)}</strong><small>{channel.includes_installment ? '申购与定投合计' : '仅申购'}</small></div>) : <div class="limit-channel"><span>公告口径</span><strong>见详情</strong><small>未解析出单渠道金额</small></div>}</div>
+                <footer><span>{group.effectiveDate ? `生效 ${group.effectiveDate}` : '生效日期见公告'}{group.source && ` · ${group.source}`}</span>{group.sourceUrl && <a href={group.sourceUrl} target="_blank" rel="noreferrer">查看公告 ↗</a>}</footer>
+              </article>
+            ))}
+          </div>
+        ) : <div class="page-state">暂无已核验的共用额度公告。</div>}
       </Drawer>
     </div>
   )
