@@ -155,3 +155,41 @@ export function Heatmap(props: {
     </svg>
   )
 }
+
+export function PieChart(props: {
+  items: Array<{ name: string; value: number }>
+  height?: number
+}): JSX.Element {
+  const height = props.height ?? 220
+  const size = 140
+  const center = size / 2
+  const total = props.items.reduce((sum, item) => sum + item.value, 0) || 1
+  let angle = -Math.PI / 2
+  const colors = ['#0b63ce', '#d97706', '#7c3aed', '#0e8a6d', '#c2410c', '#475569', '#6d28d9']
+
+  return (
+    <svg viewBox={`0 0 ${size} ${size}`} height={height} class="chart-svg" role="img">
+      {props.items.map((item, index) => {
+        const sweep = (item.value / total) * Math.PI * 2
+        const x0 = center + Math.cos(angle) * center * 0.72
+        const y0 = center + Math.sin(angle) * center * 0.72
+        const x1 = center + Math.cos(angle + sweep) * center * 0.72
+        const y1 = center + Math.sin(angle + sweep) * center * 0.72
+        const large = sweep > Math.PI ? 1 : 0
+        const slice = (
+          <path
+            key={item.name}
+            d={`M${center},${center} L${x0.toFixed(2)},${y0.toFixed(2)} A${center * 0.72},${center * 0.72} 0 ${large},1 ${x1.toFixed(2)},${y1.toFixed(2)} Z`}
+            fill={colors[index % colors.length]}
+            opacity="0.88"
+          >
+            <title>{`${item.name}: ¥${item.value.toFixed(2)}`}</title>
+          </path>
+        )
+        angle += sweep
+        return slice
+      })}
+      <circle cx={center} cy={center} r={center * 0.46} fill="var(--color-surface)" />
+    </svg>
+  )
+}

@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'preact/hooks'
 import { resolvedTheme, toggleTheme, applyTheme, syncSystemTheme } from './store/settings'
+import { toasts, dismiss } from './store/ui'
+import { PortfolioPage } from './pages/portfolio'
 
 const ROUTES = ['funds', 'market', 'portfolio', 'research'] as const
 type Route = (typeof ROUTES)[number]
@@ -46,11 +48,23 @@ export function App() {
         </button>
       </header>
       <main id="main-content" class="app-main">
-        <section class="page-placeholder">
-          <h1>{LABELS[route]}</h1>
-          <p>迁移中：{route} 页面将由 Preact 实现。</p>
-        </section>
+        {route === 'portfolio'
+          ? <PortfolioPage />
+          : (
+              <section class="page-placeholder">
+                <h1>{LABELS[route]}</h1>
+                <p>迁移中：{route} 页面将由 Preact 实现。</p>
+              </section>
+            )}
       </main>
+      <div class="toast-region" aria-live="polite">
+        {toasts.value.map((item) => (
+          <div key={item.id} class={`toast toast-${item.tone}`} role="status">
+            {item.message}
+            <button class="toast-close" type="button" aria-label="关闭提示" onClick={() => dismiss(item.id)}>×</button>
+          </div>
+        ))}
+      </div>
     </div>
   )
 }
