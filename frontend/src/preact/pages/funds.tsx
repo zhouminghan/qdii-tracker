@@ -10,6 +10,7 @@ import type { KlineData } from '@/types/data'
 import { Drawer } from '../components/drawer'
 import { LineChart } from '../charts'
 import { FundTable } from '../features/fund-table'
+import { FundDetailDrawer } from '../features/fund-detail-drawer'
 import { allRows, catalog, etfLiveError, etfLiveLoading, load as loadData, refreshEtfQuotes } from '../store/data'
 import { isFavorite } from '../store/settings'
 import { quickSearch, toast } from '../store/ui'
@@ -214,9 +215,7 @@ export function FundsPage() {
         </>
       ) : <div class="page-state">正在加载基金目录...</div>}
 
-      <Drawer open={detailOpen} title={selectedRow?.display_name || '基金详情'} eyebrow="基金详情" width="min(720px, 100vw)" onClose={() => setDetailOpen(false)}>
-        {selectedRow && <div class="panel-body"><p class="inline-note">{selectedRow.defaultShare.name}（{selectedRow.default_share_code}）</p><p>详情抽屉迁移中。</p></div>}
-      </Drawer>
+      <FundDetailDrawer open={detailOpen} row={selectedRow} onClose={() => setDetailOpen(false)} />
 
       <Drawer open={compareOpen} title="基金走势对比" eyebrow="归一化表现" width="min(920px, 100vw)" onClose={() => setCompareOpen(false)}>
         <div class="compare-picker"><label class="field span-2"><span>添加基金</span><select class="select" aria-label="添加对比基金" disabled={compareRows.length >= 3} onChange={(event) => void addCompareFund(event)}><option value="">选择基金加入对比</option>{allRows.value.map((row) => <option key={row.default_share_code} value={row.default_share_code}>{row.display_name} · {row.default_share_code}</option>)}</select></label></div>
