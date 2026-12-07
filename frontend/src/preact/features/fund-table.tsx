@@ -192,7 +192,7 @@ export function FundTable(props: {
             <div class="fund-mobile-head">
               <div class="fund-identity">
                 <span class={`fund-logo ${logoLetter(row.company).length > 1 ? 'compact' : ''}`} style={{ color: logoColor(row.company), background: `${logoColor(row.company)}16` }}>{logoLetter(row.company)}</span>
-                <div class="fund-name-block"><strong>{props.tab === 'etf' ? row.defaultShare.name : row.display_name}</strong><span><span class="mono">{row.default_share_code}</span>{companySuffix(row) && ` · ${companySuffix(row)}`}</span></div>
+                <div class="fund-name-block"><strong>{props.tab === 'etf' ? row.defaultShare.name : row.display_name}</strong><span><span class="mono">{row.default_share_code}</span>{companySuffix(row) && ` · ${companySuffix(row)}`}{props.showCategory && <span class="badge">{props.categoryLabel(row)}</span>}</span></div>
               </div>
               <button class={`favorite-button ${isFavorite(row.default_share_code) ? 'active' : ''}`} type="button" aria-label={isFavorite(row.default_share_code) ? '取消收藏' : '收藏基金'} onClick={() => toggleFavorite(row.default_share_code)}><Icon name="star" size={16} /></button>
             </div>
@@ -206,7 +206,10 @@ export function FundTable(props: {
                 <div key={key} class={movementSurfaceClass(row.defaultShare[key])}><span>{key === 'chg_1m' ? '近 1 月' : key === 'chg_3m' ? '近 3 月' : key === 'chg_6m' ? '近 6 月' : key === 'chg_ytd' ? '今年来' : key === 'chg_2y' ? '近 2 年' : '近 3 年'}</span><b class={`mono ${movementClass(row.defaultShare[key])}`}>{metricDisplay(row, key)}</b></div>
               ))}
             </div>
-            <div class="fund-mobile-foot"><span>近 1 年 <b class={`mono ${movementClass(row.defaultShare.chg_1y)}`}>{metricDisplay(row, 'chg_1y')}</b></span>{props.tab === 'etf' && <span>规模 <b class="mono">{scaleText(row.series_scale)}</b></span>}<div class="fund-mobile-actions"><button class="button" type="button" onClick={() => props.onDetail(row)}>查看详情</button></div></div>
+            <div class="fund-mobile-foot"><span>近 1 年 <b class={`mono ${movementClass(row.defaultShare.chg_1y)}`}>{metricDisplay(row, 'chg_1y')}</b></span>{props.tab === 'etf' && <span>规模 <b class="mono">{scaleText(row.series_scale)}</b></span>}<div class="fund-mobile-actions">{props.tab === 'offshore' && <button class="button" type="button" aria-expanded={expanded.has(row.default_share_code)} onClick={() => toggle(row.default_share_code)}>{expanded.has(row.default_share_code) ? '收起份额' : '查看份额'}</button>}<button class="button" type="button" onClick={() => props.onDetail(row)}>查看详情</button></div></div>
+            {props.tab === 'offshore' && expanded.has(row.default_share_code) && (
+              <div class="fund-mobile-shares"><div class="shares-title">{row.shares.length} 个份额</div><FundShareComparisonTable shares={row.shares} defaultCode={row.default_share_code} navDate={row.defaultShare.nav_date} /></div>
+            )}
           </article>
         ))}
       </div>
