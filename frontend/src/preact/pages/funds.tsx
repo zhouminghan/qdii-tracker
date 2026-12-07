@@ -11,6 +11,7 @@ import { Drawer } from '../components/drawer'
 import { LineChart } from '../charts'
 import { FundTable } from '../features/fund-table'
 import { FundDetailDrawer } from '../features/fund-detail-drawer'
+import { SouthboundPanel } from '../features/southbound-panel'
 import { allRows, catalog, etfLiveError, etfLiveLoading, load as loadData, refreshEtfQuotes } from '../store/data'
 import { isFavorite } from '../store/settings'
 import { quickSearch, toast } from '../store/ui'
@@ -188,7 +189,7 @@ export function FundsPage() {
       </section>
 
       {tab === 'southbound' ? (
-        <div class="page-state">南向通面板迁移中。</div>
+        <SouthboundPanel />
       ) : catalog.value ? (
         <>
           {catalog.value.quality?.status !== 'ok' && (
