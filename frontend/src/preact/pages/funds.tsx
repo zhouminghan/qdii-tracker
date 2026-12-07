@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'preact/hooks'
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
+import { toPng } from 'html-to-image'
 import { ETF_GROUPS, OFFSHORE_CATEGORIES } from '@/shared/constants/funds'
 import type { FundSortKey, FundRow } from '@/shared/lib/funds'
 import { confirmedDailyLimit, formatDailyLimit, matchesFundQuery, representativeNavDate } from '@/shared/lib/funds'
@@ -43,6 +44,7 @@ export function FundsPage() {
   const [compareOpen, setCompareOpen] = useState(false)
   const [compareSeries, setCompareSeries] = useState<Array<{ name: string; dates: string[]; values: number[] }>>([])
   const [limitBoardOpen, setLimitBoardOpen] = useState(false)
+  const shareSurface = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     void loadData()
@@ -164,6 +166,24 @@ export function FundsPage() {
     else toast('场内 ETF 行情已刷新', 'success')
   }
 
+  async function exportImage(): Promise<void> {
+    if (!shareSurface.current) return
+    try {
+      const dataUrl = await toPng(shareSurface.current, {
+        pixelRatio: 2,
+        cacheBust: true,
+        backgroundColor: document.documentElement.dataset.theme === 'dark' ? '#0f1217' : '#f5f7fb',
+      })
+      const anchor = document.createElement('a')
+      anchor.href = dataUrl
+      anchor.download = `qdii-${tab}-${new Date().toISOString().slice(0, 10)}.png`
+      anchor.click()
+      toast('分享图片已生成', 'success')
+    } catch (reason) {
+      toast(reason instanceof Error ? reason.message : '图片生成失败', 'error')
+    }
+  }
+
   async function addCompareFund(event: Event): Promise<void> {
     const select = event.target as HTMLSelectElement
     const row = allRows.value.find((candidate) => candidate.default_share_code === select.value)
@@ -202,6 +222,7 @@ export function FundsPage() {
         <div class="page-actions">
           {catalog.value && <span class="data-stamp">数据 {formatDateTime(catalog.value.generated_at)}</span>}
           <button class="button button-secondary" type="button" onClick={exportRows}>CSV</button>
+          <button class="button button-secondary" type="button" onClick={() => void exportImage()}>分享 PNG</button>
           {tab === 'etf' && <button class="button button-secondary" type="button" disabled={etfLiveLoading.value} onClick={() => void refreshLive()}>实时行情</button>}
           {sharedLimitGroups.length > 0 && <button class="button button-secondary" type="button" onClick={() => setLimitBoardOpen(true)}>共用额度 {sharedLimitGroups.length}</button>}
           <button class={compareRows.length ? 'button button-primary' : 'button button-secondary'} type="button" onClick={() => setCompareOpen(true)}>对比{compareRows.length ? ` ${compareRows.length}` : ''}</button>
@@ -237,7 +258,7 @@ export function FundsPage() {
 
           {groupPurchaseSummary && <aside class="group-brief group-brief-info"><div><p>{groupPurchaseSummary}</p></div></aside>}
 
-          <div class="funds-share-surface">
+          <div class="funds-share-surface" ref={shareSurface}>
             <div class="list-heading"><div><h2>{tab === 'offshore' ? '场外 QDII' : '场内 ETF'}</h2><p>{search.value ? `跨分类搜索“${search.value}”` : '规模降序 · 收藏置顶'}</p></div><span class="badge">{visibleRows.length} 个系列</span></div>
             <FundTable rows={visibleRows} tab={tab} sortKey={sortKey} sortDirection={sortDirection} totalScale={totalScale} navDate={visibleNavDate} categoryLabel={categoryLabel} showCategory={Boolean(search.value)} onSort={sortBy} onDetail={(row) => { setSelectedRow(row); setDetailOpen(true) }} />
           </div>
@@ -249,7 +270,7 @@ export function FundsPage() {
       <Drawer open={compareOpen} title="基金走势对比" eyebrow="归一化表现" width="min(920px, 100vw)" onClose={() => setCompareOpen(false)}>
         <div class="compare-picker"><label class="field span-2"><span>添加基金</span><select class="select" aria-label="添加对比基金" disabled={compareRows.length >= 3} onChange={(event) => void addCompareFund(event)}><option value="">选择基金加入对比</option>{allRows.value.map((row) => <option key={row.default_share_code} value={row.default_share_code}>{row.display_name} · {row.default_share_code}</option>)}</select></label></div>
         {compareRows.length < 2 ? <div class="page-state">再选择 {2 - compareRows.length} 只基金开始对比。</div> : compareSeries.length ? (
-          <LineChart points={compareSeries[0].dates.map((date, index) => ({ x: date, y: compareSeries[0].values[index] }))} formatY={(value) => `${value > 0 ? '+' : ''}${value.toFixed(2)}%`} />
+          <LineChart points={compareSeries[0].dates.map((date, index) => ({ x: date, y: compareSeries[0].values[index] }))} formatY={(value) => `${value > 0 ? '+' : ''}${value.toFixed(2)}%`} label="多基金归一化收益对比图" />
         ) : <div class="page-state">正在加载对比数据...</div>}
       </Drawer>
 

@@ -1,5 +1,5 @@
 import type { ComponentChildren } from 'preact'
-import { useEffect } from 'preact/hooks'
+import { useEffect, useRef } from 'preact/hooks'
 
 export function Drawer(props: {
   open: boolean
@@ -11,13 +11,47 @@ export function Drawer(props: {
   onClose: () => void
   children: ComponentChildren
 }) {
+  const dialogRef = useRef<HTMLElement>(null)
+
   useEffect(() => {
-    if (!props.open) return
+    if (!props.open) {
+      const app = document.getElementById('app')
+      if (app) app.inert = false
+      return
+    }
+    const trigger = document.activeElement as HTMLElement | null
+    const app = document.getElementById('app')
+    if (app) app.inert = true
+    requestAnimationFrame(() => dialogRef.current?.focus())
+
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') props.onClose()
+      if (event.key === 'Escape') {
+        props.onClose()
+        return
+      }
+      if (event.key !== 'Tab') return
+      const dialog = dialogRef.current
+      if (!dialog) return
+      const focusable = [...dialog.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input:not([disabled]):not([type="hidden"]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')]
+        .filter((item) => item.getClientRects().length > 0)
+      if (!focusable.length) return
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
     }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      const app = document.getElementById('app')
+      if (app) app.inert = false
+      trigger?.focus()
+    }
   }, [props.open])
 
   if (!props.open) return null
@@ -26,6 +60,7 @@ export function Drawer(props: {
       if (event.target === event.currentTarget) props.onClose()
     }}>
       <section
+        ref={dialogRef}
         class={`drawer-panel drawer-${props.side ?? 'right'}`}
         style={{ '--drawer-width': props.width ?? 'min(520px, 100vw)' }}
         role="dialog"

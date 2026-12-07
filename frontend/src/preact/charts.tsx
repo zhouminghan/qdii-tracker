@@ -52,6 +52,7 @@ export function LineChart(props: {
   height?: number
   color?: string
   formatY?: (value: number) => string
+  label?: string
 }): JSX.Element {
   const height = props.height ?? 180
   const width = 600
@@ -89,7 +90,7 @@ export function LineChart(props: {
 
   return (
     <div class="chart-wrap">
-      <svg viewBox={`0 0 ${width} ${height}`} class="chart-svg" role="img" preserveAspectRatio="none" onMouseMove={onMove} onMouseLeave={() => setHoverIndex(null)}>
+      <svg viewBox={`0 0 ${width} ${height}`} class="chart-svg" role="img" aria-label={props.label} preserveAspectRatio="none" onMouseMove={onMove} onMouseLeave={() => setHoverIndex(null)}>
         {ticks.map((tick) => {
           const y = height - 4 - ((tick - y0) / (y1 - y0 || 1)) * (height - 8)
           return (
