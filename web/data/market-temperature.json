@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T13:30:15.316428+08:00",
+  "generated_at": "2026-12-09T08:42:31.232653+08:00",
   "schema_version": 1,
   "score": 41,
   "band": "yellow",
@@ -34,10 +34,10 @@
       "score": 50,
       "label": "情绪偏紧",
       "raw": {
-        "value": 23.26,
-        "date": "2026-12-07"
+        "value": 21.83,
+        "date": "2026-12-08"
       },
-      "note": "VIX 23.3，恐慌情绪中性。",
+      "note": "VIX 21.8，恐慌情绪中性。",
       "source": "Yahoo Finance",
       "stale": false
     },
@@ -46,7 +46,7 @@
       "label": "利率压制",
       "raw": {
         "value": 5.01,
-        "date": "2026-12-07"
+        "date": "2026-12-08"
       },
       "note": "10 年期美债收益率 5.01%。",
       "source": "美国财政部/FRED",

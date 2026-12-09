@@ -2,106 +2,106 @@
 <rss version="2.0"><channel>
   <title>US Fund Tracker · 美股基金看板</title>
   <link>https://zhouminghan.github.io/qdii-tracker/</link>
-  <description>美股 QDII/ETF 净值与涨跌快照（数据时间 2026-12-08T13:22:27.539384+08:00）</description>
-  <lastBuildDate>Tue, 08 Dec 2026 05:30:52 GMT</lastBuildDate>
+  <description>美股 QDII/ETF 净值与涨跌快照（数据时间 2026-12-09T08:35:47.191358+08:00）</description>
+  <lastBuildDate>Wed, 09 Dec 2026 00:43:08 GMT</lastBuildDate>
   <item>
-    <title>创金合信全球芯片产业股票 -5.53%</title>
-    <description>代码 017653 · 分类 global_other · 净值/价格 1.6953 · 净值日 2026-12-04 · 申购 限大额</description>
-    <guid>017653</guid>
-  </item>
-  <item>
-    <title>创金合信全球芯片产业股票T -5.53%</title>
-    <description>代码 031567 · 分类 global_other · 净值/价格 1.6953 · 净值日 2026-12-04 · 申购 限大额</description>
-    <guid>031567</guid>
-  </item>
-  <item>
-    <title>景顺长城全球半导体芯片股票 -5.02%</title>
-    <description>代码 501225 · 分类 active · 净值/价格 2.3839 · 净值日 2026-12-04 · 申购 暂停申购</description>
-    <guid>501225</guid>
-  </item>
-  <item>
-    <title>建信新兴市场混合 -4.96%</title>
-    <description>代码 539002 · 分类 active · 净值/价格 1.782 · 净值日 2026-12-04 · 申购 限大额</description>
+    <title>建信新兴市场混合 -4.26%</title>
+    <description>代码 539002 · 分类 active · 净值/价格 1.706 · 净值日 2026-12-07 · 申购 限大额</description>
     <guid>539002</guid>
   </item>
   <item>
-    <title>天弘全球高端制造混合 -4.90%</title>
-    <description>代码 016664 · 分类 active · 净值/价格 1.8101 · 净值日 2026-12-04 · 申购 限大额</description>
-    <guid>016664</guid>
-  </item>
-  <item>
-    <title>天弘全球高端制造混合T -4.90%</title>
-    <description>代码 030184 · 分类 active · 净值/价格 1.8101 · 净值日 2026-12-04 · 申购 开放申购</description>
-    <guid>030184</guid>
-  </item>
-  <item>
-    <title>天弘全球新能源汽车股票 -4.75%</title>
-    <description>代码 164212 · 分类 active · 净值/价格 1.2603 · 净值日 2026-12-04 · 申购 限大额</description>
-    <guid>164212</guid>
-  </item>
-  <item>
-    <title>国富亚洲机会股票 -4.68%</title>
-    <description>代码 457001 · 分类 active · 净值/价格 2.1699 · 净值日 2026-12-04 · 申购 限大额</description>
-    <guid>457001</guid>
-  </item>
-  <item>
-    <title>华宝纳斯达克精选股票 -4.59%</title>
-    <description>代码 017436 · 分类 active · 净值/价格 1.9362 · 净值日 2026-12-04 · 申购 限大额</description>
-    <guid>017436</guid>
-  </item>
-  <item>
     <title>纳斯达克科技ETF景顺 +4.01%</title>
-    <description>代码 159509 · 分类 etf · 净值/价格 2.775 · 净值日 2026-12-04 · 申购 场内交易</description>
+    <description>代码 159509 · 分类 etf · 净值/价格 2.775 · 净值日 2026-12-07 · 申购 场内交易</description>
     <guid>159509</guid>
   </item>
   <item>
-    <title>鹏华港美互联股票 -3.99%</title>
-    <description>代码 160644 · 分类 global_other · 净值/价格 1.3003 · 净值日 2026-12-04 · 申购 暂停申购</description>
-    <guid>160644</guid>
-  </item>
-  <item>
-    <title>富国全球科技互联网股票 -3.86%</title>
-    <description>代码 100055 · 分类 active · 净值/价格 3.671 · 净值日 2026-12-04 · 申购 限大额</description>
-    <guid>100055</guid>
-  </item>
-  <item>
-    <title>华宝海外新能源汽车股票 -3.85%</title>
-    <description>代码 017144 · 分类 active · 净值/价格 1.1867 · 净值日 2026-12-04 · 申购 限大额</description>
-    <guid>017144</guid>
-  </item>
-  <item>
-    <title>富国全球科技互联网股票T -3.85%</title>
-    <description>代码 030625 · 分类 active · 净值/价格 3.6712 · 净值日 2026-12-04 · 申购 开放申购</description>
-    <guid>030625</guid>
-  </item>
-  <item>
-    <title>华夏全球科技先锋混合 -3.81%</title>
-    <description>代码 005698 · 分类 active · 净值/价格 1.758 · 净值日 2026-12-04 · 申购 限大额</description>
-    <guid>005698</guid>
-  </item>
-  <item>
     <title>纳斯达克ETF汇添富 +3.74%</title>
-    <description>代码 159660 · 分类 etf · 净值/价格 2.301 · 净值日 2026-12-04 · 申购 场内交易</description>
+    <description>代码 159660 · 分类 etf · 净值/价格 2.301 · 净值日 2026-12-07 · 申购 场内交易</description>
     <guid>159660</guid>
   </item>
   <item>
-    <title>嘉实全球产业升级股票 -3.64%</title>
-    <description>代码 017730 · 分类 active · 净值/价格 3.0351 · 净值日 2026-12-04 · 申购 限大额</description>
-    <guid>017730</guid>
-  </item>
-  <item>
     <title>纳斯达克ETF华安 +3.64%</title>
-    <description>代码 159632 · 分类 etf · 净值/价格 2.363 · 净值日 2026-12-04 · 申购 场内交易</description>
+    <description>代码 159632 · 分类 etf · 净值/价格 2.363 · 净值日 2026-12-07 · 申购 场内交易</description>
     <guid>159632</guid>
   </item>
   <item>
     <title>纳斯达克100ETF大成 +3.62%</title>
-    <description>代码 159513 · 分类 etf · 净值/价格 1.718 · 净值日 2026-12-04 · 申购 场内交易</description>
+    <description>代码 159513 · 分类 etf · 净值/价格 1.718 · 净值日 2026-12-07 · 申购 场内交易</description>
     <guid>159513</guid>
   </item>
   <item>
-    <title>易方达标普信息科技指数 -3.60%</title>
-    <description>代码 161128 · 分类 active · 净值/价格 5.8105 · 净值日 2026-12-04 · 申购 暂停申购</description>
-    <guid>161128</guid>
+    <title>创金合信全球芯片产业股票 -3.57%</title>
+    <description>代码 017653 · 分类 global_other · 净值/价格 1.6348 · 净值日 2026-12-07 · 申购 限大额</description>
+    <guid>017653</guid>
+  </item>
+  <item>
+    <title>创金合信全球芯片产业股票T -3.57%</title>
+    <description>代码 031567 · 分类 global_other · 净值/价格 1.6348 · 净值日 2026-12-07 · 申购 限大额</description>
+    <guid>031567</guid>
+  </item>
+  <item>
+    <title>景顺长城全球半导体芯片股票 -3.56%</title>
+    <description>代码 501225 · 分类 active · 净值/价格 2.299 · 净值日 2026-12-07 · 申购 暂停申购</description>
+    <guid>501225</guid>
+  </item>
+  <item>
+    <title>纳斯达克ETF华泰柏瑞 +3.50%</title>
+    <description>代码 513110 · 分类 etf · 净值/价格 2.364 · 净值日 2026-12-07 · 申购 场内交易</description>
+    <guid>513110</guid>
+  </item>
+  <item>
+    <title>天弘全球新能源汽车股票 -3.49%</title>
+    <description>代码 164212 · 分类 active · 净值/价格 1.2163 · 净值日 2026-12-07 · 申购 限大额</description>
+    <guid>164212</guid>
+  </item>
+  <item>
+    <title>纳斯达克ETF广发 +3.29%</title>
+    <description>代码 159941 · 分类 etf · 净值/价格 1.571 · 净值日 2026-12-07 · 申购 场内交易</description>
+    <guid>159941</guid>
+  </item>
+  <item>
+    <title>纳斯达克ETF富国 +3.29%</title>
+    <description>代码 513870 · 分类 etf · 净值/价格 2.008 · 净值日 2026-12-07 · 申购 暂停申购</description>
+    <guid>513870</guid>
+  </item>
+  <item>
+    <title>日经225ETF华安 +3.25%</title>
+    <description>代码 513880 · 分类 etf · 净值/价格 1.873 · 净值日 2026-12-08 · 申购 场内交易</description>
+    <guid>513880</guid>
+  </item>
+  <item>
+    <title>天弘全球高端制造混合 -3.24%</title>
+    <description>代码 016664 · 分类 active · 净值/价格 1.7514 · 净值日 2026-12-07 · 申购 限大额</description>
+    <guid>016664</guid>
+  </item>
+  <item>
+    <title>天弘全球高端制造混合T -3.24%</title>
+    <description>代码 030184 · 分类 active · 净值/价格 1.7514 · 净值日 2026-12-07 · 申购 开放申购</description>
+    <guid>030184</guid>
+  </item>
+  <item>
+    <title>纳斯达克100ETF招商 +3.21%</title>
+    <description>代码 159659 · 分类 etf · 净值/价格 2.283 · 净值日 2026-12-07 · 申购 场内交易</description>
+    <guid>159659</guid>
+  </item>
+  <item>
+    <title>纳斯达克100ETF博时 +3.21%</title>
+    <description>代码 513390 · 分类 etf · 净值/价格 2.344 · 净值日 2026-12-07 · 申购 暂停申购</description>
+    <guid>513390</guid>
+  </item>
+  <item>
+    <title>纳斯达克ETF华夏 +3.09%</title>
+    <description>代码 513300 · 分类 etf · 净值/价格 2.6 · 净值日 2026-12-07 · 申购 场内交易</description>
+    <guid>513300</guid>
+  </item>
+  <item>
+    <title>美国50ETF易方达 +3.09%</title>
+    <description>代码 513850 · 分类 etf · 净值/价格 1.801 · 净值日 2026-12-07 · 申购 场内交易</description>
+    <guid>513850</guid>
+  </item>
+  <item>
+    <title>华宝海外新能源汽车股票 -3.02%</title>
+    <description>代码 017144 · 分类 active · 净值/价格 1.1509 · 净值日 2026-12-07 · 申购 限大额</description>
+    <guid>017144</guid>
   </item>
 </channel></rss>
