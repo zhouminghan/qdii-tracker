@@ -2038,9 +2038,9 @@
           "sale_service_fee": 0.2,
           "sell_status": "开放赎回",
           "buy_min": 0.0,
+          "chg_1w": -1.41,
           "free_hold_days": 7,
-          "error": "'data'",
-          "chg_1w": -1.41
+          "error": "'data'"
         }
       ],
       "category": "sp500",

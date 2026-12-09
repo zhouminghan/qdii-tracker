@@ -5112,9 +5112,9 @@
           "first_buy_rate": 0.0,
           "sell_status": "开放赎回",
           "buy_min": 0.0,
+          "chg_1w": -2.12,
           "free_hold_days": 7,
-          "error": "'data'",
-          "chg_1w": -2.12
+          "error": "'data'"
         }
       ],
       "category": "nasdaq_passive",

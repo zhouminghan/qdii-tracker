@@ -1,52 +1,52 @@
 {
-  "generated_at": "2026-12-09T08:42:47.106690+08:00",
+  "generated_at": "2026-12-09T10:08:52.180309+08:00",
   "schema_version": 1,
   "source": "新浪财经外汇",
   "as_of": "2026-12-09",
   "items": {
     "fxUSDCNY": {
-      "price": 6.6726,
-      "change": 0.0,
-      "change_pct": 0.0,
+      "price": 6.6763,
+      "change": 0.0037,
+      "change_pct": 0.0555,
       "as_of": "2026-12-09",
       "source": "新浪财经 fx_susdcny",
-      "source_updated_at": "2026-12-09T03:00:01+08:00",
+      "source_updated_at": "2026-12-09T10:07:01+08:00",
       "derived": false
     },
     "usdcnh": {
-      "price": 6.6745,
-      "change": -0.0002,
-      "change_pct": -0.01,
+      "price": 6.677,
+      "change": 0.0023,
+      "change_pct": 0.03,
       "as_of": "2026-12-09",
       "source": "新浪财经 fx_susdcnh",
-      "source_updated_at": "2026-12-09T08:42:35+08:00",
+      "source_updated_at": "2026-12-09T10:08:42+08:00",
       "derived": false
     },
     "fxUSDJPY": {
-      "price": 160.87,
-      "change": 0.12,
-      "change_pct": 0.07,
+      "price": 160.91,
+      "change": 0.16,
+      "change_pct": 0.1,
       "as_of": "2026-12-09",
       "source": "新浪财经 fx_susdjpy",
-      "source_updated_at": "2026-12-09T08:42:37+08:00",
+      "source_updated_at": "2026-12-09T10:08:38+08:00",
       "derived": false
     },
     "fxUSDHKD": {
-      "price": 7.8316,
-      "change": -0.0003,
+      "price": 7.8313,
+      "change": -0.0006,
       "change_pct": -0.01,
       "as_of": "2026-12-09",
       "source": "新浪财经 fx_susdhkd",
-      "source_updated_at": "2026-12-09T08:42:34+08:00",
+      "source_updated_at": "2026-12-09T10:08:42+08:00",
       "derived": false
     },
     "fxCNYHKD": {
-      "price": 1.17328,
-      "change": -6e-05,
-      "change_pct": -0.01,
+      "price": 1.17296,
+      "change": -0.00038,
+      "change_pct": -0.03,
       "as_of": "2026-12-09",
       "source": "新浪财经 fx_scnyhkd",
-      "source_updated_at": "2026-12-09T08:42:34+08:00",
+      "source_updated_at": "2026-12-09T10:08:42+08:00",
       "derived": false
     }
   }
