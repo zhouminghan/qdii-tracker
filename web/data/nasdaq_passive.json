@@ -5172,8 +5172,8 @@
           "sale_service_fee": 0.0,
           "sell_status": "开放赎回",
           "buy_min": 0.0,
-          "error": "'data'",
-          "chg_1w": -2.84
+          "chg_1w": -2.84,
+          "error": "'data'"
         }
       ],
       "category": "nasdaq_passive",
@@ -5280,8 +5280,8 @@
           "first_buy_rate": 0.0,
           "sell_status": "暂停赎回",
           "buy_min": 0.0,
-          "error": "'data'",
-          "chg_1w": -3.0
+          "chg_1w": -3.0,
+          "error": "'data'"
         }
       ],
       "category": "nasdaq_passive",

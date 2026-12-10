@@ -7255,8 +7255,8 @@
           "sale_service_fee": 0.0,
           "sell_status": "开放赎回",
           "buy_min": 0.0,
-          "error": "'data'",
-          "chg_1w": -3.21
+          "chg_1w": -3.21,
+          "error": "'data'"
         }
       ],
       "category": "active",
@@ -7330,9 +7330,9 @@
           "first_buy_rate": 0.0,
           "sell_status": "开放赎回",
           "buy_min": 0.0,
+          "chg_1w": -3.71,
           "free_hold_days": 180,
-          "error": "'data'",
-          "chg_1w": -3.71
+          "error": "'data'"
         }
       ],
       "category": "active",
@@ -7434,8 +7434,8 @@
           "first_buy_rate": 0.0,
           "sell_status": "暂停赎回",
           "buy_min": 0.0,
-          "error": "'data'",
-          "chg_1w": -2.57
+          "chg_1w": -2.57,
+          "error": "'data'"
         }
       ],
       "category": "active",
