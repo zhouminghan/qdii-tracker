@@ -2,15 +2,15 @@
   "schema_version": 1,
   "generated_at": "2026-12-11T16:13:14.036442+08:00",
   "sp500": {
-    "series": 8,
+    "series": 7,
     "funds": 26
   },
   "nasdaq_passive": {
-    "series": 27,
+    "series": 17,
     "funds": 70
   },
   "active": {
-    "series": 33,
+    "series": 24,
     "funds": 78
   },
   "global_index": {
@@ -18,7 +18,7 @@
     "funds": 5
   },
   "global_other": {
-    "series": 28,
+    "series": 21,
     "funds": 66
   },
   "etf": {

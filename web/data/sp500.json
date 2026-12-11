@@ -1,7 +1,7 @@
 {
   "category": "sp500",
   "label": "板块1 · 标普500 指数（场外）",
-  "series_count": 8,
+  "series_count": 7,
   "series": [
     {
       "series_id": "博时__标普500ETF联接__sp500",
@@ -984,6 +984,62 @@
           "chg_1w": 2.88,
           "free_hold_days": 30,
           "max_sell_rate": 1.5
+        },
+        {
+          "code": "031530",
+          "name": "天弘标普500发起(QDII-FOF)T",
+          "share_class": "FOF",
+          "currency": "人民币",
+          "fund_type": "",
+          "nav": 2.1235,
+          "nav_date": "2026-12-09",
+          "daily_change": 0.14,
+          "chg_ytd": -0.95,
+          "chg_since_inception": -0.95,
+          "scale": null,
+          "scale_raw": "",
+          "established": "2026-11-30",
+          "manager": "胡超",
+          "buy_status": "开放申购",
+          "daily_limit": null,
+          "buy_status_history": [
+            {
+              "date": "2026-12-02",
+              "buy_status": "封闭期",
+              "daily_limit": null
+            },
+            {
+              "date": "2026-12-05",
+              "buy_status": "开放申购",
+              "daily_limit": null
+            }
+          ],
+          "buy_rules": [
+            {
+              "condition": "---",
+              "rate": 0.0
+            }
+          ],
+          "sell_rules": [
+            {
+              "condition": "0.0天<持有期限<7天",
+              "rate": 1.5
+            },
+            {
+              "condition": "7天<=持有期限",
+              "rate": 0.0
+            }
+          ],
+          "mgmt_fee": 0.36,
+          "custody_fee": 0.2,
+          "fee": "",
+          "first_buy_rate": 0.0,
+          "sale_service_fee": 0.2,
+          "sell_status": "开放赎回",
+          "buy_min": 0.0,
+          "chg_1w": -1.41,
+          "free_hold_days": 7,
+          "error": "'data'"
         }
       ],
       "default_share_code": "007721",
@@ -1983,75 +2039,6 @@
       ],
       "default_share_code": "017028",
       "series_scale": 1.27
-    },
-    {
-      "shares": [
-        {
-          "code": "031530",
-          "name": "天弘标普500发起(QDII-FOF)T",
-          "share_class": "FOF",
-          "currency": "人民币",
-          "fund_type": "",
-          "nav": 2.1235,
-          "nav_date": "2026-12-09",
-          "daily_change": 0.14,
-          "chg_ytd": -0.95,
-          "chg_since_inception": -0.95,
-          "scale": null,
-          "scale_raw": "",
-          "established": "2026-11-30",
-          "manager": "胡超",
-          "buy_status": "开放申购",
-          "daily_limit": null,
-          "buy_status_history": [
-            {
-              "date": "2026-12-02",
-              "buy_status": "封闭期",
-              "daily_limit": null
-            },
-            {
-              "date": "2026-12-05",
-              "buy_status": "开放申购",
-              "daily_limit": null
-            }
-          ],
-          "buy_rules": [
-            {
-              "condition": "---",
-              "rate": 0.0
-            }
-          ],
-          "sell_rules": [
-            {
-              "condition": "0.0天<持有期限<7天",
-              "rate": 1.5
-            },
-            {
-              "condition": "7天<=持有期限",
-              "rate": 0.0
-            }
-          ],
-          "mgmt_fee": 0.36,
-          "custody_fee": 0.2,
-          "fee": "",
-          "first_buy_rate": 0.0,
-          "sale_service_fee": 0.2,
-          "sell_status": "开放赎回",
-          "buy_min": 0.0,
-          "chg_1w": -1.41,
-          "free_hold_days": 7,
-          "error": "'data'"
-        }
-      ],
-      "category": "sp500",
-      "etf_target": null,
-      "display_name": "天弘标普500T",
-      "company_display": "天弘",
-      "series_name": "标普500T",
-      "series_id": "天弘__标普500T__sp500",
-      "company": "天弘",
-      "default_share_code": "031530",
-      "series_scale": 0
     }
   ],
   "total_scale": 178.25

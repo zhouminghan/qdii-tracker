@@ -114,7 +114,7 @@ def classify_fund(code: str, name: str, fund_type: str) -> str:
 FUND_COMPANIES = _CFG.get("companies", list(_CFG.get("company_brand", {}).keys()))
 COMPANY_DISPLAY_ALIAS = _CFG.get("company_alias", {})
 
-SHARE_CLASS_PATTERN = re.compile(r"([ABCDEFHIQR])\s*$")
+SHARE_CLASS_PATTERN = re.compile(r"([ABCDEFHIQRT])\s*$")
 
 # 基金名称标准化：被 make_display_name() 和 extract_company_and_series() 共用。
 # 收拢原先两处逐行相同的正则链（12 条中 10 条重复），改一处即全部生效。
@@ -125,7 +125,7 @@ _CLEANUP_PATTERNS = [
     (re.compile(r"纳指100"), "纳斯达克100"),    # 纳指100 标准化
     (re.compile(r"(?<!纳斯达克)纳指(?!\d)"), "纳斯达克"),  # 纳指标准化
     (re.compile(r"发起(式)?"), ""),            # 发起式
-    (re.compile(r"\s*[ABCDEFHIQR]\s*$"), ""),  # 份额类尾缀
+    (re.compile(r"\s*[ABCDEFHIQRT]\s*$"), ""),  # 份额类尾缀
     (re.compile(r"[汇钞]$"), ""),              # 汇/钞尾缀
     (re.compile(r"\(?后端\)?"), ""),           # 后端
     (re.compile(r"\s+"), ""),                  # 空白合并

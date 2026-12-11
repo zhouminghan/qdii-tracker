@@ -1,7 +1,7 @@
 {
   "category": "nasdaq_passive",
   "label": "板块2 · 纳指100 指数（场外）",
-  "series_count": 27,
+  "series_count": 17,
   "series": [
     {
       "series_id": "广发__纳斯达克100ETF联接__nasdaq_passive",
@@ -331,6 +331,51 @@
           "error": "'data'"
         },
         {
+          "code": "030959",
+          "name": "广发纳斯达克100ETF联接人民币(QDII)T",
+          "share_class": "T",
+          "currency": "人民币",
+          "fund_type": "",
+          "nav": 7.3288,
+          "nav_date": "2026-12-09",
+          "daily_change": 0.63,
+          "chg_ytd": -2.39,
+          "chg_since_inception": -2.39,
+          "scale": null,
+          "scale_raw": "",
+          "established": "2026-11-30",
+          "manager": "刘杰",
+          "buy_status": "暂停申购",
+          "daily_limit": null,
+          "buy_status_history": [
+            {
+              "date": "2026-12-04",
+              "buy_status": "封闭期",
+              "daily_limit": null
+            },
+            {
+              "date": "2026-12-05",
+              "buy_status": "暂停申购",
+              "daily_limit": null
+            }
+          ],
+          "buy_rules": [
+            {
+              "condition": "---",
+              "rate": 0.0
+            }
+          ],
+          "sell_rules": [],
+          "mgmt_fee": 0.48,
+          "custody_fee": 0.2,
+          "fee": "",
+          "first_buy_rate": 0.0,
+          "sell_status": "暂停赎回",
+          "buy_min": 0.0,
+          "chg_1w": -3.0,
+          "error": "'data'"
+        },
+        {
           "code": "000055",
           "name": "广发纳斯达克100ETF联接美元(QDII)A",
           "share_class": "A",
@@ -652,6 +697,56 @@
           "error": "HTTPSConnectionPool(host='danjuanfunds.com', port=443): Max retries exceeded with url: /djapi/fund/d"
         },
         {
+          "code": "032025",
+          "name": "南方纳斯达克100指数发起(QDII)T",
+          "share_class": "T",
+          "currency": "人民币",
+          "fund_type": "",
+          "nav": 2.0728,
+          "nav_date": "2026-12-09",
+          "daily_change": 0.0,
+          "chg_ytd": 0.0,
+          "chg_since_inception": 0.0,
+          "scale": null,
+          "scale_raw": "",
+          "established": "2026-11-30",
+          "manager": "张其思",
+          "buy_status": "限大额",
+          "daily_limit": 0.0,
+          "buy_status_history": [
+            {
+              "date": "2026-12-11",
+              "buy_status": "限大额",
+              "daily_limit": 0.0
+            }
+          ],
+          "buy_rules": [
+            {
+              "condition": "---",
+              "rate": 0.0
+            }
+          ],
+          "sell_rules": [
+            {
+              "condition": "0.0天<持有期限<7天",
+              "rate": 1.5
+            },
+            {
+              "condition": "7天<=持有期限",
+              "rate": 0.0
+            }
+          ],
+          "mgmt_fee": 0.3,
+          "custody_fee": 0.1,
+          "fee": "",
+          "first_buy_rate": 0.0,
+          "sale_service_fee": 0.0,
+          "sell_status": "开放赎回",
+          "buy_min": 0.0,
+          "free_hold_days": 7,
+          "error": "'data'"
+        },
+        {
           "code": "021000",
           "name": "南方纳斯达克100指数发起(QDII)I",
           "share_class": "I",
@@ -918,6 +1013,44 @@
           "chg_1w": -5.61,
           "free_hold_days": 7,
           "max_sell_rate": 1.5
+        },
+        {
+          "code": "030911",
+          "name": "华安纳斯达克100ETF联接(QDII)T",
+          "share_class": "T",
+          "currency": "人民币",
+          "fund_type": "",
+          "scale": null,
+          "scale_raw": "",
+          "established": "2026-11-30",
+          "manager": "倪斌",
+          "buy_status": "",
+          "daily_limit": 0.0,
+          "buy_rules": [
+            {
+              "condition": "---",
+              "rate": 0.0
+            }
+          ],
+          "sell_rules": [
+            {
+              "condition": "0.0天<持有期限<7天",
+              "rate": 1.5
+            },
+            {
+              "condition": "7天<=持有期限",
+              "rate": 0.0
+            }
+          ],
+          "mgmt_fee": 0.36,
+          "custody_fee": 0.2,
+          "fee": "",
+          "first_buy_rate": 0.0,
+          "sale_service_fee": 0.0,
+          "sell_status": "",
+          "buy_min": 0.0,
+          "free_hold_days": 7,
+          "error": "'data'"
         },
         {
           "code": "040047",
@@ -1559,6 +1692,33 @@
           "error": "'data'"
         },
         {
+          "code": "031065",
+          "name": "建信纳斯达克100指数(QDII)T人民币",
+          "share_class": "T",
+          "currency": "人民币",
+          "fund_type": "",
+          "scale": null,
+          "scale_raw": "",
+          "established": "2026-11-30",
+          "manager": "朱金钰",
+          "buy_status": "",
+          "daily_limit": 0.0,
+          "buy_rules": [
+            {
+              "condition": "---",
+              "rate": 0.0
+            }
+          ],
+          "sell_rules": [],
+          "mgmt_fee": 0.48,
+          "custody_fee": 0.2,
+          "fee": "",
+          "first_buy_rate": 0.0,
+          "sell_status": "",
+          "buy_min": 0.0,
+          "error": "'data'"
+        },
+        {
           "code": "012751",
           "name": "建信纳斯达克100指数(QDII)A美元现汇",
           "share_class": "A",
@@ -1984,6 +2144,61 @@
           "max_sell_rate": 1.5,
           "buy_status_source": "腾讯理财通用户核验",
           "buy_status_verified_at": "2026-11-17"
+        },
+        {
+          "code": "030178",
+          "name": "天弘纳斯达克100指数发起(QDII)T",
+          "share_class": "T",
+          "currency": "人民币",
+          "fund_type": "",
+          "nav": 1.8429,
+          "nav_date": "2026-12-09",
+          "daily_change": 0.6,
+          "chg_ytd": -0.71,
+          "chg_since_inception": -0.71,
+          "scale": null,
+          "scale_raw": "",
+          "established": "2026-11-30",
+          "manager": "LIU DONG(刘冬)",
+          "buy_status": "开放申购",
+          "daily_limit": null,
+          "buy_status_history": [
+            {
+              "date": "2026-12-02",
+              "buy_status": "封闭期",
+              "daily_limit": null
+            },
+            {
+              "date": "2026-12-05",
+              "buy_status": "开放申购",
+              "daily_limit": null
+            }
+          ],
+          "buy_rules": [
+            {
+              "condition": "---",
+              "rate": 0.0
+            }
+          ],
+          "sell_rules": [
+            {
+              "condition": "0.0天<持有期限<7天",
+              "rate": 1.5
+            },
+            {
+              "condition": "7天<=持有期限",
+              "rate": 0.0
+            }
+          ],
+          "mgmt_fee": 0.3,
+          "custody_fee": 0.2,
+          "fee": "",
+          "first_buy_rate": 0.0,
+          "sell_status": "开放赎回",
+          "buy_min": 0.0,
+          "chg_1w": -2.12,
+          "free_hold_days": 7,
+          "error": "'data'"
         }
       ],
       "default_share_code": "018043",
@@ -2609,6 +2824,50 @@
           "chg_1w": 1.34,
           "free_hold_days": 7,
           "max_sell_rate": 1.5
+        },
+        {
+          "code": "031611",
+          "name": "招商纳斯达克100ETF发起式联接(QDII)T",
+          "share_class": "T",
+          "currency": "人民币",
+          "fund_type": "指数型-海外股票",
+          "scale": null,
+          "scale_raw": "",
+          "established": "2026-11-30",
+          "manager": "刘重杰",
+          "buy_status": "暂停申购",
+          "daily_limit": null,
+          "buy_status_history": [
+            {
+              "date": "2026-12-02",
+              "buy_status": "暂停申购",
+              "daily_limit": null
+            }
+          ],
+          "buy_rules": [
+            {
+              "condition": "---",
+              "rate": 0.0
+            }
+          ],
+          "sell_rules": [
+            {
+              "condition": "0.0天<持有期限<7天",
+              "rate": 1.5
+            },
+            {
+              "condition": "7天<=持有期限",
+              "rate": 0.0
+            }
+          ],
+          "mgmt_fee": 0.3,
+          "custody_fee": 0.15,
+          "fee": "",
+          "first_buy_rate": 0.0,
+          "sell_status": "暂停赎回",
+          "buy_min": 0.0,
+          "free_hold_days": 7,
+          "error": "'data'"
         }
       ],
       "default_share_code": "019547",
@@ -2917,6 +3176,52 @@
           "chg_1w": 3.74,
           "free_hold_days": 7,
           "max_sell_rate": 1.5
+        },
+        {
+          "code": "030574",
+          "name": "汇添富纳斯达克100ETF发起式联接(QDII)人民币T",
+          "share_class": "T",
+          "currency": "人民币",
+          "fund_type": "",
+          "nav": 1.4721,
+          "nav_date": "2026-12-09",
+          "daily_change": 0.6,
+          "chg_ytd": -2.25,
+          "chg_since_inception": -2.25,
+          "scale": null,
+          "scale_raw": "",
+          "established": "2026-11-30",
+          "manager": "乐无穹",
+          "buy_status": "暂停申购",
+          "daily_limit": null,
+          "buy_status_history": [
+            {
+              "date": "2026-12-04",
+              "buy_status": "封闭期",
+              "daily_limit": null
+            },
+            {
+              "date": "2026-12-05",
+              "buy_status": "暂停申购",
+              "daily_limit": null
+            }
+          ],
+          "buy_rules": [
+            {
+              "condition": "---",
+              "rate": 0.0
+            }
+          ],
+          "sell_rules": [],
+          "mgmt_fee": 0.0,
+          "custody_fee": 0.0,
+          "fee": "",
+          "first_buy_rate": 0.0,
+          "sale_service_fee": 0.0,
+          "sell_status": "开放赎回",
+          "buy_min": 0.0,
+          "chg_1w": -2.84,
+          "error": "'data'"
         },
         {
           "code": "018968",
@@ -3889,6 +4194,46 @@
           "chg_1w": -1.76,
           "free_hold_days": 7,
           "max_sell_rate": 1.5
+        },
+        {
+          "code": "031256",
+          "name": "万家纳斯达克100指数发起式(QDII)T",
+          "share_class": "T",
+          "currency": "人民币",
+          "fund_type": "",
+          "nav": 1.5306,
+          "nav_date": "2026-12-09",
+          "daily_change": 0.59,
+          "chg_ytd": -0.71,
+          "chg_since_inception": -0.71,
+          "scale": null,
+          "scale_raw": "",
+          "established": "2026-11-30",
+          "manager": "杨坤",
+          "buy_status": "封闭期",
+          "daily_limit": null,
+          "buy_status_history": [
+            {
+              "date": "2026-12-02",
+              "buy_status": "封闭期",
+              "daily_limit": null
+            }
+          ],
+          "buy_rules": [
+            {
+              "condition": "---",
+              "rate": 0.0
+            }
+          ],
+          "sell_rules": [],
+          "mgmt_fee": 0.0,
+          "custody_fee": 0.0,
+          "fee": "",
+          "first_buy_rate": 0.0,
+          "sale_service_fee": 0.0,
+          "sell_status": "封闭期",
+          "buy_min": 0.0,
+          "error": "'data'"
         }
       ],
       "default_share_code": "019441",
@@ -4030,6 +4375,44 @@
           "chg_1w": 5.92,
           "free_hold_days": 7,
           "max_sell_rate": 1.5
+        },
+        {
+          "code": "030171",
+          "name": "博时纳斯达克100ETF发起式联接(QDII)T人民币",
+          "share_class": "T",
+          "currency": "人民币",
+          "fund_type": "",
+          "scale": null,
+          "scale_raw": "",
+          "established": "2026-12-07",
+          "manager": "每份累计0.00元（0次）",
+          "buy_status": "",
+          "daily_limit": 0.0,
+          "buy_rules": [
+            {
+              "condition": "---",
+              "rate": 0.0
+            }
+          ],
+          "sell_rules": [
+            {
+              "condition": "0.0天<持有期限<7天",
+              "rate": 1.5
+            },
+            {
+              "condition": "7天<=持有期限",
+              "rate": 0.0
+            }
+          ],
+          "mgmt_fee": 0.3,
+          "custody_fee": 0.15,
+          "fee": "",
+          "first_buy_rate": 0.0,
+          "sale_service_fee": 0.0,
+          "sell_status": "",
+          "buy_min": 0.0,
+          "free_hold_days": 7,
+          "error": "'data'"
         },
         {
           "code": "024237",
@@ -4705,6 +5088,45 @@
           "max_sell_rate": 1.5
         },
         {
+          "code": "032048",
+          "name": "华泰柏瑞纳斯达克100ETF发起式联接(QDII)T",
+          "share_class": "T",
+          "currency": "人民币",
+          "fund_type": "指数型-海外股票",
+          "nav": 1.4967,
+          "nav_date": "2026-12-09",
+          "daily_change": 0.6,
+          "chg_ytd": -0.12,
+          "chg_since_inception": -0.12,
+          "scale": null,
+          "scale_raw": "",
+          "established": "2026-11-30",
+          "manager": "李沐阳",
+          "buy_status": "限大额",
+          "daily_limit": 5.0,
+          "buy_status_history": [
+            {
+              "date": "2026-12-08",
+              "buy_status": "限大额",
+              "daily_limit": 5.0
+            }
+          ],
+          "buy_rules": [
+            {
+              "condition": "---",
+              "rate": 0.0
+            }
+          ],
+          "sell_rules": [],
+          "mgmt_fee": 0.3,
+          "custody_fee": 0.15,
+          "fee": "",
+          "first_buy_rate": 0.0,
+          "sell_status": "开放赎回",
+          "buy_min": 0.0,
+          "error": "'data'"
+        },
+        {
           "code": "022664",
           "name": "华泰柏瑞纳斯达克100ETF发起式联接(QDII)I",
           "share_class": "I",
@@ -5007,558 +5429,6 @@
       ],
       "default_share_code": "015299",
       "series_scale": 3.26
-    },
-    {
-      "shares": [
-        {
-          "code": "030171",
-          "name": "博时纳斯达克100ETF发起式联接(QDII)T人民币",
-          "share_class": "默认",
-          "currency": "人民币",
-          "fund_type": "",
-          "scale": null,
-          "scale_raw": "",
-          "established": "2026-12-07",
-          "manager": "每份累计0.00元（0次）",
-          "buy_status": "",
-          "daily_limit": 0.0,
-          "buy_rules": [
-            {
-              "condition": "---",
-              "rate": 0.0
-            }
-          ],
-          "sell_rules": [
-            {
-              "condition": "0.0天<持有期限<7天",
-              "rate": 1.5
-            },
-            {
-              "condition": "7天<=持有期限",
-              "rate": 0.0
-            }
-          ],
-          "mgmt_fee": 0.3,
-          "custody_fee": 0.15,
-          "fee": "",
-          "first_buy_rate": 0.0,
-          "sale_service_fee": 0.0,
-          "sell_status": "",
-          "buy_min": 0.0,
-          "free_hold_days": 7,
-          "error": "'data'"
-        }
-      ],
-      "category": "nasdaq_passive",
-      "etf_target": null,
-      "display_name": "博时纳斯达克100ETF联接T",
-      "company_display": "博时",
-      "series_name": "纳斯达克100ETF联接T",
-      "series_id": "博时__纳斯达克100ETF联接T__nasdaq_passive",
-      "company": "博时",
-      "default_share_code": "030171",
-      "series_scale": 0
-    },
-    {
-      "shares": [
-        {
-          "code": "030178",
-          "name": "天弘纳斯达克100指数发起(QDII)T",
-          "share_class": "默认",
-          "currency": "人民币",
-          "fund_type": "",
-          "nav": 1.8429,
-          "nav_date": "2026-12-09",
-          "daily_change": 0.6,
-          "chg_ytd": -0.71,
-          "chg_since_inception": -0.71,
-          "scale": null,
-          "scale_raw": "",
-          "established": "2026-11-30",
-          "manager": "LIU DONG(刘冬)",
-          "buy_status": "开放申购",
-          "daily_limit": null,
-          "buy_status_history": [
-            {
-              "date": "2026-12-02",
-              "buy_status": "封闭期",
-              "daily_limit": null
-            },
-            {
-              "date": "2026-12-05",
-              "buy_status": "开放申购",
-              "daily_limit": null
-            }
-          ],
-          "buy_rules": [
-            {
-              "condition": "---",
-              "rate": 0.0
-            }
-          ],
-          "sell_rules": [
-            {
-              "condition": "0.0天<持有期限<7天",
-              "rate": 1.5
-            },
-            {
-              "condition": "7天<=持有期限",
-              "rate": 0.0
-            }
-          ],
-          "mgmt_fee": 0.3,
-          "custody_fee": 0.2,
-          "fee": "",
-          "first_buy_rate": 0.0,
-          "sell_status": "开放赎回",
-          "buy_min": 0.0,
-          "chg_1w": -2.12,
-          "free_hold_days": 7,
-          "error": "'data'"
-        }
-      ],
-      "category": "nasdaq_passive",
-      "etf_target": null,
-      "display_name": "天弘纳斯达克100指数T",
-      "company_display": "天弘",
-      "series_name": "纳斯达克100指数T",
-      "series_id": "天弘__纳斯达克100指数T__nasdaq_passive",
-      "company": "天弘",
-      "default_share_code": "030178",
-      "series_scale": 0
-    },
-    {
-      "shares": [
-        {
-          "code": "030574",
-          "name": "汇添富纳斯达克100ETF发起式联接(QDII)人民币T",
-          "share_class": "默认",
-          "currency": "人民币",
-          "fund_type": "",
-          "nav": 1.4721,
-          "nav_date": "2026-12-09",
-          "daily_change": 0.6,
-          "chg_ytd": -2.25,
-          "chg_since_inception": -2.25,
-          "scale": null,
-          "scale_raw": "",
-          "established": "2026-11-30",
-          "manager": "乐无穹",
-          "buy_status": "暂停申购",
-          "daily_limit": null,
-          "buy_status_history": [
-            {
-              "date": "2026-12-04",
-              "buy_status": "封闭期",
-              "daily_limit": null
-            },
-            {
-              "date": "2026-12-05",
-              "buy_status": "暂停申购",
-              "daily_limit": null
-            }
-          ],
-          "buy_rules": [
-            {
-              "condition": "---",
-              "rate": 0.0
-            }
-          ],
-          "sell_rules": [],
-          "mgmt_fee": 0.0,
-          "custody_fee": 0.0,
-          "fee": "",
-          "first_buy_rate": 0.0,
-          "sale_service_fee": 0.0,
-          "sell_status": "开放赎回",
-          "buy_min": 0.0,
-          "chg_1w": -2.84,
-          "error": "'data'"
-        }
-      ],
-      "category": "nasdaq_passive",
-      "etf_target": null,
-      "display_name": "汇添富纳斯达克100ETF联接T",
-      "company_display": "汇添富",
-      "series_name": "纳斯达克100ETF联接T",
-      "series_id": "汇添富__纳斯达克100ETF联接T__nasdaq_passive",
-      "company": "汇添富",
-      "default_share_code": "030574",
-      "series_scale": 0
-    },
-    {
-      "shares": [
-        {
-          "code": "030911",
-          "name": "华安纳斯达克100ETF联接(QDII)T",
-          "share_class": "默认",
-          "currency": "人民币",
-          "fund_type": "",
-          "scale": null,
-          "scale_raw": "",
-          "established": "2026-11-30",
-          "manager": "倪斌",
-          "buy_status": "",
-          "daily_limit": 0.0,
-          "buy_rules": [
-            {
-              "condition": "---",
-              "rate": 0.0
-            }
-          ],
-          "sell_rules": [
-            {
-              "condition": "0.0天<持有期限<7天",
-              "rate": 1.5
-            },
-            {
-              "condition": "7天<=持有期限",
-              "rate": 0.0
-            }
-          ],
-          "mgmt_fee": 0.36,
-          "custody_fee": 0.2,
-          "fee": "",
-          "first_buy_rate": 0.0,
-          "sale_service_fee": 0.0,
-          "sell_status": "",
-          "buy_min": 0.0,
-          "free_hold_days": 7,
-          "error": "'data'"
-        }
-      ],
-      "category": "nasdaq_passive",
-      "etf_target": null,
-      "display_name": "华安纳斯达克100ETF联接T",
-      "company_display": "华安",
-      "series_name": "纳斯达克100ETF联接T",
-      "series_id": "华安__纳斯达克100ETF联接T__nasdaq_passive",
-      "company": "华安",
-      "default_share_code": "030911",
-      "series_scale": 0
-    },
-    {
-      "shares": [
-        {
-          "code": "030959",
-          "name": "广发纳斯达克100ETF联接人民币(QDII)T",
-          "share_class": "默认",
-          "currency": "人民币",
-          "fund_type": "",
-          "nav": 7.3288,
-          "nav_date": "2026-12-09",
-          "daily_change": 0.63,
-          "chg_ytd": -2.39,
-          "chg_since_inception": -2.39,
-          "scale": null,
-          "scale_raw": "",
-          "established": "2026-11-30",
-          "manager": "刘杰",
-          "buy_status": "暂停申购",
-          "daily_limit": null,
-          "buy_status_history": [
-            {
-              "date": "2026-12-04",
-              "buy_status": "封闭期",
-              "daily_limit": null
-            },
-            {
-              "date": "2026-12-05",
-              "buy_status": "暂停申购",
-              "daily_limit": null
-            }
-          ],
-          "buy_rules": [
-            {
-              "condition": "---",
-              "rate": 0.0
-            }
-          ],
-          "sell_rules": [],
-          "mgmt_fee": 0.48,
-          "custody_fee": 0.2,
-          "fee": "",
-          "first_buy_rate": 0.0,
-          "sell_status": "暂停赎回",
-          "buy_min": 0.0,
-          "chg_1w": -3.0,
-          "error": "'data'"
-        }
-      ],
-      "category": "nasdaq_passive",
-      "etf_target": null,
-      "display_name": "广发纳斯达克100ETF联接T",
-      "company_display": "广发",
-      "series_name": "纳斯达克100ETF联接T",
-      "series_id": "广发__纳斯达克100ETF联接T__nasdaq_passive",
-      "company": "广发",
-      "default_share_code": "030959",
-      "series_scale": 0
-    },
-    {
-      "shares": [
-        {
-          "code": "031065",
-          "name": "建信纳斯达克100指数(QDII)T人民币",
-          "share_class": "默认",
-          "currency": "人民币",
-          "fund_type": "",
-          "scale": null,
-          "scale_raw": "",
-          "established": "2026-11-30",
-          "manager": "朱金钰",
-          "buy_status": "",
-          "daily_limit": 0.0,
-          "buy_rules": [
-            {
-              "condition": "---",
-              "rate": 0.0
-            }
-          ],
-          "sell_rules": [],
-          "mgmt_fee": 0.48,
-          "custody_fee": 0.2,
-          "fee": "",
-          "first_buy_rate": 0.0,
-          "sell_status": "",
-          "buy_min": 0.0,
-          "error": "'data'"
-        }
-      ],
-      "category": "nasdaq_passive",
-      "etf_target": null,
-      "display_name": "建信纳斯达克100指数T",
-      "company_display": "建信",
-      "series_name": "纳斯达克100指数T",
-      "series_id": "建信__纳斯达克100指数T__nasdaq_passive",
-      "company": "建信",
-      "default_share_code": "031065",
-      "series_scale": 0
-    },
-    {
-      "shares": [
-        {
-          "code": "031256",
-          "name": "万家纳斯达克100指数发起式(QDII)T",
-          "share_class": "默认",
-          "currency": "人民币",
-          "fund_type": "",
-          "nav": 1.5306,
-          "nav_date": "2026-12-09",
-          "daily_change": 0.59,
-          "chg_ytd": -0.71,
-          "chg_since_inception": -0.71,
-          "scale": null,
-          "scale_raw": "",
-          "established": "2026-11-30",
-          "manager": "杨坤",
-          "buy_status": "封闭期",
-          "daily_limit": null,
-          "buy_status_history": [
-            {
-              "date": "2026-12-02",
-              "buy_status": "封闭期",
-              "daily_limit": null
-            }
-          ],
-          "buy_rules": [
-            {
-              "condition": "---",
-              "rate": 0.0
-            }
-          ],
-          "sell_rules": [],
-          "mgmt_fee": 0.0,
-          "custody_fee": 0.0,
-          "fee": "",
-          "first_buy_rate": 0.0,
-          "sale_service_fee": 0.0,
-          "sell_status": "封闭期",
-          "buy_min": 0.0,
-          "error": "'data'"
-        }
-      ],
-      "category": "nasdaq_passive",
-      "etf_target": null,
-      "display_name": "万家纳斯达克100指数T",
-      "company_display": "万家",
-      "series_name": "纳斯达克100指数T",
-      "series_id": "万家__纳斯达克100指数T__nasdaq_passive",
-      "company": "万家",
-      "default_share_code": "031256",
-      "series_scale": 0
-    },
-    {
-      "shares": [
-        {
-          "code": "031611",
-          "name": "招商纳斯达克100ETF发起式联接(QDII)T",
-          "share_class": "默认",
-          "currency": "人民币",
-          "fund_type": "指数型-海外股票",
-          "scale": null,
-          "scale_raw": "",
-          "established": "2026-11-30",
-          "manager": "刘重杰",
-          "buy_status": "暂停申购",
-          "daily_limit": null,
-          "buy_status_history": [
-            {
-              "date": "2026-12-02",
-              "buy_status": "暂停申购",
-              "daily_limit": null
-            }
-          ],
-          "buy_rules": [
-            {
-              "condition": "---",
-              "rate": 0.0
-            }
-          ],
-          "sell_rules": [
-            {
-              "condition": "0.0天<持有期限<7天",
-              "rate": 1.5
-            },
-            {
-              "condition": "7天<=持有期限",
-              "rate": 0.0
-            }
-          ],
-          "mgmt_fee": 0.3,
-          "custody_fee": 0.15,
-          "fee": "",
-          "first_buy_rate": 0.0,
-          "sell_status": "暂停赎回",
-          "buy_min": 0.0,
-          "free_hold_days": 7,
-          "error": "'data'"
-        }
-      ],
-      "category": "nasdaq_passive",
-      "etf_target": null,
-      "display_name": "招商纳斯达克100ETF联接T",
-      "company_display": "招商",
-      "series_name": "纳斯达克100ETF联接T",
-      "series_id": "招商__纳斯达克100ETF联接T__nasdaq_passive",
-      "company": "招商",
-      "default_share_code": "031611",
-      "series_scale": 0
-    },
-    {
-      "shares": [
-        {
-          "code": "032025",
-          "name": "南方纳斯达克100指数发起(QDII)T",
-          "share_class": "默认",
-          "currency": "人民币",
-          "fund_type": "",
-          "nav": 2.0728,
-          "nav_date": "2026-12-09",
-          "daily_change": 0.0,
-          "chg_ytd": 0.0,
-          "chg_since_inception": 0.0,
-          "scale": null,
-          "scale_raw": "",
-          "established": "2026-11-30",
-          "manager": "张其思",
-          "buy_status": "限大额",
-          "daily_limit": 0.0,
-          "buy_status_history": [
-            {
-              "date": "2026-12-11",
-              "buy_status": "限大额",
-              "daily_limit": 0.0
-            }
-          ],
-          "buy_rules": [
-            {
-              "condition": "---",
-              "rate": 0.0
-            }
-          ],
-          "sell_rules": [
-            {
-              "condition": "0.0天<持有期限<7天",
-              "rate": 1.5
-            },
-            {
-              "condition": "7天<=持有期限",
-              "rate": 0.0
-            }
-          ],
-          "mgmt_fee": 0.3,
-          "custody_fee": 0.1,
-          "fee": "",
-          "first_buy_rate": 0.0,
-          "sale_service_fee": 0.0,
-          "sell_status": "开放赎回",
-          "buy_min": 0.0,
-          "free_hold_days": 7,
-          "error": "'data'"
-        }
-      ],
-      "category": "nasdaq_passive",
-      "etf_target": null,
-      "display_name": "南方纳斯达克100指数T",
-      "company_display": "南方",
-      "series_name": "纳斯达克100指数T",
-      "series_id": "南方__纳斯达克100指数T__nasdaq_passive",
-      "company": "南方",
-      "default_share_code": "032025",
-      "series_scale": 0
-    },
-    {
-      "shares": [
-        {
-          "code": "032048",
-          "name": "华泰柏瑞纳斯达克100ETF发起式联接(QDII)T",
-          "share_class": "默认",
-          "currency": "人民币",
-          "fund_type": "指数型-海外股票",
-          "nav": 1.4967,
-          "nav_date": "2026-12-09",
-          "daily_change": 0.6,
-          "chg_ytd": -0.12,
-          "chg_since_inception": -0.12,
-          "scale": null,
-          "scale_raw": "",
-          "established": "2026-11-30",
-          "manager": "李沐阳",
-          "buy_status": "限大额",
-          "daily_limit": 5.0,
-          "buy_status_history": [
-            {
-              "date": "2026-12-08",
-              "buy_status": "限大额",
-              "daily_limit": 5.0
-            }
-          ],
-          "buy_rules": [
-            {
-              "condition": "---",
-              "rate": 0.0
-            }
-          ],
-          "sell_rules": [],
-          "mgmt_fee": 0.3,
-          "custody_fee": 0.15,
-          "fee": "",
-          "first_buy_rate": 0.0,
-          "sell_status": "开放赎回",
-          "buy_min": 0.0,
-          "error": "'data'"
-        }
-      ],
-      "category": "nasdaq_passive",
-      "etf_target": null,
-      "display_name": "华泰柏瑞纳斯达克100ETF联接T",
-      "company_display": "华泰柏瑞",
-      "series_name": "纳斯达克100ETF联接T",
-      "series_id": "华泰柏瑞__纳斯达克100ETF联接T__nasdaq_passive",
-      "company": "华泰柏瑞",
-      "default_share_code": "032048",
-      "series_scale": 0
     }
   ],
   "total_scale": 576.28

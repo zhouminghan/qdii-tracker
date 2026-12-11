@@ -72,7 +72,7 @@ def share_sort_key(share: dict) -> tuple:
     份额排序键（小的在前）
     排序规则：
     1. 币种：人民币 < 美元 < 欧元 < 港币
-    2. 份额类型：A < C < E < F < H < I < Q < R < LOF < FOF < 默认
+    2. 份额类型：A < B < C < D < E < F < T < H < I < Q < R < LOF < FOF < 默认
     3. 代码（数字小的在前）
     """
     cr = CURRENCY_RANK.get(share.get("currency"), 9)
