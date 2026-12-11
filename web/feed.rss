@@ -2,12 +2,17 @@
 <rss version="2.0"><channel>
   <title>US Fund Tracker · 美股基金看板</title>
   <link>https://zhouminghan.github.io/qdii-tracker/</link>
-  <description>美股 QDII/ETF 净值与涨跌快照（数据时间 2026-12-11T15:01:32.144933+08:00）</description>
-  <lastBuildDate>Fri, 11 Dec 2026 07:09:15 GMT</lastBuildDate>
+  <description>美股 QDII/ETF 净值与涨跌快照（数据时间 2026-12-11T16:13:14.036442+08:00）</description>
+  <lastBuildDate>Fri, 11 Dec 2026 08:22:37 GMT</lastBuildDate>
   <item>
     <title>纳斯达克科技ETF景顺 +4.01%</title>
     <description>代码 159509 · 分类 etf · 净值/价格 2.775 · 净值日 2026-12-09 · 申购 场内交易</description>
     <guid>159509</guid>
+  </item>
+  <item>
+    <title>华宝海外科技股票 -3.97%</title>
+    <description>代码 501312 · 分类 active · 净值/价格 1.9929 · 净值日 2026-12-10 · 申购 限大额</description>
+    <guid>501312</guid>
   </item>
   <item>
     <title>纳斯达克ETF汇添富 +3.74%</title>
@@ -80,6 +85,11 @@
     <guid>159655</guid>
   </item>
   <item>
+    <title>易方达标普500指数 -2.80%</title>
+    <description>代码 161125 · 分类 sp500 · 净值/价格 2.8771 · 净值日 2026-12-10 · 申购 暂停申购</description>
+    <guid>161125</guid>
+  </item>
+  <item>
     <title>纳斯达克ETF嘉实 +2.80%</title>
     <description>代码 159501 · 分类 etf · 净值/价格 2.019 · 净值日 2026-12-09 · 申购 场内交易</description>
     <guid>159501</guid>
@@ -93,15 +103,5 @@
     <title>纳斯达克生物科技ETF汇添富 +2.63%</title>
     <description>代码 513290 · 分类 etf · 净值/价格 1.913 · 净值日 2026-12-09 · 申购 暂停申购</description>
     <guid>513290</guid>
-  </item>
-  <item>
-    <title>标普500ETF南方 +2.36%</title>
-    <description>代码 513650 · 分类 etf · 净值/价格 1.908 · 净值日 2026-12-09 · 申购 场内交易</description>
-    <guid>513650</guid>
-  </item>
-  <item>
-    <title>创金合信全球芯片产业股票 +2.24%</title>
-    <description>代码 017653 · 分类 global_other · 净值/价格 1.6736 · 净值日 2026-12-09 · 申购 限大额</description>
-    <guid>017653</guid>
   </item>
 </channel></rss>

@@ -6086,8 +6086,8 @@
           "first_buy_rate": 0.0,
           "sell_status": "暂停赎回",
           "buy_min": 0.0,
-          "error": "'data'",
-          "chg_1w": 0.04
+          "chg_1w": 0.04,
+          "error": "'data'"
         }
       ],
       "category": "global_other",
