@@ -1,27 +1,19 @@
 {
-  "generated_at": "2026-12-10T14:29:35.728156+08:00",
+  "generated_at": "2026-12-11T15:08:49.955132+08:00",
   "schema_version": 1,
   "source": "CNN Fear & Greed",
-  "score": 28.83,
-  "rating": "fear",
-  "band": "fear",
-  "label": "恐惧",
-  "timestamp": "2026-12-09T23:59:43+00:00",
+  "score": 24.09,
+  "rating": "extreme fear",
+  "band": "extreme_fear",
+  "label": "极度恐慌",
+  "timestamp": "2026-12-11T01:00:00+00:00",
   "previous": {
-    "close": 30.69,
-    "week": 43.2,
-    "month": 31.51,
-    "year": 40.94
+    "close": 24.11,
+    "week": 33.66,
+    "month": 35.94,
+    "year": 43.74
   },
   "history": [
-    {
-      "date": "2026-03-27",
-      "score": 8.17
-    },
-    {
-      "date": "2026-03-30",
-      "score": 5.77
-    },
     {
       "date": "2026-03-31",
       "score": 14.89
@@ -728,11 +720,19 @@
     },
     {
       "date": "2026-12-09",
-      "score": 28.83
+      "score": 27.91
     },
     {
-      "date": "2026-12-09",
-      "score": 28.83
+      "date": "2026-12-10",
+      "score": 24.09
+    },
+    {
+      "date": "2026-12-11",
+      "score": 24.09
+    },
+    {
+      "date": "2026-12-11",
+      "score": 24.09
     }
   ],
   "disclaimer": "CNN 恐慌与贪婪指数仅为市场情绪参考，不构成具体买卖建议。"
