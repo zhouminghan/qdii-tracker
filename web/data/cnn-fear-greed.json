@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-11T16:22:12.700219+08:00",
+  "generated_at": "2026-12-12T15:07:45.442654+08:00",
   "schema_version": 1,
   "source": "CNN Fear & Greed",
-  "score": 24.09,
+  "score": 24.46,
   "rating": "extreme fear",
   "band": "extreme_fear",
   "label": "极度恐慌",
-  "timestamp": "2026-12-11T01:00:00+00:00",
+  "timestamp": "2026-12-11T23:59:50+00:00",
   "previous": {
     "close": 24.11,
     "week": 33.66,
@@ -724,15 +724,15 @@
     },
     {
       "date": "2026-12-10",
-      "score": 24.09
+      "score": 24.49
     },
     {
       "date": "2026-12-11",
-      "score": 24.09
+      "score": 24.46
     },
     {
       "date": "2026-12-11",
-      "score": 24.09
+      "score": 24.46
     }
   ],
   "disclaimer": "CNN 恐慌与贪婪指数仅为市场情绪参考，不构成具体买卖建议。"
