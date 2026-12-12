@@ -1,4 +1,4 @@
-import type { FundCategory, FundSeries, FundShare } from '@/types/data'
+import type { BuyStatusHistory, FundCategory, FundSeries, FundShare } from '@/types/data'
 import { asNumber, formatCompactMoney } from './format'
 
 export interface FundRow extends FundSeries {
@@ -74,6 +74,10 @@ export function confirmedDailyLimit(share: FundShare): number | null {
   const kind = classifyBuyStatus(share)
   if (limit === null || limit <= 0 || kind === 'paused' || kind === 'open') return null
   return limit
+}
+
+export function recentBuyStatusHistory(share: FundShare): BuyStatusHistory[] {
+  return [...(share.buy_status_history ?? [])].sort((left, right) => right.date.localeCompare(left.date)).slice(0, 8)
 }
 
 export function limitScopeLabel(share: FundShare): string {
@@ -229,6 +233,10 @@ export function formatDailyLimit(value: unknown, currency?: string | null): stri
   return `${prefix}${amount}`
 }
 
+export function dailyLimitAmount(value: unknown, currency?: string | null): string {
+  return `${formatDailyLimit(value, currency)}/日`
+}
+
 export function buyStatusLabel(share: FundShare): string {
   const kind = classifyBuyStatus(share)
   if (kind === 'none') return '--'
@@ -240,4 +248,35 @@ export function buyStatusLabel(share: FundShare): string {
       : `限 ${formatDailyLimit(limit, limitCurrency(share))}`
   }
   return share.buy_status || '开放'
+}
+
+export interface GroupPurchaseSummary {
+  totalLimit: number
+  limited: number
+  paused: number
+  open: number
+  unknown: number
+}
+
+export function summarizeGroupPurchases(rows: FundRow[]): GroupPurchaseSummary | null {
+  let limited = 0
+  let paused = 0
+  let open = 0
+  let unknown = 0
+  let totalLimit = 0
+  for (const row of rows) {
+    const share = row.shares.find((item) => String(item.share_class).includes('A') && item.currency === '人民币')
+      ?? row.shares.find((item) => String(item.share_class).includes('A'))
+    if (!share) continue
+    const status = String(share.buy_status || '')
+    if (status.includes('暂停')) paused += 1
+    else if (status.includes('限')) {
+      limited += 1
+      const limit = confirmedDailyLimit(share)
+      if (limit === null) unknown += 1
+      else totalLimit += limit
+    } else if (status.includes('开放')) open += 1
+  }
+  if (!limited && !paused && !open) return null
+  return { totalLimit, limited, paused, open, unknown }
 }

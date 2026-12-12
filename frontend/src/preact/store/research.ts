@@ -3,7 +3,7 @@ import { db, ensureLegacyMigration } from '@/shared/infrastructure/local-db'
 import { DEFAULT_RESEARCH_NOTES } from '@/features/research/default-notes'
 import type { ResearchNote, StrategyLog, WatchItem } from '@/types/local'
 
-const SEEDED_NOTES_KEY = 'qdii-default-notes-seeded-v23'
+const SEEDED_NOTES_KEY = 'qdii-default-notes-seeded-v29'
 const LEGACY_SOUTHBOUND_UPDATED_AT = new Set([
   '2026-11-15T15:30:00+08:00',
   '2026-11-15T16:45:00+08:00',
@@ -29,7 +29,9 @@ async function seedDefaultNotes(): Promise<void> {
         const hasLegacyPendingSection = existing?.body.includes('## 待核验') ?? false
         const hasLegacyPremiumLayout = existing?.id === 'fund-premium-discussion-2026-11-23'
           && (existing.body.includes('## 引用帖子') || existing.body.includes('## 建议总结'))
-        if (!existing || LEGACY_SOUTHBOUND_UPDATED_AT.has(existing.updatedAt) || hasLegacyPendingSection || hasLegacyPremiumLayout) {
+        const hasLegacyDcaTruth = existing?.id === 'us-stock-dca-truth-2026-12-11'
+          && !existing.body.includes('## 评论补充')
+        if (!existing || LEGACY_SOUTHBOUND_UPDATED_AT.has(existing.updatedAt) || hasLegacyPendingSection || hasLegacyPremiumLayout || hasLegacyDcaTruth) {
           await db.notes.put(note)
         }
       }

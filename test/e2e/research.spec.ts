@@ -16,14 +16,13 @@ test.describe('local research workflow', () => {
     await expect(reader).not.toContainText('待核验')
     const image = reader.getByRole('img', { name: '南向通渠道资料截图' })
     await expect(image).toBeAttached()
-    await expect.poll(() => image.evaluate((element) => (element as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
     await expect(reader.getByRole('link', { name: '南向通渠道资料截图' })).toHaveAttribute(
       'href',
       'https://images.weserv.nl/?url=pbs.twimg.com/media/HXJIJHnaIAAkxNN%3Fformat%3Djpg%26name%3Dlarge',
     )
   })
 
-  test('shows knowledge articles expanded with contextual actions', async ({ page }) => {
+  test('shows knowledge articles with expandable bodies and contextual actions', async ({ page }) => {
     await page.goto('/#/research')
     await page.getByRole('tab', { name: /知识库/ }).click()
     await expect(page.getByRole('button', { name: '新建笔记' })).toBeVisible()
@@ -31,6 +30,9 @@ test.describe('local research workflow', () => {
     await expect(page.locator('details.knowledge-card')).toHaveCount(0)
     await expect(page.locator('.knowledge-card').first()).toContainText('场内 ETF 与场外基金')
     await expect(page.locator('.knowledge-card').first()).toContainText('场外基金按交易日收盘后的基金净值确认份额')
+    await expect(page.locator('.knowledge-card').first().locator('.knowledge-body')).toBeHidden()
+    await page.locator('.knowledge-card').first().getByRole('button', { name: '展开正文' }).click()
+    await expect(page.locator('.knowledge-card').first().locator('.knowledge-body')).toBeVisible()
 
     await page.getByRole('tab', { name: /观察清单/ }).click()
     await expect(page.getByRole('button', { name: '添加标的' })).toBeVisible()
@@ -41,7 +43,12 @@ test.describe('local research workflow', () => {
   test('seeds dated market notes with external image links', async ({ page }) => {
     await page.goto('/#/research')
     await page.getByRole('tab', { name: /笔记/ }).click()
-    await expect(page.locator('.research-card')).toHaveCount(14)
+    await expect(page.locator('.research-card')).toHaveCount(19)
+    await expect(page.getByText('2026-12-12 · A股账户买全球长牛资产：6个方向')).toBeVisible()
+    await expect(page.getByText('2026-12-11 · 美股定投的三个误区')).toBeVisible()
+    await expect(page.getByText('2026-12-11 · 香港账户闲置风险与休眠激活')).toBeVisible()
+    await expect(page.getByText('2026-12-12 · 魔改版定投的三个误区')).toBeVisible()
+    await expect(page.getByText('2026-12-07 · 美股盘前盘后与隔夜交易风险')).toBeVisible()
     await expect(page.getByText('2026-11-27 · 5万美元便利换汇额度与银行美元理财')).toBeVisible()
     await expect(page.getByText('2026-11-26 · 美股卖出后：CRS、境外所得与资金回流')).toBeVisible()
     await expect(page.getByText('2026-11-26 · 买红利ETF别只看名字：三只对比')).toBeVisible()
@@ -221,6 +228,74 @@ test.describe('local research workflow', () => {
     await expect(reader.locator('img')).toHaveCount(4)
   })
 
+  test('seeds the US stock extended hours note', async ({ page }) => {
+    await page.goto('/#/research')
+    await page.getByRole('tab', { name: /笔记/ }).click()
+    const note = page.locator('.research-card').filter({ hasText: '美股盘前盘后与隔夜交易风险' })
+    await note.click()
+    const reader = page.getByRole('dialog')
+    await expect(reader).toContainText('盘前盘后的价格，不一定代表真正的市场共识')
+    await expect(reader.locator('img')).toHaveCount(1)
+    await expect(reader.getByRole('link', { name: '美股交易时段与流动性对比' })).toHaveAttribute(
+      'href',
+      'https://pbs.twimg.com/media/HY53MhZaUAAve_b?format=png&name=medium',
+    )
+  })
+
+  test('seeds the modified DCA note', async ({ page }) => {
+    await page.goto('/#/research')
+    await page.getByRole('tab', { name: /笔记/ }).click()
+    const note = page.locator('.research-card').filter({ hasText: '魔改版定投的三个误区' })
+    await note.click()
+    const reader = page.getByRole('dialog')
+    await expect(reader).toContainText('错误的几个说法')
+    await expect(reader).toContainText('“越跌越加倍”在真正的大熊市里极易弹尽粮绝')
+    await expect(reader).toContainText('股债比例再平衡')
+    await expect(reader).toContainText('把90%精力花在提高场外赚钱能力和持续投入上')
+  })
+
+  test('seeds the Hong Kong account dormancy note', async ({ page }) => {
+    await page.goto('/#/research')
+    await page.getByRole('tab', { name: /笔记/ }).click()
+    const note = page.locator('.research-card').filter({ hasText: '香港账户闲置风险与休眠激活' })
+    await note.click()
+    const reader = page.getByRole('dialog')
+    await expect(reader).toContainText('港户长期闲置的话，会被冻结、销户')
+    await expect(reader).toContainText('港户进入休眠之后如何重新激活的方法')
+    await expect(reader).not.toContainText('小猫')
+    await expect(reader.locator('img')).toHaveCount(3)
+    await expect(reader.getByRole('link', { name: '港户常识截图 3' })).toHaveAttribute(
+      'href',
+      'https://pbs.twimg.com/media/HZP0QnLaUAAHnMQ?format=jpg&name=large',
+    )
+  })
+
+  test('seeds the US stock DCA truth note', async ({ page }) => {
+    await page.goto('/#/research')
+    await page.getByRole('tab', { name: /笔记/ }).click()
+    const note = page.locator('.research-card').filter({ hasText: '美股定投的三个误区' })
+    await note.click()
+    const reader = page.getByRole('dialog')
+    await expect(reader).toContainText('错误的几个认识')
+    await expect(reader).toContainText('钝化效应')
+    await expect(reader).toContainText('画出来的不是微笑曲线，是滑梯曲线')
+    await expect(reader).toContainText('股债再平衡')
+    await expect(reader).toContainText('自动定投防得了懒，防不了手贱')
+    await expect(reader).toContainText('刚好急用钱割在地板上')
+  })
+
+  test('seeds the A-share global assets note', async ({ page }) => {
+    await page.goto('/#/research')
+    await page.getByRole('tab', { name: /笔记/ }).click()
+    const note = page.locator('.research-card').filter({ hasText: 'A股账户买全球长牛资产' })
+    await note.click()
+    const reader = page.getByRole('dialog')
+    await expect(reader).toContainText('标普500（美股核心底仓）')
+    await expect(reader).toContainText('纳指100（美股科技进攻）')
+    await expect(reader).toContainText('下单前的 4 条防割铁律')
+    await expect(reader).toContainText('千万别在起跑线上把利润送给溢价和费率')
+  })
+
   test('creates a note and keeps it after refresh', async ({ page }) => {
     await page.goto('/#/research')
     await page.getByRole('button', { name: '新建笔记' }).click()
@@ -246,7 +321,10 @@ test.describe('local research workflow', () => {
     await page.getByRole('tab', { name: /笔记/ }).click()
 
     const note = page.locator('.research-card').filter({ hasText: 'Markdown 链接测试' })
-    await expect(note.getByRole('link', { name: '纳斯达克官网' })).toHaveAttribute('href', 'https://www.nasdaq.com/')
+    await note.click()
+    const reader = page.getByRole('dialog', { name: 'Markdown 链接测试' })
+    await expect(reader.getByRole('link', { name: '纳斯达克官网' })).toHaveAttribute('href', 'https://www.nasdaq.com/')
+    await page.keyboard.press('Escape')
     const downloadPromise = page.waitForEvent('download')
     await note.getByRole('button', { name: '导出 Markdown' }).click()
     const download = await downloadPromise

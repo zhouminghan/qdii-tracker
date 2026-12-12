@@ -77,6 +77,10 @@ test/e2e/visual.spec.ts-snapshots/
 docs/evidence/
 docs/test-report.md
 
+# 测试 harness 状态与设计系统导出（本地产物，不追踪）
+harness/
+design-system/
+
 # Vite 生成资源由构建产生；HTML 与 data 仍追踪
 web/assets/
 .preact-dist/

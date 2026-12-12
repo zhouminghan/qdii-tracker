@@ -84,7 +84,7 @@ export function downloadText(filename: string, value: string, type = 'text/markd
   downloadBlob(filename, new Blob([value], { type }))
 }
 
-function downloadBlob(filename: string, blob: Blob): void {
+export function downloadBlob(filename: string, blob: Blob): void {
   const url = URL.createObjectURL(blob)
   const anchor = document.createElement('a')
   anchor.href = url

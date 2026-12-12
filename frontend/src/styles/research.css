@@ -110,6 +110,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
+  align-items: start;
 }
 
 .research-card,
@@ -138,15 +139,36 @@
   outline-offset: 2px;
 }
 
-.note-card-clickable .note-preview * {
-  pointer-events: none;
-}
-
 .research-card-head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
+}
+
+.note-title {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+}
+
+.research-card-head .note-title h3 {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  display: -webkit-box;
+  min-height: 2.7em;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.note-code {
+  overflow: hidden;
+  color: var(--color-text-tertiary);
+  font-size: 0.66rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .research-card-head h3 {
@@ -214,10 +236,16 @@
   max-width: 100%;
 }
 
-.note-preview {
-  max-height: 240px;
+.note-excerpt {
+  display: -webkit-box;
+  min-height: 4.8em;
+  margin: 0;
   overflow: hidden;
-  mask-image: linear-gradient(to bottom, #000 76%, transparent);
+  color: var(--color-text-secondary);
+  font-size: 0.73rem;
+  line-height: 1.6;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
 }
 
 .note-reader {
@@ -236,20 +264,59 @@
 
 .row-actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: flex-end;
   gap: 2px;
 }
 
-.row-actions .icon-button {
+.research-card .row-actions .icon-button,
+.strategy-card .row-actions .icon-button {
   width: 28px;
   height: 28px;
+  flex: 0 0 auto;
+}
+
+@media (hover: hover) {
+  .note-card-clickable .row-actions {
+    opacity: 0;
+  }
+
+  .note-card-clickable:hover .row-actions,
+  .note-card-clickable:focus-within .row-actions {
+    opacity: 1;
+  }
 }
 
 .tag-row {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 5px;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, #000 88%, transparent);
+}
+
+.knowledge-toggle {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-accent);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.knowledge-toggle:hover {
+  color: var(--color-accent-hover);
+}
+
+.knowledge-collapse {
+  display: none;
+}
+
+.knowledge-card.expanded .knowledge-collapse {
+  display: grid;
+  gap: 10px;
 }
 
 .strategy-list {

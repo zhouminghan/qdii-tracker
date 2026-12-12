@@ -1,4 +1,4 @@
-import { computed, signal } from '@preact/signals'
+import { computed, signal, type Signal } from '@preact/signals'
 import type { CatalogEnvelope, FundCategory, MarketSnapshot } from '@/types/data'
 import { fetchJson } from '@/shared/infrastructure/http'
 import { loadScriptJsonp } from '@/shared/infrastructure/jsonp'
@@ -35,6 +35,34 @@ export const indexLiveLoading = signal(false)
 let loadPromise: Promise<void> | null = null
 let etfLivePromise: Promise<void> | null = null
 let indexLivePromise: Promise<void> | null = null
+
+async function runLiveRequest<T>(
+  symbols: string[],
+  readPayload: () => Record<string, T>,
+  target: {
+    loading: Signal<boolean>
+    error: Signal<string>
+    store: Signal<Record<string, T>>
+    emptyMessage: string
+    errorMessage: string
+  },
+): Promise<void> {
+  target.loading.value = true
+  target.error.value = ''
+  try {
+    const payload = await loadScriptJsonp(
+      `https://qt.gtimg.cn/q=${symbols.join(',')}&t=${Date.now()}`,
+      readPayload,
+    )
+    if (!Object.keys(payload).length) throw new Error(target.emptyMessage)
+    target.store.value = payload
+  } catch (reason) {
+    target.store.value = {}
+    target.error.value = reason instanceof Error ? reason.message : target.errorMessage
+  } finally {
+    target.loading.value = false
+  }
+}
 
 const categories = computed(() => catalog.value?.data.categories ?? null)
 export const generatedAt = computed(() => catalog.value?.generated_at ?? '')
@@ -102,10 +130,8 @@ export async function refreshEtfQuotes(): Promise<void> {
   const etfs = catalog.value.data.categories.etf.series.flatMap((series) => series.shares)
   const symbols = etfs.map((share) => tencentEtfSymbol(share.code))
   if (!symbols.length) return
-  etfLiveLoading.value = true
-  etfLiveError.value = ''
-  etfLivePromise = loadScriptJsonp(
-    `https://qt.gtimg.cn/q=${symbols.join(',')}&t=${Date.now()}`,
+  etfLivePromise = runLiveRequest(
+    symbols,
     () => {
       const result: Record<string, EtfQuote> = {}
       for (const symbol of symbols) {
@@ -116,29 +142,22 @@ export async function refreshEtfQuotes(): Promise<void> {
       }
       return result
     },
-  )
-    .then((payload) => {
-      if (!Object.keys(payload).length) throw new Error('实时行情暂无有效报价')
-      liveQuotes.value = payload
-    })
-    .catch((reason: unknown) => {
-      liveQuotes.value = {}
-      etfLiveError.value = reason instanceof Error ? reason.message : '实时行情刷新失败'
-    })
-    .finally(() => {
-      etfLiveLoading.value = false
-      etfLivePromise = null
-    })
+    {
+      loading: etfLiveLoading,
+      error: etfLiveError,
+      store: liveQuotes,
+      emptyMessage: '实时行情暂无有效报价',
+      errorMessage: '实时行情刷新失败',
+    },
+  ).finally(() => { etfLivePromise = null })
   return etfLivePromise
 }
 
 export async function refreshIndexQuotes(): Promise<void> {
   if (indexLivePromise) return indexLivePromise
   const symbols = Object.keys(TENCENT_INDEX_SYMBOLS)
-  indexLiveLoading.value = true
-  indexLiveError.value = ''
-  indexLivePromise = loadScriptJsonp(
-    `https://qt.gtimg.cn/q=${symbols.join(',')}&t=${Date.now()}`,
+  indexLivePromise = runLiveRequest(
+    symbols,
     () => {
       const result: Record<string, IndexQuote> = {}
       for (const symbol of symbols) {
@@ -155,18 +174,13 @@ export async function refreshIndexQuotes(): Promise<void> {
       }
       return result
     },
-  )
-    .then((payload) => {
-      if (!Object.keys(payload).length) throw new Error('实时指数暂无有效报价')
-      liveIndices.value = payload
-    })
-    .catch((reason: unknown) => {
-      liveIndices.value = {}
-      indexLiveError.value = reason instanceof Error ? reason.message : '实时指数刷新失败'
-    })
-    .finally(() => {
-      indexLiveLoading.value = false
-      indexLivePromise = null
-    })
+    {
+      loading: indexLiveLoading,
+      error: indexLiveError,
+      store: liveIndices,
+      emptyMessage: '实时指数暂无有效报价',
+      errorMessage: '实时指数刷新失败',
+    },
+  ).finally(() => { indexLivePromise = null })
   return indexLivePromise
 }

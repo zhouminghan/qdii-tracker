@@ -9,7 +9,13 @@ from core.constants import CATEGORIES
 from pipeline.public_catalog import build_catalog
 
 
-def _write_catalog_fixture(root: Path, *, missing_nav: bool = False, closed: bool = False):
+def _write_catalog_fixture(
+    root: Path,
+    *,
+    missing_nav: bool = False,
+    closed: bool = False,
+    established: str | None = None,
+):
     series = []
     for category in CATEGORIES:
         shares = [{
@@ -19,6 +25,8 @@ def _write_catalog_fixture(root: Path, *, missing_nav: bool = False, closed: boo
             "nav_date": "2026-11-12",
             "buy_status": "封闭期" if closed else "开放申购",
         }]
+        if established:
+            shares[0]["established"] = established
         if category == "etf":
             shares[0]["etf_price"] = None if missing_nav else 1.25
         series.append({
@@ -125,6 +133,14 @@ def test_missing_prices_are_reported_as_degraded(tmp_path):
 
 def test_closed_period_without_nav_is_not_degraded(tmp_path):
     _write_catalog_fixture(tmp_path, missing_nav=True, closed=True)
+    catalog = build_catalog(data_dir=tmp_path, config={"company_brand": {}})
+    assert catalog["status"] == "ok"
+    assert catalog["quality"]["missing_nav"] == 0
+    assert catalog["quality"]["expected_no_nav"] == len(CATEGORIES)
+
+
+def test_recent_fund_without_nav_is_not_degraded(tmp_path):
+    _write_catalog_fixture(tmp_path, missing_nav=True, established="2026-11-01")
     catalog = build_catalog(data_dir=tmp_path, config={"company_brand": {}})
     assert catalog["status"] == "ok"
     assert catalog["quality"]["missing_nav"] == 0

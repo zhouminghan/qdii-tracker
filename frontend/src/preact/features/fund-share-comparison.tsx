@@ -7,6 +7,7 @@ import {
   limitScopeLabel,
   limitScopeShort,
   purchaseActionLabel,
+  recentBuyStatusHistory,
 } from '@/shared/lib/funds'
 import {
   annualFeeDetail,
@@ -22,6 +23,17 @@ import { performanceDisplay } from '@/shared/lib/performance'
 import { formatDailyLimit } from '@/shared/lib/funds'
 
 type RuleMode = 'buy' | 'fee' | 'sell' | 'limit'
+
+const PERF_COLUMNS = [
+  ['chg_1m', '近 1 月'],
+  ['chg_3m', '近 3 月'],
+  ['chg_6m', '近 6 月'],
+  ['chg_ytd', '今年来'],
+  ['chg_1y', '近 1 年'],
+  ['chg_2y', '近 2 年'],
+  ['chg_3y', '近 3 年'],
+  ['chg_since_inception', '成立来'],
+] as const
 
 export function FundShareComparisonTable(props: {
   shares: FundShare[]
@@ -88,10 +100,6 @@ export function FundShareComparisonTable(props: {
     hideTimer.current = window.setTimeout(() => setRule(null), 140)
   }
 
-  function limitHistory(share: FundShare) {
-    return [...(share.buy_status_history ?? [])].sort((left, right) => right.date.localeCompare(left.date)).slice(0, 8)
-  }
-
   function historyLimit(share: FundShare, entry: { buy_status: string; daily_limit: number | null }): string {
     if (entry.buy_status.includes('暂停') || entry.buy_status.includes('封闭')) return '无可用额度'
     if (entry.buy_status.includes('开放')) return '不限额'
@@ -102,23 +110,19 @@ export function FundShareComparisonTable(props: {
   return (
     <div class="table-shell share-comparison-shell">
       <table class="data-table compact share-comparison-table">
-        <thead><tr><th>代码</th><th>份额名称</th><th>币种</th><th class="align-right">规模</th><th class="align-right">净值<small>{headerDate}</small></th><th class="align-right">近 1 月</th><th class="align-right">近 3 月</th><th class="align-right">近 6 月</th><th class="align-right">今年来</th><th class="align-right">近 1 年</th><th class="align-right">近 3 年</th><th class="align-right">成立来</th><th class="align-center">申购</th><th class="align-right">买入费</th><th class="align-right">综合费率</th><th class="align-right">卖出规则</th></tr></thead>
+        <thead><tr><th>代码</th><th>份额名称</th><th>币种</th><th class="align-right">规模</th><th class="align-right">净值<small>{headerDate}</small></th>{PERF_COLUMNS.map(([key, label]) => <th key={key} class="align-right">{label}</th>)}<th class="align-center">申购</th><th class="align-right">买入费</th><th class="align-right">综合费率</th><th class="align-right">卖出规则</th></tr></thead>
         <tbody>
           {orderedShares.map((share) => (
             <tr key={share.code}>
               <td class="mono">{share.code}{share.code === props.defaultCode && <span class="default-share-mark">★</span>}</td>
               <td>{share.name}</td>
-              <td><span class="badge">{share.currency === '美元' ? '$ 美元' : '¥ 人民币'}</span></td>
+              <td><span class={`badge ${share.currency === '美元' ? 'badge-usd' : 'badge-cny'}`}>{share.currency === '美元' ? '$' : '¥'}</span></td>
               <td class="align-right mono">{scaleText(share)}</td>
               <td class="align-right mono">{navDisplay(share)}</td>
-              <td class={`align-right mono ${movementClass(share.chg_1m)}`}>{performanceDisplay(share.chg_1m, 'chg_1m', share)}</td>
-              <td class={`align-right mono ${movementClass(share.chg_3m)}`}>{performanceDisplay(share.chg_3m, 'chg_3m', share)}</td>
-              <td class={`align-right mono ${movementClass(share.chg_6m)}`}>{performanceDisplay(share.chg_6m, 'chg_6m', share)}</td>
-              <td class={`align-right mono ${movementClass(share.chg_ytd)}`}>{performanceDisplay(share.chg_ytd, 'chg_ytd', share)}</td>
-              <td class={`align-right mono ${movementClass(share.chg_1y)}`}>{performanceDisplay(share.chg_1y, 'chg_1y', share)}</td>
-              <td class={`align-right mono ${movementClass(share.chg_3y)}`}>{performanceDisplay(share.chg_3y, 'chg_3y', share)}</td>
-              <td class={`align-right mono ${movementClass(share.chg_since_inception)}`}>{performanceDisplay(share.chg_since_inception, 'chg_since_inception', share)}</td>
-              <td class="align-center"><button class="limit-hover-trigger purchase-cell" type="button" title={purchaseTitle(share)} aria-label={`查看 ${share.code} 申购与限额历史`} onMouseEnter={(event) => showRules(share, event, 'limit')} onMouseLeave={hideRulesSoon} onFocus={(event) => showRules(share, event, 'limit')} onBlur={hideRulesSoon} onClick={(event) => showRules(share, event, 'limit')}><span class={`badge ${classifyBuyStatus(share) === 'paused' ? 'badge-danger' : classifyBuyStatus(share) === 'limited' ? 'badge-warn' : 'badge-accent'}`}>{purchaseStatusLabel(share)}</span></button></td>
+              {PERF_COLUMNS.map(([key]) => (
+                <td key={key} class={`align-right mono ${movementClass(share[key])}`}>{performanceDisplay(share[key], key, share)}</td>
+              ))}
+              <td class="align-center"><button class="limit-hover-trigger purchase-cell" type="button" title={purchaseTitle(share)} aria-label={`查看 ${share.code} 申购与限额历史`} onMouseEnter={(event) => showRules(share, event, 'limit')} onMouseLeave={hideRulesSoon} onFocus={(event) => showRules(share, event, 'limit')} onBlur={hideRulesSoon} onClick={(event) => showRules(share, event, 'limit')}><span class={`badge ${classifyBuyStatus(share) === 'paused' ? 'badge-danger' : classifyBuyStatus(share) === 'limited' ? 'badge-warn' : 'badge-open'}`}>{purchaseStatusLabel(share)}</span></button></td>
               <td class="align-right rule-anchor-cell"><button class="rule-hover-trigger mono" type="button" aria-label={`查看 ${share.code} 买入规则`} onMouseEnter={(event) => showRules(share, event, 'buy')} onMouseLeave={hideRulesSoon} onFocus={(event) => showRules(share, event, 'buy')} onBlur={hideRulesSoon} onClick={(event) => showRules(share, event, 'buy')}>{buyFee(share)}</button></td>
               <td class="align-right rule-anchor-cell"><button class="rule-hover-trigger mono" type="button" aria-label={`查看 ${share.code} 综合费率构成`} onMouseEnter={(event) => showRules(share, event, 'fee')} onMouseLeave={hideRulesSoon} onFocus={(event) => showRules(share, event, 'fee')} onBlur={hideRulesSoon} onClick={(event) => showRules(share, event, 'fee')}>{annualFee(share)}</button></td>
               <td class="align-right rule-anchor-cell"><button class="rule-hover-trigger" type="button" aria-label={`查看 ${share.code} 卖出规则`} onMouseEnter={(event) => showRules(share, event, 'sell')} onMouseLeave={hideRulesSoon} onFocus={(event) => showRules(share, event, 'sell')} onBlur={hideRulesSoon} onClick={(event) => showRules(share, event, 'sell')}>{sellRule(share)}</button></td>
@@ -133,7 +137,7 @@ export function FundShareComparisonTable(props: {
           {rule.mode === 'fee' && <section class="rule-popover-section"><h4>综合费率</h4><div class="rule-popover-row"><span>合计</span><strong class="mono">{annualFee(rule.share)}</strong></div><p class="rule-popover-note">{annualFeeDetail(rule.share)}</p></section>}
           {rule.mode === 'buy' && <section class="rule-popover-section"><h4>买入规则</h4>{(rule.share.buy_rules ?? []).map((item) => <div key={item.condition} class="rule-popover-row"><span>{cleanRuleCondition(item.condition)}</span><strong class="mono">{formatRuleRate(item.rate, true)}</strong></div>)}{!rule.share.buy_rules?.length && <p class="muted">暂无公开买入规则。</p>}</section>}
           {rule.mode === 'sell' && <section class="rule-popover-section"><h4>卖出规则</h4>{(rule.share.sell_rules ?? []).map((item) => <div key={item.condition} class="rule-popover-row"><span>{cleanRuleCondition(item.condition)}</span><strong class="mono">{sellRuleLabel(item)}</strong></div>)}{!rule.share.sell_rules?.length && <p class="muted">场内交易无申赎规则。</p>}</section>}
-          {rule.mode === 'limit' && <section class="rule-popover-section"><h4>申购与限额历史</h4><p class="rule-popover-note">{purchaseActionLabel(rule.share)} · {limitScopeLabel(rule.share)}</p>{limitHistory(rule.share).map((entry) => <div key={`${entry.date}-${entry.buy_status}-${entry.daily_limit}`} class="rule-popover-row limit-history-row"><span><time class="mono">{entry.date}</time><small>{entry.buy_status}</small></span><strong class="mono">{historyLimit(rule.share, entry)}</strong></div>)}{!limitHistory(rule.share).length && <p class="muted">暂无申购限额历史。</p>}</section>}
+          {rule.mode === 'limit' && <section class="rule-popover-section"><h4>申购与限额历史</h4><p class="rule-popover-note">{purchaseActionLabel(rule.share)} · {limitScopeLabel(rule.share)}</p>{recentBuyStatusHistory(rule.share).map((entry) => <div key={`${entry.date}-${entry.buy_status}-${entry.daily_limit}`} class="rule-popover-row limit-history-row"><span><time class="mono">{entry.date}</time><small>{entry.buy_status}</small></span><strong class="mono">{historyLimit(rule.share, entry)}</strong></div>)}{!recentBuyStatusHistory(rule.share).length && <p class="muted">暂无申购限额历史。</p>}</section>}
         </div>
       )}
     </div>

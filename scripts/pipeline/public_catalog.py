@@ -28,6 +28,7 @@ CATALOG_FILENAME = "catalog.json"
 LIMIT_SCOPE_FILE = "limit-scopes.json"
 LIMIT_NOTICE_FILE = "limit-notices.json"
 LIMIT_SCOPE_VALUES = ("share", "series_shared", "unknown")
+NEW_FUND_NAV_GRACE_DAYS = 45
 LIMIT_SCOPE_FIELDS = (
     "limit_scope",
     "limit_group_id",
@@ -52,7 +53,7 @@ def _read_json(path: Path) -> dict[str, Any]:
 
 def _load_brand_config() -> dict[str, Any]:
     # config/funds.json 的唯一权威读取入口是 core.config_loader。
-    return get_config().get("company_brand") or {}
+    return get_config()
 
 
 def _load_limit_scope_config() -> dict[str, Any]:
@@ -164,6 +165,18 @@ def _date_age_days(value: str | None, reference: date) -> int | None:
     return max(0, (reference - parsed).days)
 
 
+def _established_recently(value: str | None, reference: date) -> bool:
+    """新成立基金在募集/建仓期尚未披露净值属于正常情况。"""
+    if not value:
+        return False
+    try:
+        established = date.fromisoformat(value[:10])
+    except ValueError:
+        return False
+    age = (reference - established).days
+    return 0 <= age <= NEW_FUND_NAV_GRACE_DAYS
+
+
 def build_catalog(
     data_dir: Path = DATA_DIR,
     config: dict[str, Any] | None = None,
@@ -223,7 +236,9 @@ def build_catalog(
                 is_etf = category == "etf"
                 price = share.get("etf_price") if is_etf else share.get("nav")
                 if price is None:
-                    if "封闭" in str(share.get("buy_status") or ""):
+                    if "封闭" in str(share.get("buy_status") or "") or _established_recently(
+                        share.get("established"), reference_date
+                    ):
                         category_expected_no_nav += 1
                     else:
                         category_missing_nav += 1
@@ -239,7 +254,7 @@ def build_catalog(
         expected_no_nav += category_expected_no_nav
         stale_nav += category_stale_nav
         if category_missing_nav:
-            warnings.append(f"{category}: {category_missing_nav} 个份额缺少可用价格")
+            warnings.append(f"{category}: {category_missing_nav} 个份额暂无可用净值")
         if category_stale_nav:
             warnings.append(f"{category}: {category_stale_nav} 个份额净值超过 7 天")
         categories[category] = {

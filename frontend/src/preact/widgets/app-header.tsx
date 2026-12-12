@@ -3,10 +3,10 @@ import { quickSearch } from '../store/ui'
 import { Icon } from '../components/icon'
 
 const ITEMS = [
-  { to: '/market', label: '市场' },
-  { to: '/funds', label: '基金' },
-  { to: '/research', label: '笔记' },
-  { to: '/portfolio', label: '账户' },
+  { to: '/market', label: '📊 市场' },
+  { to: '/funds', label: '🏦 基金' },
+  { to: '/research', label: '📚 笔记' },
+  { to: '/portfolio', label: '🧺 账户' },
 ]
 
 export function AppHeader(props: { route: string }) {
@@ -20,6 +20,7 @@ export function AppHeader(props: { route: string }) {
     <header class="app-header">
       <div class="header-inner">
         <a class="brand-block" href="#/funds" aria-label="QDII Tracker 首页">
+          <span class="brand-mark" aria-hidden="true">美</span>
           <span class="brand-copy"><strong>QDII Tracker</strong><small>个人基金与笔记终端</small></span>
         </a>
         <nav class="desktop-nav" aria-label="主导航">

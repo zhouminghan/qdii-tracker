@@ -280,15 +280,6 @@ export function MarketPage() {
             <div class="section-header"><div><div class="eyebrow">纳指 100 历史</div><h2>纳指分析</h2></div>{nasdaq && <span class="badge">{fullYearCount} 个完整年度{annualYtd && ` + ${annualYtd.year} YTD`}</span>}</div>
             {extraLoading ? <div class="page-state">正在加载历史图谱...</div> : extraError ? <div class="notice notice-warn">{extraError}</div> : (
               <>
-                {nasdaq && (
-                  <article class="panel chart-panel">
-                    <header class="panel-header"><div><h3>年度涨跌幅</h3><p class="inline-note">红涨绿跌口径随设置变化，正负号始终可见。</p></div></header>
-                    <div class="panel-body">
-                      <BarChart items={nasdaq.annual.map((item) => ({ label: String(item.year), value: item.return_pct, color: item.return_pct >= 0 ? positiveColor : negativeColor }))} formatY={(value) => `${value > 0 ? '+' : ''}${value.toFixed(2)}%`} />
-                    </div>
-                  </article>
-                )}
-
                 <div class="chart-grid">
                   <article class="panel chart-panel heatmap-panel">
                     <header class="panel-header">
@@ -342,6 +333,15 @@ export function MarketPage() {
                     </div>
                   </article>
                 </div>
+
+                {nasdaq && (
+                  <article class="panel chart-panel">
+                    <header class="panel-header"><div><h3>年度涨跌幅</h3><p class="inline-note">红涨绿跌口径随设置变化，正负号始终可见。</p></div></header>
+                    <div class="panel-body">
+                      <BarChart items={nasdaq.annual.map((item) => ({ label: String(item.year), value: item.return_pct, color: item.return_pct >= 0 ? positiveColor : negativeColor }))} formatY={(value) => `${value > 0 ? '+' : ''}${value.toFixed(2)}%`} />
+                    </div>
+                  </article>
+                )}
 
                 {nasdaq && (
                   <article class="panel seasonality-panel">

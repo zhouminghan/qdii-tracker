@@ -7,6 +7,7 @@ Pass 1 API 调用使用 ThreadPoolExecutor 并行化（I/O 密集瓶颈）。
 import re
 import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import date, timedelta
 
 from core.constants import CATEGORIES, OTC_CATEGORIES, ETF_CATEGORIES, CONFIG_DIR, DATA_DIR, ETF_SKIP_FIELDS, ALWAYS_OVERWRITE_FIELDS, ETF_CODE_PREFIXES
 from core.utils import read_json, write_json, bump_generated_at, normalize_share_keys, beijing_now_iso, calc_series_scale, category_aggregates
@@ -16,6 +17,14 @@ from sources.ths_source import apply_ths_limit_fallback, merge_purchase_info
 
 
 PURCHASE_OVERRIDE_FILE = "purchase-overrides.json"
+
+
+def _next_trading_day(day: str) -> str:
+    """把周末运行日归一到下一交易日；工作日原样返回。节假日日历不在本模块范围。"""
+    parsed = date.fromisoformat(day)
+    while parsed.weekday() >= 5:
+        parsed += timedelta(days=1)
+    return parsed.isoformat()
 
 
 def _load_purchase_overrides() -> dict:
@@ -61,7 +70,7 @@ def _update_history(share: dict, today: str):
     if not isinstance(history, list):
         history = []
         share["buy_status_history"] = history
-    entry = {"date": today, "buy_status": status, "daily_limit": dlimit}
+    entry = {"date": _next_trading_day(today), "buy_status": status, "daily_limit": dlimit}
     if history and history[-1].get("buy_status") == status and history[-1].get("daily_limit") == dlimit:
         # 状态和额度都没变 → 保持原有日期，不写入
         pass

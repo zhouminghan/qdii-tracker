@@ -129,7 +129,7 @@ a svg {
   gap: 4px;
   min-width: 0;
   padding: 11px 12px;
-  border: 1px solid color-mix(in srgb, var(--color-accent) 16%, var(--color-border));
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: color-mix(in srgb, var(--color-accent-soft) 44%, var(--color-surface));
 }
@@ -421,6 +421,16 @@ a svg {
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
 }
 
+.drawer-center {
+  align-self: center;
+  width: min(720px, calc(100vw - 40px));
+  height: auto;
+  max-height: min(86dvh, 900px);
+  margin: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
 .drawer-header {
   display: flex;
   align-items: flex-start;
@@ -438,6 +448,7 @@ a svg {
   flex: 1;
   min-height: 0;
   overflow: auto;
+  overscroll-behavior: contain;
   padding: 16px;
 }
 

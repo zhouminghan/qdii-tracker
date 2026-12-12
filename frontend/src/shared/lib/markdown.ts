@@ -96,3 +96,17 @@ export function parseMarkdown(value: string): MarkdownBlock[] {
   flushList()
   return blocks
 }
+
+export function markdownToPlainText(value: string): string {
+  const parts: string[] = []
+  for (const block of parseMarkdown(value)) {
+    if (block.type === 'heading' && block.level === 1) continue
+    const rows = block.type === 'list' ? block.items : [block.tokens]
+    for (const tokens of rows) {
+      for (const token of tokens) {
+        if (token.type !== 'image') parts.push(token.text)
+      }
+    }
+  }
+  return parts.join(' ')
+}

@@ -1,5 +1,5 @@
 import type { ComponentChildren } from 'preact'
-import { useEffect, useRef } from 'preact/hooks'
+import { useLayoutEffect, useRef } from 'preact/hooks'
 import { createPortal } from 'preact/compat'
 
 export function Drawer(props: {
@@ -7,23 +7,25 @@ export function Drawer(props: {
   title: string
   eyebrow?: string
   width?: string
-  side?: 'right' | 'left' | 'bottom' | 'responsive'
+  side?: 'right' | 'left' | 'bottom' | 'responsive' | 'center'
   footer?: ComponentChildren
   onClose: () => void
   children: ComponentChildren
 }) {
   const dialogRef = useRef<HTMLElement>(null)
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!props.open) {
       const app = document.getElementById('app')
       if (app) app.inert = false
+      document.body.style.overflow = ''
       return
     }
     const trigger = document.activeElement as HTMLElement | null
     const app = document.getElementById('app')
     if (app) app.inert = true
-    requestAnimationFrame(() => dialogRef.current?.focus())
+    document.body.style.overflow = 'hidden'
+    dialogRef.current?.focus()
 
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -51,6 +53,7 @@ export function Drawer(props: {
       window.removeEventListener('keydown', onKey)
       const app = document.getElementById('app')
       if (app) app.inert = false
+      document.body.style.overflow = ''
       trigger?.focus()
     }
   }, [props.open])

@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { downloadJson, formatDate, formatNumber, formatPercent, movementClass, todayIso } from '@/shared/lib/format'
 import { exportLocalBackup, importLocalBackup, parseBackup } from '@/shared/infrastructure/local-db'
 import { fetchJson } from '@/shared/infrastructure/http'
+import { derivePositionAmounts } from '@/shared/lib/portfolio-forms'
+import { buildPortfolioTrend, type PortfolioTrendHistory } from '@/shared/lib/portfolio-trend'
 import type { KlineData } from '@/types/data'
 import type { Trade } from '@/types/local'
 import { PieChart, LineChart } from '../charts'
@@ -68,19 +70,9 @@ export function PortfolioPage() {
     void loadData().then(portfolio.load).then(loadTrend)
   }, [])
 
-  function deriveAmounts(next = positionForm): typeof next {
-    const principal = next.principal === '' ? null : Number(next.principal)
-    const total = next.total === '' ? null : Number(next.total)
-    const gain = next.gain === '' ? null : Number(next.gain)
-    if (principal !== null && total !== null && gain === null) next.gain = (total - principal).toFixed(2)
-    else if (principal !== null && gain !== null && total === null) next.total = (principal + gain).toFixed(2)
-    else if (total !== null && gain !== null && principal === null) next.principal = (total - gain).toFixed(2)
-    return next
-  }
-
   async function savePosition(): Promise<void> {
     setFormError('')
-    const derived = deriveAmounts({ ...positionForm })
+    const derived = derivePositionAmounts(positionForm)
     const principal = Number(derived.principal)
     const total = Number(derived.total)
     if (!derived.code) return setFormError('请输入已收录的基金代码')
@@ -179,35 +171,14 @@ export function PortfolioPage() {
   async function loadTrend(): Promise<void> {
     setTrendLoading(true)
     try {
-      const histories = await Promise.allSettled(portfolio.positions.value.map(async (position) => {
+      const results = await Promise.allSettled(portfolio.positions.value.map(async (position) => {
         const payload = await fetchJson<KlineData>(`data/nav-history/${position.code}.json`)
         return { position, payload }
       }))
-      const valid = histories
-        .filter((item) => item.status === 'fulfilled')
-        .map((item) => (item as PromiseFulfilledResult<{ position: { code: string; shares: number; avgCost: number }; payload: KlineData }>).value)
-      if (!valid.length) return setTrendSeries([])
-      const dateSet = new Set<string>()
-      valid.forEach(({ payload }) => payload.dates.slice(-90).forEach((date) => dateSet.add(date)))
-      const dates = [...dateSet].sort()
-      const result: Array<{ date: string; pnl: number; value: number }> = []
-      for (const date of dates) {
-        let totalValue = 0
-        let totalCost = 0
-        for (const { position, payload } of valid) {
-          let index = -1
-          for (let cursor = payload.dates.length - 1; cursor >= 0; cursor -= 1) {
-            if (payload.dates[cursor] <= date) { index = cursor; break }
-          }
-          if (index < 0) continue
-          const price = payload.navs?.[index] ?? payload.close?.[index]
-          if (price === undefined || price === null) continue
-          totalValue += price * position.shares
-          totalCost += position.shares * position.avgCost
-        }
-        if (totalCost > 0) result.push({ date, pnl: totalValue - totalCost, value: totalValue })
-      }
-      setTrendSeries(result.slice(-60))
+      const valid = results
+        .filter((item): item is PromiseFulfilledResult<PortfolioTrendHistory> => item.status === 'fulfilled')
+        .map((item) => item.value)
+      setTrendSeries(buildPortfolioTrend(valid))
     } finally {
       setTrendLoading(false)
     }
@@ -337,9 +308,9 @@ export function PortfolioPage() {
       <Drawer open={positionOpen} title="添加持仓" eyebrow="本地持仓" side="responsive" onClose={() => setPositionOpen(false)} footer={<><button class="button button-secondary" type="button" onClick={() => setPositionOpen(false)}>取消</button><button class="button button-primary" type="button" disabled={saving} onClick={() => void savePosition()}>保存持仓</button></>}>
         <div class="form-grid">
           <label class="field span-2"><span>基金代码</span><input value={positionForm.code} onInput={(event) => setPositionForm({ ...positionForm, code: (event.target as HTMLInputElement).value })} class="input" list="position-funds" aria-label="基金代码" placeholder="输入代码或名称" /><datalist id="position-funds">{positionCodes.map((fund) => <option key={fund.code} value={fund.code}>{fund.label}</option>)}</datalist></label>
-          <label class="field"><span>本金</span><input value={positionForm.principal} onInput={(event) => setPositionForm({ ...positionForm, principal: (event.target as HTMLInputElement).value })} class="input" aria-label="本金" type="number" step="any" min="0" onBlur={() => setPositionForm(deriveAmounts({ ...positionForm }))} /></label>
-          <label class="field"><span>总金额 / 市值</span><input value={positionForm.total} onInput={(event) => setPositionForm({ ...positionForm, total: (event.target as HTMLInputElement).value })} class="input" aria-label="总金额 / 市值" type="number" step="any" min="0" onBlur={() => setPositionForm(deriveAmounts({ ...positionForm }))} /></label>
-          <label class="field"><span>持有收益</span><input value={positionForm.gain} onInput={(event) => setPositionForm({ ...positionForm, gain: (event.target as HTMLInputElement).value })} class="input" aria-label="持有收益" type="number" step="any" onBlur={() => setPositionForm(deriveAmounts({ ...positionForm }))} /></label>
+          <label class="field"><span>本金</span><input value={positionForm.principal} onInput={(event) => setPositionForm({ ...positionForm, principal: (event.target as HTMLInputElement).value })} class="input" aria-label="本金" type="number" step="any" min="0" onBlur={() => setPositionForm(derivePositionAmounts(positionForm))} /></label>
+          <label class="field"><span>总金额 / 市值</span><input value={positionForm.total} onInput={(event) => setPositionForm({ ...positionForm, total: (event.target as HTMLInputElement).value })} class="input" aria-label="总金额 / 市值" type="number" step="any" min="0" onBlur={() => setPositionForm(derivePositionAmounts(positionForm))} /></label>
+          <label class="field"><span>持有收益</span><input value={positionForm.gain} onInput={(event) => setPositionForm({ ...positionForm, gain: (event.target as HTMLInputElement).value })} class="input" aria-label="持有收益" type="number" step="any" onBlur={() => setPositionForm(derivePositionAmounts(positionForm))} /></label>
           <label class="field"><span>平台</span><select value={positionForm.platform} onChange={(event) => setPositionForm({ ...positionForm, platform: (event.target as HTMLSelectElement).value })} class="select" aria-label="平台">{PLATFORMS.map((platform) => <option key={platform}>{platform}</option>)}</select></label>
         </div>
         <p class="form-help">本金 + 持有收益 = 总金额；填写任意两项会自动补第三项。</p>

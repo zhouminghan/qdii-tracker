@@ -3,8 +3,8 @@ import { DEFAULT_RESEARCH_NOTES, parseResearchNoteFile } from '@/features/resear
 
 describe('Markdown research notes', () => {
   it('loads one note per Markdown file with unique ids', () => {
-    expect(DEFAULT_RESEARCH_NOTES).toHaveLength(14)
-    expect(new Set(DEFAULT_RESEARCH_NOTES.map((note) => note.id)).size).toBe(14)
+    expect(DEFAULT_RESEARCH_NOTES).toHaveLength(19)
+    expect(new Set(DEFAULT_RESEARCH_NOTES.map((note) => note.id)).size).toBe(19)
 
     const note = DEFAULT_RESEARCH_NOTES.find((item) => item.id === 'dca-us-broad-index-2026-11-21')
     expect(note?.tags).toEqual(['定投', '美股宽基', '长期持有', '市场波动'])
@@ -129,6 +129,59 @@ describe('Markdown research notes', () => {
     expect(note?.body).toContain('## 补充')
     expect(note?.body.match(/https:\/\/pbs\.twimg\.com\/media\//g)).toHaveLength(4)
     expect(note?.body).not.toContain('x.com')
+  })
+
+  it('keeps the US stock extended hours note as a standalone Markdown file', () => {
+    const note = DEFAULT_RESEARCH_NOTES.find((item) => item.id === 'us-stock-extended-hours-2026-12-07')
+    expect(note?.tags).toEqual(['美股', '盘前盘后', '隔夜交易', '流动性', '价差'])
+    expect(note?.body).toContain('美股不是只有晚上才能交易')
+    expect(note?.body).toContain('盘前盘后的价格，不一定代表真正的市场共识。')
+    expect(note?.body).toContain('![美股交易时段与流动性对比](https://pbs.twimg.com/media/HY53MhZaUAAve_b?format=png&name=medium)')
+    expect(note?.body).not.toContain('x.com')
+  })
+
+  it('keeps the modified DCA note as a standalone Markdown file', () => {
+    const note = DEFAULT_RESEARCH_NOTES.find((item) => item.id === 'modified-dca-2026-12-12')
+    expect(note?.tags).toEqual(['定投', '美股宽基', '止盈', '加仓', '再平衡'])
+    expect(note?.body).toContain('## 错误的几个说法')
+    expect(note?.body).toContain('## 正确的')
+    expect(note?.body).toContain('“越跌越加倍”在真正的大熊市里极易弹尽粮绝')
+    expect(note?.body).toContain('每年一次“股债比例再平衡”')
+    expect(note?.body).toContain('把90%精力花在提高场外赚钱能力和持续投入上')
+  })
+
+  it('keeps the Hong Kong account dormancy note as a standalone Markdown file', () => {
+    const note = DEFAULT_RESEARCH_NOTES.find((item) => item.id === 'hk-account-dormancy-2026-12-11')
+    expect(note?.tags).toEqual(['香港账户', '港户', '休眠', '冻结', '激活'])
+    expect(note?.body).toContain('90%的人都是跟风办理')
+    expect(note?.body).toContain('港户长期闲置的话，会被冻结、销户的哦！')
+    expect(note?.body).toContain('港户进入休眠之后如何重新激活的方法')
+    expect(note?.body).not.toContain('小猫')
+    expect(note?.body.match(/https:\/\/pbs\.twimg\.com\/media\//g)).toHaveLength(3)
+    expect(note?.body).not.toContain('x.com')
+  })
+
+  it('keeps the US stock DCA truth note as a standalone Markdown file', () => {
+    const note = DEFAULT_RESEARCH_NOTES.find((item) => item.id === 'us-stock-dca-truth-2026-12-11')
+    expect(note?.tags).toEqual(['美股定投', '定投', '微笑曲线', '再平衡', '宽基'])
+    expect(note?.body).toContain('## 错误的几个认识')
+    expect(note?.body).toContain('## 正确的')
+    expect(note?.body).toContain('真正劝退人的是后期的“钝化效应”')
+    expect(note?.body).toContain('画出来的不是微笑曲线，是滑梯曲线')
+    expect(note?.body).toContain('用现金和债基接住20%以上的大回撤')
+    expect(note?.body).toContain('自动定投防得了懒，防不了手贱。')
+    expect(note?.body).toContain('刚好急用钱割在地板上。')
+  })
+
+  it('keeps the A-share global assets note as a standalone Markdown file', () => {
+    const note = DEFAULT_RESEARCH_NOTES.find((item) => item.id === 'a-share-global-assets-2026-12-12')
+    expect(note?.tags).toEqual(['A股', 'ETF', '标普500', '纳指100', '黄金', '溢价'])
+    expect(note?.body).toContain('## 1. 标普500（美股核心底仓）')
+    expect(note?.body).toContain('## 6. 黄金（抗通胀压舱石）')
+    expect(note?.body).toContain('## 7. 下单前的 4 条防割铁律')
+    expect(note?.body).toContain('千万别把 159509（纳指科技）当普通纳指买')
+    expect(note?.body).toContain('不占外汇额度、无限购、几乎没场内溢价')
+    expect(note?.body).toContain('千万别在起跑线上把利润送给溢价和费率')
   })
 
   it('parses frontmatter and keeps the Markdown body intact', () => {

@@ -5,6 +5,7 @@ import { exportLocalBackup, importLocalBackup, parseBackup } from '@/shared/infr
 import type { ResearchNote, StrategyLog, WatchItem } from '@/types/local'
 import { Drawer } from '../components/drawer'
 import { MarkdownNote } from '../components/markdown'
+import { markdownToPlainText } from '@/shared/lib/markdown'
 import { load as loadData, fundByCode } from '../store/data'
 import * as research from '../store/research'
 import { toast } from '../store/ui'
@@ -28,6 +29,7 @@ export function ResearchPage() {
   const [noteForm, setNoteForm] = useState({ id: '', title: '', body: '', fundCode: '', tags: '' })
   const [watchForm, setWatchForm] = useState({ id: '', code: '', thesis: '', targetPrice: '' })
   const [strategyForm, setStrategyForm] = useState({ id: '', title: '', thesis: '', action: '', result: '' })
+  const [expandedArticles, setExpandedArticles] = useState<Set<string>>(new Set())
   const importInput = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -51,6 +53,15 @@ export function ResearchPage() {
 
   function knowledgeCategoryLabel(key: string): string {
     return KNOWLEDGE_CATEGORIES.find((category) => category.key === key)?.label ?? key
+  }
+
+  function toggleArticle(id: string): void {
+    setExpandedArticles((previous) => {
+      const next = new Set(previous)
+      if (next.has(id)) next.delete(id)
+      else next.add(id)
+      return next
+    })
   }
 
   function openNote(note?: ResearchNote): void {
@@ -201,14 +212,17 @@ export function ResearchPage() {
               {filteredNotes.map((note) => (
                 <article key={note.id} class="research-card note-card-clickable" tabindex={0} aria-label={`查看笔记全文：${note.title}`} onClick={() => { setReaderNote(note); setReaderOpen(true) }}>
                   <div class="research-card-head">
-                    <div><span class="eyebrow"><time datetime={note.updatedAt.slice(0, 10)}>{note.updatedAt.slice(0, 10)}</time> · {note.fundCode || '通用'}</span><h3>{note.title}</h3></div>
+                    <div class="note-title">
+                      <h3>{note.title}</h3>
+                      <span class="mono note-code">{note.fundCode || '\u00a0'}</span>
+                    </div>
                     <div class="row-actions">
                       <button class="icon-button" type="button" aria-label="导出 Markdown" title="导出 Markdown" onClick={(event) => { event.stopPropagation(); exportNoteMarkdown(note) }}>↓</button>
                       <button class="icon-button" type="button" aria-label="编辑笔记" onClick={(event) => { event.stopPropagation(); openNote(note) }}>✎</button>
                       <button class="icon-button" type="button" aria-label="删除笔记" onClick={(event) => { event.stopPropagation(); setDeleteTarget({ kind: 'note', id: note.id, title: note.title }) }}>×</button>
                     </div>
                   </div>
-                  <MarkdownNote text={note.body} />
+                  <p class="note-excerpt">{markdownToPlainText(note.body)}</p>
                   <div class="tag-row">{note.tags.map((tag) => <span key={tag} class="badge">{tag}</span>)}</div>
                 </article>
               ))}
@@ -219,19 +233,25 @@ export function ResearchPage() {
 
       {activeView === 'knowledge' && (
         <section class="knowledge-section">
-          <div class="research-toolbar"><div><strong>知识库</strong><p>{filteredArticles.length} 篇 · 全部展开，按主题阅读关键概念</p></div><button class="button button-primary" type="button" onClick={() => openNote()}><Icon name="plus" size={15} />新建笔记</button></div>
+          <div class="research-toolbar"><div><strong>知识库</strong><p>{filteredArticles.length} 篇 · 点击卡片展开正文</p></div><button class="button button-primary" type="button" onClick={() => openNote()}><Icon name="plus" size={15} />新建笔记</button></div>
           <div class="chip-row" role="group" aria-label="知识分类">
             {KNOWLEDGE_CATEGORIES.map((category) => <button key={category.key} class={knowledgeFilter === category.key ? 'chip active' : 'chip'} type="button" aria-pressed={knowledgeFilter === category.key} onClick={() => setKnowledgeFilter(category.key)}>{category.label}</button>)}
           </div>
           <div class="knowledge-grid">
-            {filteredArticles.map((article) => (
-              <article key={article.id} class="knowledge-card">
+            {filteredArticles.map((article) => {
+              const expanded = expandedArticles.has(article.id)
+              return (
+              <article key={article.id} class={`knowledge-card${expanded ? ' expanded' : ''}`}>
                 <div class="knowledge-card-head"><span class="eyebrow">{knowledgeCategoryLabel(article.category)}</span><h2>{article.title}</h2></div>
                 <p class="knowledge-summary">{article.summary}</p>
-                <div class="knowledge-body">{article.body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
-                <ul>{article.points.map((point) => <li key={point}>{point}</li>)}</ul>
+                <button class="knowledge-toggle" type="button" aria-expanded={expanded} onClick={() => toggleArticle(article.id)}>{expanded ? '收起正文' : '展开正文'}</button>
+                <div class="knowledge-collapse">
+                  <div class="knowledge-body">{article.body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
+                  <ul>{article.points.map((point) => <li key={point}>{point}</li>)}</ul>
+                </div>
               </article>
-            ))}
+              )
+            })}
           </div>
         </section>
       )}
@@ -290,7 +310,7 @@ export function ResearchPage() {
         {formError && <p class="form-error" role="alert">{formError}</p>}
       </Drawer>
 
-      <Drawer open={readerOpen} title={readerNote?.title || '笔记'} eyebrow="笔记全文" side="responsive" onClose={() => setReaderOpen(false)} footer={<><button class="button button-secondary" type="button" onClick={() => { if (readerNote) exportNoteMarkdown(readerNote) }}>导出 Markdown</button><button class="button button-primary" type="button" onClick={() => { setReaderOpen(false); if (readerNote) openNote(readerNote) }}>编辑笔记</button></>}>
+      <Drawer open={readerOpen} title={readerNote?.title || '笔记'} eyebrow="笔记全文" side="center" onClose={() => setReaderOpen(false)} footer={<><button class="button button-secondary" type="button" onClick={() => { if (readerNote) exportNoteMarkdown(readerNote) }}>导出 Markdown</button><button class="button button-primary" type="button" onClick={() => { setReaderOpen(false); if (readerNote) openNote(readerNote) }}>编辑笔记</button></>}>
         {readerNote && <article class="note-reader">
           <div class="note-reader-meta"><time datetime={readerNote.updatedAt.slice(0, 10)}>{readerNote.updatedAt.slice(0, 10)}</time><span class="mono">{readerNote.fundCode || '通用'}</span>{readerNote.tags.map((tag) => <span key={tag} class="badge">{tag}</span>)}</div>
           <MarkdownNote text={readerNote.body} />

@@ -12,26 +12,45 @@
 .group-brief {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
-  padding: 10px 12px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
+  gap: 10px;
+  padding: 11px 14px;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 22%, var(--color-border));
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--color-accent-soft) 76%, var(--color-surface)) 0%, var(--color-surface) 100%);
   color: var(--color-text-secondary);
   font-size: 0.75rem;
 }
 
-.group-brief > svg {
+.group-brief-icon {
   flex: 0 0 auto;
-  margin-top: 2px;
+  font-size: 1.05rem;
+  line-height: 1.4;
 }
 
-.group-brief p + p {
-  margin-top: 4px;
+.group-brief-body {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
 }
 
-.group-brief strong {
+.group-brief-body > p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.group-brief-amount {
   color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.group-brief-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
 .southbound-view {
@@ -455,11 +474,16 @@
   position: sticky;
   top: 0;
   z-index: 2;
-  background: var(--color-surface-raised);
-  color: var(--color-text-tertiary);
+  background: color-mix(in srgb, var(--color-accent-soft) 58%, var(--color-surface));
+  border-bottom: 1px solid var(--color-border-strong);
+  color: var(--color-text-secondary);
   font-size: 0.67rem;
   font-weight: 650;
   white-space: nowrap;
+}
+
+.data-table tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--color-surface-muted) 48%, transparent);
 }
 
 .data-table tbody tr:last-child td {
@@ -467,7 +491,7 @@
 }
 
 .data-table tbody tr:hover {
-  background: color-mix(in srgb, var(--color-accent-soft) 42%, transparent);
+  background: color-mix(in srgb, var(--color-accent-soft) 80%, transparent);
 }
 
 .data-table.compact {
@@ -497,7 +521,7 @@
 }
 
 .share-comparison-table {
-  min-width: 1220px;
+  min-width: 0;
 }
 
 .default-share-mark {

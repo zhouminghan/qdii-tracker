@@ -7,6 +7,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
 from pipeline.fill import (
     _compact_history,
     _apply_purchase_override,
+    _next_trading_day,
     _normalize_purchase_state,
     _refresh_purchase_status,
     _update_history,
@@ -16,6 +17,12 @@ from pipeline.fill import (
 
 def _rmb(code="016055"):
     return {"code": code, "currency": "人民币", "buy_status": "暂停申购", "daily_limit": 100.0}
+
+
+def test_next_trading_day_moves_weekend_to_monday():
+    assert _next_trading_day("2026-12-12") == "2026-12-14"  # Saturday
+    assert _next_trading_day("2026-12-13") == "2026-12-14"  # Sunday
+    assert _next_trading_day("2026-12-14") == "2026-12-14"  # Monday unchanged
 
 
 def test_normalize_paused_share_limit_to_none():

@@ -1,10 +1,12 @@
-import { useMemo, useState } from 'preact/hooks'
+import { useMemo, useRef, useState } from 'preact/hooks'
 import type { FundSortKey, FundRow } from '@/shared/lib/funds'
 import {
   buyStatusLabel,
   classifyBuyStatus,
   dailyLimitTitle,
+  formatDailyLimit,
   limitScopeShort,
+  recentBuyStatusHistory,
   sortFundRows,
 } from '@/shared/lib/funds'
 import { formatDate, formatPercent, formatPrice, movementClass, movementSurfaceClass } from '@/shared/lib/format'
@@ -27,6 +29,8 @@ export function FundTable(props: {
   onDetail: (row: FundRow) => void
 }) {
   const [expanded, setExpanded] = useState<Set<string>>(new Set())
+  const [purchaseTip, setPurchaseTip] = useState<{ row: FundRow; style: Record<string, string> } | null>(null)
+  const tipTimer = useRef<number | null>(null)
 
   const sortedRows = useMemo(() => sortFundRows(props.rows, props.sortKey, props.sortDirection), [props.rows, props.sortKey, props.sortDirection])
 
@@ -45,6 +49,7 @@ export function FundTable(props: {
     ...(props.tab === 'offshore' ? [
       { key: 'chg_since_inception' as const, label: '成立来', align: 'right' as const },
       { key: 'daily_limit' as const, label: '申购', align: 'center' as const },
+      { key: null as FundSortKey | null, label: '类型', align: 'center' as const },
     ] : []),
     { key: null as FundSortKey | null, label: '操作', align: 'center' as const },
   ], [props.tab, props.navDate])
@@ -60,16 +65,43 @@ export function FundTable(props: {
 
   function statusClass(row: FundRow): string {
     const status = classifyBuyStatus(row.defaultShare)
-    return status === 'paused' ? 'badge-danger' : status === 'limited' ? 'badge-warn' : 'badge-accent'
+    return status === 'paused' ? 'badge-danger' : status === 'limited' ? 'badge-warn' : 'badge-open'
+  }
+
+  function purchaseStatusLabel(row: FundRow): string {
+    const scope = row.defaultShare.limit_scope === 'series_shared' ? limitScopeShort(row.defaultShare, row.shares) : ''
+    return [buyStatusLabel(row.defaultShare), scope].filter(Boolean).join(' · ')
   }
 
   function purchaseTitle(row: FundRow): string {
     return [dailyLimitTitle(row.defaultShare), limitScopeShort(row.defaultShare, row.shares)].filter(Boolean).join(' · ')
   }
 
-  function purchaseStatusLabel(row: FundRow): string {
-    const scope = row.defaultShare.limit_scope === 'series_shared' ? limitScopeShort(row.defaultShare, row.shares) : ''
-    return [buyStatusLabel(row.defaultShare), scope].filter(Boolean).join(' · ')
+  function showPurchaseTip(row: FundRow, event: Event): void {
+    if (tipTimer.current !== null) window.clearTimeout(tipTimer.current)
+    const rect = (event.currentTarget as HTMLElement).getBoundingClientRect()
+    const width = 240
+    const left = Math.max(12, Math.min(rect.right - width, window.innerWidth - width - 12))
+    setPurchaseTip({ row, style: { left: `${left}px`, top: `${rect.bottom + 8}px` } })
+  }
+
+  function hidePurchaseTipSoon(): void {
+    if (tipTimer.current !== null) window.clearTimeout(tipTimer.current)
+    tipTimer.current = window.setTimeout(() => setPurchaseTip(null), 140)
+  }
+
+  function historyBadgeClass(status: string): string {
+    if (status.includes('暂停') || status.includes('封闭')) return 'tip-badge-paused'
+    if (status.includes('限')) return 'tip-badge-limit'
+    return 'tip-badge-open'
+  }
+
+  function historyLabel(row: FundRow, entry: { buy_status: string; daily_limit: number | null }): string {
+    const status = entry.buy_status
+    if (status.includes('暂停') || status.includes('封闭')) return '暂停'
+    const limit = Number(entry.daily_limit)
+    if (status.includes('限') && Number.isFinite(limit) && limit > 0) return `限 ${formatDailyLimit(limit, row.defaultShare.currency)}`
+    return status
   }
 
   function scaleText(value: number | null | undefined): string {
@@ -105,6 +137,15 @@ export function FundTable(props: {
     return sameInitial.size > 1 ? company.slice(0, 2) : company.slice(0, 1)
   }
 
+  function logoGradient(company: string): string {
+    const base = logoColor(company)
+    if (!base.startsWith('#') || base.length < 7) return `linear-gradient(135deg, ${base} 0%, ${base} 100%)`
+    const num = parseInt(base.slice(1), 16)
+    const shade = (value: number) => Math.max(0, Math.min(255, value - 28))
+    const end = `#${((shade(num >> 16) << 16) | (shade((num >> 8) & 0xff) << 8) | shade(num & 0xff)).toString(16).padStart(6, '0')}`
+    return `linear-gradient(135deg, ${base} 0%, ${end} 100%)`
+  }
+
   function companySuffix(row: FundRow): string {
     return row.display_name.includes(row.company) ? '' : row.company
   }
@@ -135,7 +176,7 @@ export function FundTable(props: {
                 <th key={column.label} class={[column.align ? `align-${column.align}` : '', column.key ? 'sortable' : ''].join(' ').trim()} aria-sort={column.key === props.sortKey ? (props.sortDirection === 'asc' ? 'ascending' : 'descending') : undefined}>
                   {column.key ? (
                     <button class="table-sort-button" type="button" onClick={() => props.onSort(column.key!)}>
-                      <span>{column.label} <span aria-hidden="true">{column.key === props.sortKey ? (props.sortDirection === 'asc' ? '↑' : '↓') : '↕'}</span></span>
+                      <span>{column.label}{column.key === 'price' && <span class="nav-delay-tip" tabIndex={0}>ⓘ<span class="nav-delay-bubble">QDII 净值通常在 T+1~T+2 个工作日披露，日期滞后于海外交易日属正常。</span></span>} <span aria-hidden="true">{column.key === props.sortKey ? (props.sortDirection === 'asc' ? '↑' : '↓') : '↕'}</span></span>
                       {column.sub && <small class="column-sub">{column.sub}</small>}
                     </button>
                   ) : <span>{column.label}</span>}
@@ -155,10 +196,10 @@ export function FundTable(props: {
                   <td>
                     <div class="fund-identity">
                       <button class={`favorite-button ${isFavorite(row.default_share_code) ? 'active' : ''}`} type="button" aria-label={isFavorite(row.default_share_code) ? '取消收藏' : '收藏基金'} onClick={(event) => { event.stopPropagation(); toggleFavorite(row.default_share_code) }}><Icon name="star" size={14} /></button>
-                      <span class={`fund-logo ${logoLetter(row.company).length > 1 ? 'compact' : ''}`} style={{ color: logoColor(row.company), background: `${logoColor(row.company)}16` }}>{logoLetter(row.company)}</span>
+                      <span class={`fund-logo ${logoLetter(row.company).length > 1 ? 'compact' : ''}`} style={{ background: logoGradient(row.company) }}>{logoLetter(row.company)}</span>
                       <div class="fund-name-block">
                         <strong>{props.tab === 'etf' ? row.defaultShare.name : row.display_name}</strong>
-                        <span><span class="mono">{row.defaultShare.code}</span>{companySuffix(row) && ` · ${companySuffix(row)}`}{props.showCategory && <span class="badge">{props.categoryLabel(row)}</span>}<span class="badge">{props.tab === 'etf' ? 'ETF' : `${row.shares.length} 份额`}</span></span>
+                        <span><span class="mono">{row.defaultShare.code}</span>{companySuffix(row) && ` · ${companySuffix(row)}`}{props.showCategory && <span class="badge">{props.categoryLabel(row)}</span>}</span>
                       </div>
                     </div>
                   </td>
@@ -171,7 +212,8 @@ export function FundTable(props: {
                   {props.tab === 'offshore' && (
                     <>
                       <td class={`align-right mono ${movementClass(row.defaultShare.chg_since_inception)}`}>{metricDisplay(row, 'chg_since_inception')}</td>
-                      <td class="align-center"><div class="purchase-cell" title={purchaseTitle(row)}><span class={`badge ${statusClass(row)}`}>{purchaseStatusLabel(row)}</span></div></td>
+                      <td class="align-center"><div class="purchase-cell buy-cell" tabIndex={0} title={purchaseTitle(row)} onMouseEnter={(event) => showPurchaseTip(row, event)} onMouseLeave={hidePurchaseTipSoon} onFocus={(event) => showPurchaseTip(row, event)} onBlur={hidePurchaseTipSoon}><span class={`badge ${statusClass(row)}`}>{purchaseStatusLabel(row)}</span></div></td>
+                      <td class="align-center mono">{row.shares.length}</td>
                     </>
                   )}
                   <td class="align-center"><button class="table-action" type="button" onClick={(event) => { event.stopPropagation(); props.onDetail(row) }}>详情</button></td>
@@ -191,7 +233,7 @@ export function FundTable(props: {
           <article key={row.series_id} class="fund-mobile-card">
             <div class="fund-mobile-head">
               <div class="fund-identity">
-                <span class={`fund-logo ${logoLetter(row.company).length > 1 ? 'compact' : ''}`} style={{ color: logoColor(row.company), background: `${logoColor(row.company)}16` }}>{logoLetter(row.company)}</span>
+                <span class={`fund-logo ${logoLetter(row.company).length > 1 ? 'compact' : ''}`} style={{ background: logoGradient(row.company) }}>{logoLetter(row.company)}</span>
                 <div class="fund-name-block"><strong>{props.tab === 'etf' ? row.defaultShare.name : row.display_name}</strong><span><span class="mono">{row.default_share_code}</span>{companySuffix(row) && ` · ${companySuffix(row)}`}{props.showCategory && <span class="badge">{props.categoryLabel(row)}</span>}</span></div>
               </div>
               <button class={`favorite-button ${isFavorite(row.default_share_code) ? 'active' : ''}`} type="button" aria-label={isFavorite(row.default_share_code) ? '取消收藏' : '收藏基金'} onClick={() => toggleFavorite(row.default_share_code)}><Icon name="star" size={16} /></button>
@@ -213,6 +255,18 @@ export function FundTable(props: {
           </article>
         ))}
       </div>
+
+      {purchaseTip && (
+        <div class="buy-hist-tip" style={purchaseTip.style} onMouseEnter={() => { if (tipTimer.current !== null) window.clearTimeout(tipTimer.current) }} onMouseLeave={hidePurchaseTipSoon}>
+          <div class="tip-header">申购变更 · 最近{recentBuyStatusHistory(purchaseTip.row.defaultShare).length}次</div>
+          {recentBuyStatusHistory(purchaseTip.row.defaultShare).length ? recentBuyStatusHistory(purchaseTip.row.defaultShare).map((entry) => (
+            <div key={`${entry.date}-${entry.buy_status}-${entry.daily_limit}`} class="tip-row">
+              <span class="tip-date mono">{entry.date}</span>
+              <span class={`tip-badge ${historyBadgeClass(entry.buy_status)}`}>{historyLabel(purchaseTip.row, entry)}</span>
+            </div>
+          )) : <div class="tip-empty">暂无申购历史记录</div>}
+        </div>
+      )}
     </>
   )
 }

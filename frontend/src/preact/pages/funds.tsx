@@ -2,8 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { toPng } from 'html-to-image'
 import { ETF_GROUPS, OFFSHORE_CATEGORIES } from '@/shared/constants/funds'
 import type { FundSortKey, FundRow } from '@/shared/lib/funds'
-import { confirmedDailyLimit, formatDailyLimit, matchesFundQuery, representativeNavDate } from '@/shared/lib/funds'
+import { dailyLimitAmount, formatDailyLimit, matchesFundQuery, representativeNavDate, summarizeGroupPurchases } from '@/shared/lib/funds'
 import { downloadCsv } from '@/shared/lib/csv'
+import { normalizeComparisonSeries } from '@/shared/lib/comparison'
 import { qualityStatusLabel, qualityWarningText } from '@/shared/lib/data-quality'
 import { formatDateTime } from '@/shared/lib/format'
 import { fetchJson } from '@/shared/infrastructure/http'
@@ -99,10 +100,6 @@ export function FundsPage() {
     return [...groups.values()].sort((left, right) => left.name.localeCompare(right.name, 'zh-CN'))
   }, [allRows.value])
 
-  function channelAmount(channel: FundLimitChannel): string {
-    return `${formatDailyLimit(channel.amount, channel.currency)}/日`
-  }
-
   const sortOptions = useMemo(() => {
     const fields = tab === 'etf'
       ? [SORT_FIELDS[0], SORT_FIELDS[1], { key: 'premium' as FundSortKey, label: '溢价率' }, ...SORT_FIELDS.slice(3).filter((field) => field.key !== 'daily_limit')]
@@ -113,28 +110,9 @@ export function FundsPage() {
     ])
   }, [tab])
 
-  const groupPurchaseSummary = useMemo(() => {
-    if (tab !== 'offshore' || search.value) return null
-    let limited = 0, paused = 0, open = 0, unknown = 0, totalLimit = 0
-    for (const row of currentRows) {
-      const share = row.shares.find((item) => String(item.share_class).includes('A') && item.currency === '人民币') ?? row.shares.find((item) => String(item.share_class).includes('A'))
-      if (!share) continue
-      const status = String(share.buy_status || '')
-      if (status.includes('暂停')) paused += 1
-      else if (status.includes('限')) {
-        limited += 1
-        const limit = confirmedDailyLimit(share)
-        if (limit === null) unknown += 1
-        else totalLimit += limit
-      } else if (status.includes('开放')) open += 1
-    }
-    if (!limited && !paused && !open) return null
-    const parts = []
-    if (totalLimit > 0) parts.push(`A 类每日限购合计 ${formatDailyLimit(totalLimit, '人民币')}`)
-    parts.push(`限购 ${limited} 只`, `暂停 ${paused} 只`, `开放 ${open} 只`)
-    if (unknown) parts.push(`${unknown} 只额度待核验`)
-    return parts.join(' · ')
-  }, [tab, search.value, currentRows])
+  const groupPurchaseSummary = useMemo(() => (
+    tab === 'offshore' && !search.value ? summarizeGroupPurchases(currentRows) : null
+  ), [tab, search.value, currentRows])
 
   function etfGroupOf(row: FundRow): string {
     return row.etf_target === 'sp500' || row.etf_target === 'nasdaq100' ? row.etf_target : 'global_other'
@@ -200,20 +178,7 @@ export function FundsPage() {
       const payload = await fetchJson<KlineData>(`data/nav-history/${row.default_share_code}.json`)
       return { name: row.display_name, dates: payload.dates, values: payload.navs ?? payload.close }
     }))
-    const dateSet = new Set<string>()
-    results.forEach((result) => result.dates.slice(-260).forEach((date) => dateSet.add(date)))
-    const dates = [...dateSet].sort()
-    setCompareSeries(results.map((result) => {
-      const firstIndex = Math.max(0, result.dates.length - 260)
-      const base = result.values.slice(firstIndex).find((value) => Number.isFinite(value) && value > 0)
-      let cursor = firstIndex
-      const values = dates.map((date) => {
-        while (cursor + 1 < result.dates.length && result.dates[cursor + 1] <= date) cursor += 1
-        const value = result.values[cursor]
-        return base && Number.isFinite(value) && value > 0 ? (value / base - 1) * 100 : 0
-      })
-      return { name: result.name, dates, values }
-    }))
+    setCompareSeries(normalizeComparisonSeries(results))
   }
 
   return (
@@ -257,10 +222,23 @@ export function FundsPage() {
             </div>
           )}
 
-          {groupPurchaseSummary && <aside class="group-brief group-brief-info"><div><p>{groupPurchaseSummary}</p></div></aside>}
+          {groupPurchaseSummary && (
+            <aside class="group-brief">
+              <span class="group-brief-icon" aria-hidden="true">💰</span>
+              <div class="group-brief-body">
+                <p>A 类每日限购合计{groupPurchaseSummary.totalLimit > 0 && <strong class="group-brief-amount">{formatDailyLimit(groupPurchaseSummary.totalLimit, '人民币')}</strong>}</p>
+                <div class="group-brief-stats">
+                  <span class="badge badge-warn">限购 {groupPurchaseSummary.limited} 只</span>
+                  <span class="badge badge-danger">暂停 {groupPurchaseSummary.paused} 只</span>
+                  <span class="badge badge-open">开放 {groupPurchaseSummary.open} 只</span>
+                  {groupPurchaseSummary.unknown > 0 && <span class="badge">待核验 {groupPurchaseSummary.unknown} 只</span>}
+                </div>
+              </div>
+            </aside>
+          )}
 
           <div class="funds-share-surface" ref={shareSurface}>
-            <div class="list-heading"><div><h2>{tab === 'offshore' ? '场外 QDII' : '场内 ETF'}</h2><p>{search.value ? `跨分类搜索“${search.value}”` : '规模降序 · 收藏置顶'}</p></div><span class="badge">{visibleRows.length} 个系列</span></div>
+            <div class="list-heading"><div><h2>{tab === 'offshore' ? '🏦 场外 QDII' : '📈 场内 ETF'}</h2><p>{search.value ? `跨分类搜索“${search.value}”` : '规模降序 · 收藏置顶'}</p></div><span class="badge">{visibleRows.length} 个系列</span></div>
             <FundTable rows={visibleRows} tab={tab} sortKey={sortKey} sortDirection={sortDirection} totalScale={totalScale} navDate={visibleNavDate} categoryLabel={categoryLabel} showCategory={Boolean(search.value)} onSort={sortBy} onDetail={(row) => { setSelectedRow(row); setDetailOpen(true) }} />
           </div>
         </>
@@ -282,7 +260,7 @@ export function FundsPage() {
             {sharedLimitGroups.map((group) => (
               <article key={group.key} class="limit-board-item">
                 <header><div><h3>{group.name}</h3><p>{group.shareClasses.join(' / ')} 共用 · {group.shareCodes.join(' · ')}</p></div><span class="badge badge-accent">公告已核验</span></header>
-                <div class="limit-channel-grid">{group.channels.length ? group.channels.map((channel) => <div key={`${group.key}-${channel.channel}-${channel.amount}`} class="limit-channel"><span>{channel.channel}</span><strong class="mono">{channelAmount(channel)}</strong><small>{channel.includes_installment ? '申购与定投合计' : '仅申购'}</small></div>) : <div class="limit-channel"><span>公告口径</span><strong>见详情</strong><small>未解析出单渠道金额</small></div>}</div>
+                <div class="limit-channel-grid">{group.channels.length ? group.channels.map((channel) => <div key={`${group.key}-${channel.channel}-${channel.amount}`} class="limit-channel"><span>{channel.channel}</span><strong class="mono">{dailyLimitAmount(channel.amount, channel.currency)}</strong><small>{channel.includes_installment ? '申购与定投合计' : '仅申购'}</small></div>) : <div class="limit-channel"><span>公告口径</span><strong>见详情</strong><small>未解析出单渠道金额</small></div>}</div>
                 <footer><span>{group.effectiveDate ? `生效 ${group.effectiveDate}` : '生效日期见公告'}{group.source && ` · ${group.source}`}</span>{group.sourceUrl && <a href={group.sourceUrl} target="_blank" rel="noreferrer">查看公告 ↗</a>}</footer>
               </article>
             ))}

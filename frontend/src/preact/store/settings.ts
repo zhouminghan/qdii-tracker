@@ -39,18 +39,26 @@ function readStoredSettings(): {
   }
 }
 
-const saved = readStoredSettings()
+function initialSettings() {
+  const saved = readStoredSettings()
+  return {
+    theme: saved.theme ?? 'system',
+    colorMode: saved.colorMode ?? 'red-up',
+    explicitFavorites: Array.isArray(saved.favorites)
+      ? saved.favorites
+      : readStringList(LEGACY_FAVORITES_KEY),
+    hiddenDefaultFavorites: Array.isArray(saved.hiddenDefaultFavorites)
+      ? saved.hiddenDefaultFavorites
+      : readStringList(LEGACY_HIDDEN_FAVORITES_KEY),
+  }
+}
 
-export const theme = signal<ThemePreference>(saved.theme ?? 'system')
-export const colorMode = signal<ColorPreference>(saved.colorMode ?? 'red-up')
-export const explicitFavorites = signal<string[]>(
-  Array.isArray(saved.favorites) ? saved.favorites : readStringList(LEGACY_FAVORITES_KEY),
-)
-export const hiddenDefaultFavorites = signal<string[]>(
-  Array.isArray(saved.hiddenDefaultFavorites)
-    ? saved.hiddenDefaultFavorites
-    : readStringList(LEGACY_HIDDEN_FAVORITES_KEY),
-)
+const initial = initialSettings()
+
+export const theme = signal<ThemePreference>(initial.theme)
+export const colorMode = signal<ColorPreference>(initial.colorMode)
+export const explicitFavorites = signal<string[]>(initial.explicitFavorites)
+export const hiddenDefaultFavorites = signal<string[]>(initial.hiddenDefaultFavorites)
 export const settingsOpen = signal(false)
 export const systemDark = signal(
   typeof window !== 'undefined'
@@ -93,15 +101,11 @@ export function toggleTheme(): void {
 }
 
 export function resetSettings(): void {
-  const fresh = readStoredSettings()
-  theme.value = fresh.theme ?? 'system'
-  colorMode.value = fresh.colorMode ?? 'red-up'
-  explicitFavorites.value = Array.isArray(fresh.favorites)
-    ? fresh.favorites
-    : readStringList(LEGACY_FAVORITES_KEY)
-  hiddenDefaultFavorites.value = Array.isArray(fresh.hiddenDefaultFavorites)
-    ? fresh.hiddenDefaultFavorites
-    : readStringList(LEGACY_HIDDEN_FAVORITES_KEY)
+  const fresh = initialSettings()
+  theme.value = fresh.theme
+  colorMode.value = fresh.colorMode
+  explicitFavorites.value = fresh.explicitFavorites
+  hiddenDefaultFavorites.value = fresh.hiddenDefaultFavorites
 }
 
 export function applyTheme(): void {

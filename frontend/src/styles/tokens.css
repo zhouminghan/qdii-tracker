@@ -2,77 +2,77 @@
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   --font-mono: "SFMono-Regular", "Cascadia Code", "Roboto Mono", ui-monospace, monospace;
 
-  --color-bg: #f5f7fb;
+  --color-bg: #f5f5f7;
   --color-surface: #ffffff;
-  --color-surface-raised: #fafbfd;
-  --color-surface-muted: #edf1f7;
-  --color-text: #111827;
-  --color-text-secondary: #4b5563;
-  --color-text-tertiary: #5f6b7a;
-  --color-border: #dfe5ee;
-  --color-border-strong: #cbd5e1;
-  --color-accent: #0b63ce;
-  --color-accent-hover: #084fa8;
-  --color-accent-soft: #eaf2ff;
-  --color-warn: #a15c00;
-  --color-warn-soft: #fff5df;
-  --color-danger: #b42318;
-  --color-danger-soft: #fff0ee;
-  --color-positive: #d92d20;
-  --color-negative: #067647;
-  --color-positive-soft: #fff1f0;
-  --color-negative-soft: #eaf8f1;
-  --color-focus: #0b63ce;
+  --color-surface-raised: #fafafa;
+  --color-surface-muted: #f0f0f2;
+  --color-text: #1c1917;
+  --color-text-secondary: #57534e;
+  --color-text-tertiary: #6d6661;
+  --color-border: #e7e5e4;
+  --color-border-strong: #d6d3d1;
+  --color-accent: #4553e8;
+  --color-accent-hover: #4338ca;
+  --color-accent-soft: #eef2ff;
+  --color-warn: #92400e;
+  --color-warn-soft: #fef3c7;
+  --color-danger: #991b1b;
+  --color-danger-soft: #fee2e2;
+  --color-positive: #dc2626;
+  --color-negative: #15803d;
+  --color-positive-soft: #fee2e2;
+  --color-negative-soft: #dcfce7;
+  --color-focus: #4553e8;
 
-  --shadow-sm: 0 1px 2px rgb(16 24 40 / 5%);
-  --shadow-md: 0 8px 24px rgb(16 24 40 / 10%);
-  --shadow-lg: 0 24px 64px rgb(16 24 40 / 18%);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 4%);
+  --shadow-md: 0 10px 30px rgb(0 0 0 / 8%), 0 1px 3px rgb(0 0 0 / 4%);
+  --shadow-lg: 0 24px 60px rgb(0 0 0 / 14%);
 
-  --radius-sm: 4px;
-  --radius-md: 7px;
-  --radius-lg: 10px;
+  --radius-sm: 6px;
+  --radius-md: 9px;
+  --radius-lg: 12px;
   --header-height: 58px;
-  --page-max: 1500px;
-  --transition: 180ms ease;
+  --page-max: 1280px;
+  --transition: 200ms cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
 :root[data-theme='dark'] {
-  --color-bg: #0f1217;
-  --color-surface: #181c23;
-  --color-surface-raised: #1d222a;
-  --color-surface-muted: #242b35;
-  --color-text: #f3f6fb;
-  --color-text-secondary: #b1bac7;
-  --color-text-tertiary: #8f9baa;
-  --color-border: #303844;
-  --color-border-strong: #485262;
-  --color-accent: #6cb6ff;
-  --color-accent-hover: #8fc8ff;
-  --color-accent-soft: #122a43;
-  --color-warn: #f0b45d;
-  --color-warn-soft: #372b19;
-  --color-danger: #ff8a80;
-  --color-danger-soft: #3b211f;
-  --color-positive: #ff8a80;
-  --color-negative: #63d7a2;
-  --color-positive-soft: #3a211f;
-  --color-negative-soft: #17352a;
-  --color-focus: #6cb6ff;
+  --color-bg: #09090b;
+  --color-surface: #18181b;
+  --color-surface-raised: #27272a;
+  --color-surface-muted: #27272a;
+  --color-text: #fafafa;
+  --color-text-secondary: #d4d4d8;
+  --color-text-tertiary: #a1a1aa;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.14);
+  --color-accent: #fbbf24;
+  --color-accent-hover: #fcd34d;
+  --color-accent-soft: rgba(251, 191, 36, 0.12);
+  --color-warn: #fbbf24;
+  --color-warn-soft: rgba(245, 158, 11, 0.16);
+  --color-danger: #f87171;
+  --color-danger-soft: rgba(248, 113, 113, 0.15);
+  --color-positive: #f87171;
+  --color-negative: #34d399;
+  --color-positive-soft: rgba(248, 113, 113, 0.15);
+  --color-negative-soft: rgba(74, 222, 128, 0.15);
+  --color-focus: #fbbf24;
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 24%);
   --shadow-md: 0 8px 24px rgb(0 0 0 / 32%);
   --shadow-lg: 0 24px 64px rgb(0 0 0 / 48%);
 }
 
 :root[data-color-mode='green-up'] {
-  --color-positive: #067647;
-  --color-negative: #d92d20;
-  --color-positive-soft: #eaf8f1;
-  --color-negative-soft: #fff1f0;
+  --color-positive: #15803d;
+  --color-negative: #dc2626;
+  --color-positive-soft: #dcfce7;
+  --color-negative-soft: #fee2e2;
 }
 
 :root[data-theme='dark'][data-color-mode='green-up'] {
-  --color-positive: #63d7a2;
-  --color-negative: #ff8a80;
-  --color-positive-soft: #17352a;
-  --color-negative-soft: #3a211f;
+  --color-positive: #34d399;
+  --color-negative: #f87171;
+  --color-positive-soft: rgba(74, 222, 128, 0.15);
+  --color-negative-soft: rgba(248, 113, 113, 0.15);
 }

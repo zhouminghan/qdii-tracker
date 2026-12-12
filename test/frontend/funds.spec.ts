@@ -3,6 +3,7 @@ import type { FundSeries } from '@/types/data'
 import {
   buyStatusLabel,
   confirmedDailyLimit,
+  dailyLimitAmount,
   dailyLimitDisplay,
   dailyLimitTitle,
   limitChannelSummary,
@@ -11,6 +12,7 @@ import {
   limitScopeShort,
   matchesFundQuery,
   sortFundRows,
+  summarizeGroupPurchases,
   type FundRow,
 } from '@/shared/lib/funds'
 
@@ -196,5 +198,24 @@ describe('fund view-model helpers', () => {
     ]
     expect(sortFundRows(rows, 'buy_status', 'asc').map((row) => row.series_id))
       .toEqual(['b', 'a'])
+  })
+
+  it('formats a daily limit amount with its currency', () => {
+    expect(dailyLimitAmount(500, '人民币')).toBe('¥500/日')
+    expect(dailyLimitAmount(1_000_000, '美元')).toBe('$100万/日')
+  })
+
+  it('summarizes purchase states from each series A share', () => {
+    const rows = [
+      series('a', 'Limited', '000001', 10, 1, 100, '人民币', '限大额'),
+      series('b', 'Paused', '000002', 10, 1, null, '人民币', '暂停申购'),
+      series('c', 'Open', '000003', 10, 1, null, '人民币', '开放申购'),
+      series('d', 'Unverified', '000004', 10, 1, null, '人民币', '限大额'),
+    ]
+
+    expect(summarizeGroupPurchases(rows))
+      .toEqual({ totalLimit: 100, limited: 2, paused: 1, open: 1, unknown: 1 })
+    expect(summarizeGroupPurchases([])).toBeNull()
+    expect(summarizeGroupPurchases([series('x', 'Blank', '000005', 1, 1, null, '人民币', '')])).toBeNull()
   })
 })

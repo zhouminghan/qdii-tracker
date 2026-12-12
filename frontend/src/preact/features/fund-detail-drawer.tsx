@@ -9,10 +9,24 @@ import { fetchJson } from '@/shared/infrastructure/http'
 import type { BuyStatusHistory, FundShare, HoldingsData, KlineData } from '@/types/data'
 import { Drawer } from '../components/drawer'
 import { LineChart } from '../charts'
+import { catalog } from '../store/data'
 import { isFavorite, toggleFavorite } from '../store/settings'
 import { FundShareComparisonTable } from './fund-share-comparison'
 
 type Mode = 'overview' | 'trend' | 'holdings' | 'fees'
+
+function brandGradient(company: string): string {
+  const base = catalog.value?.data.company_brands[company]?.color ?? '#506070'
+  if (!base.startsWith('#') || base.length < 7) return `linear-gradient(135deg, ${base} 0%, ${base} 100%)`
+  const num = parseInt(base.slice(1), 16)
+  const shade = (value: number) => Math.max(0, Math.min(255, value - 28))
+  const end = `#${((shade(num >> 16) << 16) | (shade((num >> 8) & 0xff) << 8) | shade(num & 0xff)).toString(16).padStart(6, '0')}`
+  return `linear-gradient(135deg, ${base} 0%, ${end} 100%)`
+}
+
+function brandLetter(company: string): string {
+  return catalog.value?.data.company_brands[company]?.letter ?? company.slice(0, 1)
+}
 
 export function FundDetailDrawer(props: { open: boolean; row: FundRow | null; onClose: () => void }) {
   const [mode, setMode] = useState<Mode>('overview')
@@ -117,7 +131,7 @@ export function FundDetailDrawer(props: { open: boolean; row: FundRow | null; on
     if (!status) return ''
     if (status.includes('暂停')) return 'badge-danger'
     if (status.includes('限')) return 'badge-warn'
-    return 'badge-accent'
+    return 'badge-open'
   }
 
   function historyLimitText(entry: BuyStatusHistory): string {
@@ -134,12 +148,12 @@ export function FundDetailDrawer(props: { open: boolean; row: FundRow | null; on
   }
 
   return (
-    <Drawer open={props.open && Boolean(row)} title={row?.display_name ?? '基金详情'} eyebrow="基金详情" width="min(760px, 100vw)" onClose={props.onClose}>
+    <Drawer open={props.open && Boolean(row)} title={row?.display_name ?? '基金详情'} eyebrow="基金详情" side="center" onClose={props.onClose}>
       {row && defaultShare && (
         <>
           <div class="detail-hero">
             <div class="detail-identity">
-              <div class="fund-logo" style={{ background: '#50607018' }}>{row.company?.slice(0, 1) || '基'}</div>
+              <div class="fund-logo" style={{ background: brandGradient(row.company ?? '') }}>{brandLetter(row.company ?? '')}</div>
               <div>
                 <div class="detail-price-row"><strong class="detail-price">{formatPrice(isEtf ? defaultShare.etf_price ?? defaultShare.nav : defaultShare.nav, isEtf)}</strong><span class={movementClass(isEtf ? defaultShare.etf_change_pct ?? defaultShare.daily_change : defaultShare.daily_change)}>{formatPercent(isEtf ? defaultShare.etf_change_pct ?? defaultShare.daily_change : defaultShare.daily_change)}</span></div>
                 <div class="detail-meta"><span>{defaultShare.code}</span><span>{row.company}</span><span>{defaultShare.share_class} 类</span>{defaultShare.currency === '美元' && <span>美元份额</span>}</div>
