@@ -1,52 +1,52 @@
 {
-  "generated_at": "2026-12-15T19:22:51.907134+08:00",
+  "generated_at": "2026-12-15T21:08:02.599980+08:00",
   "schema_version": 1,
   "source": "新浪财经外汇",
   "as_of": "2026-12-15",
   "items": {
     "fxUSDCNY": {
-      "price": 6.6979,
-      "change": 0.002,
-      "change_pct": 0.0299,
+      "price": 6.6988,
+      "change": 0.0029,
+      "change_pct": 0.0433,
       "as_of": "2026-12-15",
       "source": "新浪财经 fx_susdcny",
-      "source_updated_at": "2026-12-15T19:22:01+08:00",
+      "source_updated_at": "2026-12-15T21:07:01+08:00",
       "derived": false
     },
     "usdcnh": {
-      "price": 6.7022,
-      "change": 0.0042,
-      "change_pct": 0.06,
+      "price": 6.7029,
+      "change": 0.0049,
+      "change_pct": 0.07,
       "as_of": "2026-12-15",
       "source": "新浪财经 fx_susdcnh",
-      "source_updated_at": "2026-12-15T19:22:45+08:00",
+      "source_updated_at": "2026-12-15T21:07:52+08:00",
       "derived": false
     },
     "fxUSDJPY": {
-      "price": 161.9,
-      "change": 0.07,
-      "change_pct": 0.04,
+      "price": 162.04,
+      "change": 0.21,
+      "change_pct": 0.13,
       "as_of": "2026-12-15",
       "source": "新浪财经 fx_susdjpy",
-      "source_updated_at": "2026-12-15T19:22:45+08:00",
+      "source_updated_at": "2026-12-15T21:07:52+08:00",
       "derived": false
     },
     "fxUSDHKD": {
-      "price": 7.8329,
-      "change": -0.0007,
-      "change_pct": -0.01,
+      "price": 7.8336,
+      "change": 0.0001,
+      "change_pct": 0.01,
       "as_of": "2026-12-15",
       "source": "新浪财经 fx_susdhkd",
-      "source_updated_at": "2026-12-15T19:22:35+08:00",
+      "source_updated_at": "2026-12-15T21:07:36+08:00",
       "derived": false
     },
     "fxCNYHKD": {
-      "price": 1.16932,
-      "change": -0.00057,
-      "change_pct": -0.05,
+      "price": 1.1692,
+      "change": -0.0007,
+      "change_pct": -0.06,
       "as_of": "2026-12-15",
       "source": "新浪财经 fx_scnyhkd",
-      "source_updated_at": "2026-12-15T19:22:35+08:00",
+      "source_updated_at": "2026-12-15T21:07:36+08:00",
       "derived": false
     }
   }
