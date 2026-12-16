@@ -1,52 +1,52 @@
 {
-  "generated_at": "2026-12-16T15:06:00.089273+08:00",
+  "generated_at": "2026-12-16T15:55:58.676877+08:00",
   "schema_version": 1,
   "source": "新浪财经外汇",
   "as_of": "2026-12-16",
   "items": {
     "fxUSDCNY": {
-      "price": 6.7081,
-      "change": 0.0061,
-      "change_pct": 0.091,
+      "price": 6.711,
+      "change": 0.009,
+      "change_pct": 0.1343,
       "as_of": "2026-12-16",
       "source": "新浪财经 fx_susdcny",
-      "source_updated_at": "2026-12-16T15:05:02+08:00",
+      "source_updated_at": "2026-12-16T15:55:01+08:00",
       "derived": false
     },
     "usdcnh": {
-      "price": 6.712,
-      "change": 0.0065,
-      "change_pct": 0.1,
+      "price": 6.7156,
+      "change": 0.0101,
+      "change_pct": 0.15,
       "as_of": "2026-12-16",
       "source": "新浪财经 fx_susdcnh",
-      "source_updated_at": "2026-12-16T15:05:53+08:00",
+      "source_updated_at": "2026-12-16T15:55:50+08:00",
       "derived": false
     },
     "fxUSDJPY": {
-      "price": 162.02,
-      "change": 0.22,
-      "change_pct": 0.14,
+      "price": 162.07,
+      "change": 0.27,
+      "change_pct": 0.17,
       "as_of": "2026-12-16",
       "source": "新浪财经 fx_susdjpy",
-      "source_updated_at": "2026-12-16T15:05:52+08:00",
+      "source_updated_at": "2026-12-16T15:55:47+08:00",
       "derived": false
     },
     "fxUSDHKD": {
-      "price": 7.8329,
-      "change": -0.0017,
+      "price": 7.8334,
+      "change": -0.0012,
       "change_pct": -0.02,
       "as_of": "2026-12-16",
       "source": "新浪财经 fx_susdhkd",
-      "source_updated_at": "2026-12-16T15:05:50+08:00",
+      "source_updated_at": "2026-12-16T15:55:51+08:00",
       "derived": false
     },
     "fxCNYHKD": {
-      "price": 1.16741,
-      "change": -0.00167,
-      "change_pct": -0.14,
+      "price": 1.16697,
+      "change": -0.00211,
+      "change_pct": -0.18,
       "as_of": "2026-12-16",
       "source": "新浪财经 fx_scnyhkd",
-      "source_updated_at": "2026-12-16T15:05:50+08:00",
+      "source_updated_at": "2026-12-16T15:55:51+08:00",
       "derived": false
     }
   }
