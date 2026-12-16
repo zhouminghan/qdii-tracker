@@ -1,52 +1,52 @@
 {
-  "generated_at": "2026-12-17T06:11:20.918567+08:00",
+  "generated_at": "2026-12-17T07:19:02.069009+08:00",
   "schema_version": 1,
   "source": "新浪财经外汇",
   "as_of": "2026-12-17",
   "items": {
     "fxUSDCNY": {
       "price": 6.713,
-      "change": 0.0006,
-      "change_pct": 0.0089,
+      "change": 0.0,
+      "change_pct": 0.0,
       "as_of": "2026-12-17",
       "source": "新浪财经 fx_susdcny",
       "source_updated_at": "2026-12-17T03:00:01+08:00",
       "derived": false
     },
     "usdcnh": {
-      "price": 6.719,
-      "change": 0.0001,
-      "change_pct": -0.01,
+      "price": 6.7161,
+      "change": -0.0028,
+      "change_pct": -0.04,
       "as_of": "2026-12-17",
       "source": "新浪财经 fx_susdcnh",
-      "source_updated_at": "2026-12-17T06:10:15+08:00",
+      "source_updated_at": "2026-12-17T07:18:50+08:00",
       "derived": false
     },
     "fxUSDJPY": {
-      "price": 162.1,
-      "change": -0.12,
-      "change_pct": -0.07,
+      "price": 162.17,
+      "change": -0.05,
+      "change_pct": -0.03,
       "as_of": "2026-12-17",
       "source": "新浪财经 fx_susdjpy",
-      "source_updated_at": "2026-12-17T06:09:37+08:00",
+      "source_updated_at": "2026-12-17T07:18:48+08:00",
       "derived": false
     },
     "fxUSDHKD": {
-      "price": 7.8347,
-      "change": -0.0007,
+      "price": 7.835,
+      "change": -0.0004,
       "change_pct": -0.01,
       "as_of": "2026-12-17",
       "source": "新浪财经 fx_susdhkd",
-      "source_updated_at": "2026-12-17T06:11:03+08:00",
+      "source_updated_at": "2026-12-17T07:18:36+08:00",
       "derived": false
     },
     "fxCNYHKD": {
-      "price": 1.16718,
-      "change": -0.0001,
+      "price": 1.16722,
+      "change": -6e-05,
       "change_pct": -0.01,
       "as_of": "2026-12-17",
       "source": "新浪财经 fx_scnyhkd",
-      "source_updated_at": "2026-12-17T06:11:03+08:00",
+      "source_updated_at": "2026-12-17T07:18:36+08:00",
       "derived": false
     }
   }

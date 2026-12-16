@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-17T06:11:17.477789+08:00",
+  "generated_at": "2026-12-17T07:18:59.829919+08:00",
   "schema_version": 1,
   "source": "CNN Fear & Greed",
   "score": 22.57,
   "rating": "extreme fear",
   "band": "extreme_fear",
   "label": "极度恐慌",
-  "timestamp": "2026-12-16T21:52:07+00:00",
+  "timestamp": "2026-12-16T23:02:20+00:00",
   "previous": {
     "close": 22.09,
     "week": 27.91,
