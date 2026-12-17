@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T02:50:59.292677+08:00",
+  "generated_at": "2026-12-18T04:43:50.673953+08:00",
   "schema_version": 1,
   "source": "local data files (offline close snapshot)",
   "market_indices": {
@@ -196,11 +196,11 @@
     "as_of": "2026-12-18",
     "items": {
       "usdcnh": {
-        "price": 6.7116,
-        "change": -0.0073,
-        "change_pct": -0.11,
+        "price": 6.7111,
+        "change": -0.0078,
+        "change_pct": -0.12,
         "as_of": "2026-12-18",
-        "source_updated_at": "2026-12-18T02:56:31+08:00",
+        "source_updated_at": "2026-12-18T04:51:08+08:00",
         "source": "新浪财经 fx_susdcnh",
         "derived": false
       },
@@ -209,34 +209,34 @@
         "change": -0.0032,
         "change_pct": -0.0477,
         "as_of": "2026-12-18",
-        "source_updated_at": "2026-12-18T02:54:01+08:00",
+        "source_updated_at": "2026-12-18T03:00:01+08:00",
         "source": "新浪财经 fx_susdcny",
         "derived": false
       },
       "fxUSDJPY": {
-        "price": 161.5,
-        "change": -0.72,
-        "change_pct": -0.44,
+        "price": 161.46,
+        "change": -0.76,
+        "change_pct": -0.47,
         "as_of": "2026-12-18",
-        "source_updated_at": "2026-12-18T02:56:32+08:00",
+        "source_updated_at": "2026-12-18T04:51:07+08:00",
         "source": "新浪财经 fx_susdjpy",
         "derived": false
       },
       "fxCNYHKD": {
-        "price": 1.16826,
-        "change": 0.00098,
-        "change_pct": 0.08,
+        "price": 1.16832,
+        "change": 0.00104,
+        "change_pct": 0.09,
         "as_of": "2026-12-18",
-        "source_updated_at": "2026-12-18T02:56:22+08:00",
+        "source_updated_at": "2026-12-18T04:51:07+08:00",
         "source": "新浪财经 fx_scnyhkd",
         "derived": false
       },
       "fxUSDHKD": {
-        "price": 7.834,
-        "change": -0.0014,
-        "change_pct": -0.02,
+        "price": 7.8347,
+        "change": -0.0007,
+        "change_pct": -0.01,
         "as_of": "2026-12-18",
-        "source_updated_at": "2026-12-18T02:56:22+08:00",
+        "source_updated_at": "2026-12-18T04:51:07+08:00",
         "source": "新浪财经 fx_susdhkd",
         "derived": false
       },
@@ -313,44 +313,44 @@
       "derived": false
     },
     "xau": {
-      "price": 3707.93,
-      "change": 49.93,
-      "change_pct": 1.365,
+      "price": 3703.54,
+      "change": 45.54,
+      "change_pct": 1.245,
       "as_of": "2026-12-18",
-      "source_updated_at": "2026-12-18T02:56:00+08:00",
+      "source_updated_at": "2026-12-18T04:51:00+08:00",
       "source": "新浪财经 hf_XAU",
       "derived": false
     },
     "usdcnh": {
-      "price": 6.7116,
-      "change": -0.0073,
-      "change_pct": -0.11,
+      "price": 6.7111,
+      "change": -0.0078,
+      "change_pct": -0.12,
       "as_of": "2026-12-18",
-      "source_updated_at": "2026-12-18T02:56:31+08:00",
+      "source_updated_at": "2026-12-18T04:51:08+08:00",
       "source": "新浪财经 fx_susdcnh",
       "derived": false
     },
     "converted_cny_per_gram": {
-      "value": 800.108076,
+      "value": 799.101253,
       "as_of": "2026-12-18",
       "source": "derived:XAU*USDCNH",
       "derived": true
     },
     "premium_cny": {
-      "value": -2.638076,
+      "value": -1.631253,
       "as_of": "2026-12-18",
       "source": "computed:au9999-converted",
       "derived": true
     },
     "premium_pct": {
-      "value": -0.329715,
+      "value": -0.204136,
       "as_of": "2026-12-18",
       "source": "computed:(au9999-converted)/converted",
       "derived": true
     }
   },
   "brand_gold": {
-    "generated_at": "2026-12-18T02:56:40.642989+08:00",
+    "generated_at": "2026-12-18T04:51:15.999922+08:00",
     "as_of": "2026-12-18",
     "source": "证券之星",
     "brands": [
@@ -418,7 +418,7 @@
   },
   "macro": {
     "vix": {
-      "value": 20.49,
+      "value": 20.24,
       "as_of": "2026-12-17",
       "source": "market-temperature.json",
       "derived": false
@@ -468,7 +468,7 @@
     "as_of": "2026-12-17"
   },
   "temperature": {
-    "generated_at": "2026-12-18T02:56:26.464116+08:00",
+    "generated_at": "2026-12-18T04:50:59.859261+08:00",
     "schema_version": 1,
     "score": 44,
     "band": "yellow",
@@ -503,10 +503,10 @@
         "score": 50,
         "label": "情绪偏紧",
         "raw": {
-          "value": 20.49,
+          "value": 20.24,
           "date": "2026-12-17"
         },
-        "note": "VIX 20.5，恐慌情绪中性。",
+        "note": "VIX 20.2，恐慌情绪中性。",
         "source": "Yahoo Finance",
         "stale": false
       },
@@ -540,10 +540,10 @@
       "纳指跌破 200 日线，趋势转弱。"
     ],
     "disclaimer": "本评分仅为基于公开数据的量化情绪参考，不构成投资建议。权重与阈值可调，历史表现不代表未来。",
-    "as_of": "2026-12-18T02:56:26.464116+08:00"
+    "as_of": "2026-12-18T04:50:59.859261+08:00"
   },
   "etf_premium": {
-    "generated_at": "2026-12-18T02:50:59.292677+08:00",
+    "generated_at": "2026-12-18T04:43:50.673953+08:00",
     "as_of": "2026-12-17",
     "count": 21,
     "items": {
@@ -823,7 +823,7 @@
     }
   },
   "offshore_live_nav": {
-    "generated_at": "2026-12-18T02:50:59.292677+08:00",
+    "generated_at": "2026-12-18T04:43:50.673953+08:00",
     "as_of": "2026-12-17",
     "count": 71,
     "items": {
