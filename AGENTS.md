@@ -31,7 +31,8 @@
 - 改中约束：`verify_data` fixtures 变更同步 `golden-fixtures.json`；`constants` 改 `CATEGORIES` 重跑全量 `sync`；`public_catalog` 改同步 `docs/data-contract.md` 与前端类型。
 - 浏览器仅 Chromium/Chrome，禁装 Firefox/WebKit；测试只在本机按需跑。
 - 本地提交：check 全绿后可自行 commit；推送/部署前必须向用户说明改动范围与验证结果，未确认不 `git push`。
-- Commit 语义化前缀；`.gitignore` 覆盖依赖/产物/缓存/trace/报告/基线/截图/日志。
+- Commit 语义化前缀；message 直接写 why 和 how，简洁，不列文件清单和实现细节。
+- `.gitignore` 覆盖依赖/产物/缓存/trace/报告/基线/截图/日志。
 - `harness/state.json` 只存阶段、任务、证据、SHA，不存机器路径或日志。
 - 文档不滞后：文件增删/改名、命令变更由 `doc_sync.py --fix` 自动同步 README，pre-commit 自动执行；同一坑复发 ≥3 次 → 提示升级为 AGENTS.md 硬规则。
 
