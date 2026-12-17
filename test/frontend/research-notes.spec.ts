@@ -3,8 +3,8 @@ import { DEFAULT_RESEARCH_NOTES, parseResearchNoteFile } from '@/features/resear
 
 describe('Markdown research notes', () => {
   it('loads one note per Markdown file with unique ids', () => {
-    expect(DEFAULT_RESEARCH_NOTES).toHaveLength(19)
-    expect(new Set(DEFAULT_RESEARCH_NOTES.map((note) => note.id)).size).toBe(19)
+    expect(DEFAULT_RESEARCH_NOTES).toHaveLength(22)
+    expect(new Set(DEFAULT_RESEARCH_NOTES.map((note) => note.id)).size).toBe(22)
 
     const note = DEFAULT_RESEARCH_NOTES.find((item) => item.id === 'dca-us-broad-index-2026-11-21')
     expect(note?.tags).toEqual(['定投', '美股宽基', '长期持有', '市场波动'])
@@ -182,6 +182,37 @@ describe('Markdown research notes', () => {
     expect(note?.body).toContain('千万别把 159509（纳指科技）当普通纳指买')
     expect(note?.body).toContain('不占外汇额度、无限购、几乎没场内溢价')
     expect(note?.body).toContain('千万别在起跑线上把利润送给溢价和费率')
+  })
+
+  it('keeps the active fund style drift note as a standalone Markdown file', () => {
+    const note = DEFAULT_RESEARCH_NOTES.find((item) => item.id === 'active-fund-style-drift-2026-12-14')
+    expect(note?.tags).toEqual(['指数基金', '主动基金', '海外科技', '投资范围', '基金经理'])
+    expect(note?.body).toContain('最烦的就是基金经理擅自改变投资方向')
+    expect(note?.body).toContain('结果发现里面配置了大量A股和港股')
+    expect(note?.body).toContain('但我现在更喜欢投资范围明确的产品')
+    expect(note?.body).toContain('基金经理没必要替我决定看好哪个国家')
+  })
+
+  it('keeps the high dividend reality note as a standalone Markdown file', () => {
+    const note = DEFAULT_RESEARCH_NOTES.find((item) => item.id === 'high-dividend-reality-2026-12-17')
+    expect(note?.tags).toEqual(['高股息', '分红', '收息策略', '复利', '股息税'])
+    expect(note?.body).toContain('## 盯着高分红做美梦的')
+    expect(note?.body).toContain('## 算清底账才懂的现实')
+    expect(note?.body).toContain('异常高的股息率很多是“跌出来的陷阱”')
+    expect(note?.body).toContain('除息那天股价会同步扣掉分红金额')
+    expect(note?.body).toContain('别为了芝麻点分红丢了增长的大西瓜')
+  })
+
+  it('keeps the Southbound Nasdaq fee switch note as a standalone Markdown file', () => {
+    const note = DEFAULT_RESEARCH_NOTES.find((item) => item.id === 'southbound-nasdaq-fee-switch-2026-12-17')
+    expect(note?.tags).toEqual(['南向通', '纳指100', '费率', '换仓', '香港基金'])
+    expect(note?.body).toContain('华夏纳指100（A类）：全年经常性开支 0.30%')
+    expect(note?.body).toContain('易方达香港纳指100（A类）：全年经常性开支 1.50%')
+    expect(note?.body).toContain('南方东英纳指100（A类）：全年经常性开支 2.13%')
+    expect(note?.body).toContain('怎么做到“零踏空”切换')
+    expect(note?.body).toContain('一定要认准 1,000 元起投的【A类累积份额（0.30%）】')
+    expect(note?.body.match(/https:\/\/pbs\.twimg\.com\/media\//g)).toHaveLength(2)
+    expect(note?.body).not.toContain('x.com')
   })
 
   it('parses frontmatter and keeps the Markdown body intact', () => {

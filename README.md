@@ -166,7 +166,10 @@ qdii-tracker/
 │   ├── 2026-12-11-hk-account-dormancy.md
 │   ├── 2026-12-11-us-stock-dca-truth.md
 │   ├── 2026-12-12-a-share-global-assets.md
-│   └── 2026-12-12-modified-dca.md
+│   ├── 2026-12-12-modified-dca.md
+│   ├── 2026-12-14-active-fund-style-drift.md
+│   ├── 2026-12-17-high-dividend-reality.md
+│   └── 2026-12-17-southbound-nasdaq-fee-switch.md
 ├── .gitignore
 ├── .nvmrc
 ├── AGENTS.md

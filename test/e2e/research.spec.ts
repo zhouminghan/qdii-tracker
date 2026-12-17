@@ -30,9 +30,9 @@ test.describe('local research workflow', () => {
     await expect(page.locator('details.knowledge-card')).toHaveCount(0)
     await expect(page.locator('.knowledge-card').first()).toContainText('场内 ETF 与场外基金')
     await expect(page.locator('.knowledge-card').first()).toContainText('场外基金按交易日收盘后的基金净值确认份额')
-    await expect(page.locator('.knowledge-card').first().locator('.knowledge-body')).toBeHidden()
-    await page.locator('.knowledge-card').first().getByRole('button', { name: '展开正文' }).click()
     await expect(page.locator('.knowledge-card').first().locator('.knowledge-body')).toBeVisible()
+    await page.locator('.knowledge-card').first().getByRole('button', { name: '收起正文' }).click()
+    await expect(page.locator('.knowledge-card').first().locator('.knowledge-body')).toBeHidden()
 
     await page.getByRole('tab', { name: /观察清单/ }).click()
     await expect(page.getByRole('button', { name: '添加标的' })).toBeVisible()
@@ -43,7 +43,10 @@ test.describe('local research workflow', () => {
   test('seeds dated market notes with external image links', async ({ page }) => {
     await page.goto('/#/research')
     await page.getByRole('tab', { name: /笔记/ }).click()
-    await expect(page.locator('.research-card')).toHaveCount(19)
+    await expect(page.locator('.research-card')).toHaveCount(22)
+    await expect(page.getByText('2026-12-17 · 南向通纳指100费率对比与换仓')).toBeVisible()
+    await expect(page.getByText('2026-12-17 · 高股息收息策略的三个误区')).toBeVisible()
+    await expect(page.getByText('2026-12-14 · 为什么更偏好投资范围明确的指数基金')).toBeVisible()
     await expect(page.getByText('2026-12-12 · A股账户买全球长牛资产：6个方向')).toBeVisible()
     await expect(page.getByText('2026-12-11 · 美股定投的三个误区')).toBeVisible()
     await expect(page.getByText('2026-12-11 · 香港账户闲置风险与休眠激活')).toBeVisible()
@@ -294,6 +297,41 @@ test.describe('local research workflow', () => {
     await expect(reader).toContainText('纳指100（美股科技进攻）')
     await expect(reader).toContainText('下单前的 4 条防割铁律')
     await expect(reader).toContainText('千万别在起跑线上把利润送给溢价和费率')
+  })
+
+  test('seeds the active fund style drift note', async ({ page }) => {
+    await page.goto('/#/research')
+    await page.getByRole('tab', { name: /笔记/ }).click()
+    const note = page.locator('.research-card').filter({ hasText: '为什么更偏好投资范围明确的指数基金' })
+    await note.click()
+    const reader = page.getByRole('dialog')
+    await expect(reader).toContainText('最烦的就是基金经理擅自改变投资方向')
+    await expect(reader).toContainText('配置了大量A股和港股')
+    await expect(reader).toContainText('基金经理没必要替我决定看好哪个国家')
+  })
+
+  test('seeds the high dividend reality note', async ({ page }) => {
+    await page.goto('/#/research')
+    await page.getByRole('tab', { name: /笔记/ }).click()
+    const note = page.locator('.research-card').filter({ hasText: '高股息收息策略的三个误区' })
+    await note.click()
+    const reader = page.getByRole('dialog')
+    await expect(reader).toContainText('盯着高分红做美梦的')
+    await expect(reader).toContainText('异常高的股息率很多是“跌出来的陷阱”')
+    await expect(reader).toContainText('除息那天股价会同步扣掉分红金额')
+    await expect(reader).toContainText('别为了芝麻点分红丢了增长的大西瓜')
+  })
+
+  test('seeds the Southbound Nasdaq fee switch note', async ({ page }) => {
+    await page.goto('/#/research')
+    await page.getByRole('tab', { name: /笔记/ }).click()
+    const note = page.locator('.research-card').filter({ hasText: '南向通纳指100费率对比与换仓' })
+    await note.click()
+    const reader = page.getByRole('dialog')
+    await expect(reader).toContainText('华夏纳指100（A类）：全年经常性开支 0.30%')
+    await expect(reader).toContainText('南方东英纳指100（A类）：全年经常性开支 2.13%')
+    await expect(reader).toContainText('怎么做到“零踏空”切换')
+    await expect(reader.locator('img')).toHaveCount(2)
   })
 
   test('creates a note and keeps it after refresh', async ({ page }) => {

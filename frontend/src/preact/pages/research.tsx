@@ -29,7 +29,9 @@ export function ResearchPage() {
   const [noteForm, setNoteForm] = useState({ id: '', title: '', body: '', fundCode: '', tags: '' })
   const [watchForm, setWatchForm] = useState({ id: '', code: '', thesis: '', targetPrice: '' })
   const [strategyForm, setStrategyForm] = useState({ id: '', title: '', thesis: '', action: '', result: '' })
-  const [expandedArticles, setExpandedArticles] = useState<Set<string>>(new Set())
+  const [expandedArticles, setExpandedArticles] = useState<Set<string>>(
+    () => new Set(KNOWLEDGE_ARTICLES.map((article) => article.id)),
+  )
   const importInput = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -233,7 +235,7 @@ export function ResearchPage() {
 
       {activeView === 'knowledge' && (
         <section class="knowledge-section">
-          <div class="research-toolbar"><div><strong>知识库</strong><p>{filteredArticles.length} 篇 · 点击卡片展开正文</p></div><button class="button button-primary" type="button" onClick={() => openNote()}><Icon name="plus" size={15} />新建笔记</button></div>
+          <div class="research-toolbar"><div><strong>知识库</strong><p>{filteredArticles.length} 篇 · 点击卡片收起正文</p></div><button class="button button-primary" type="button" onClick={() => openNote()}><Icon name="plus" size={15} />新建笔记</button></div>
           <div class="chip-row" role="group" aria-label="知识分类">
             {KNOWLEDGE_CATEGORIES.map((category) => <button key={category.key} class={knowledgeFilter === category.key ? 'chip active' : 'chip'} type="button" aria-pressed={knowledgeFilter === category.key} onClick={() => setKnowledgeFilter(category.key)}>{category.label}</button>)}
           </div>
