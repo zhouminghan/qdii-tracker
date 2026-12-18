@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T02:42:08.644165+08:00",
+  "generated_at": "2026-12-19T04:52:29.518480+08:00",
   "schema_version": 1,
   "source": "金投网 + 新浪财经",
   "au9999": {
@@ -12,12 +12,12 @@
     "derived": false
   },
   "xau": {
-    "price": 3656.04,
-    "change": -38.61,
-    "change_pct": -1.045,
+    "price": 3650.99,
+    "change": -43.66,
+    "change_pct": -1.182,
     "as_of": "2026-12-19",
     "source": "新浪财经 hf_XAU",
-    "source_updated_at": "2026-12-19T02:42:00+08:00",
+    "source_updated_at": "2026-12-19T04:52:00+08:00",
     "derived": false
   },
   "as_of": "2026-12-19"

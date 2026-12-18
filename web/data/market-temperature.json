@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-19T02:41:53.600469+08:00",
+  "generated_at": "2026-12-19T04:52:13.189179+08:00",
   "schema_version": 1,
-  "score": 44,
+  "score": 46,
   "band": "yellow",
   "verdict": "黄灯 · 中性区间",
   "summary": "市场处于合理区间，适合定投或谨慎操作。",
@@ -12,7 +12,7 @@
     "dxy": 0.2
   },
   "coverage": {
-    "fresh": 3,
+    "fresh": 2,
     "total": 4,
     "degraded": true
   },
@@ -31,13 +31,13 @@
       "stale": false
     },
     "vix": {
-      "score": 65,
-      "label": "情绪偏紧",
+      "score": 75,
+      "label": "情绪平稳",
       "raw": {
-        "value": 18.11,
+        "value": 17.51,
         "date": "2026-12-18"
       },
-      "note": "VIX 18.1，恐慌情绪中性。",
+      "note": "VIX 17.5，恐慌情绪温和。",
       "source": "Yahoo Finance",
       "stale": false
     },
@@ -45,10 +45,10 @@
       "score": 45,
       "label": "利率中性",
       "raw": {
-        "value": 4.99,
-        "date": "2026-12-17"
+        "value": 4.98,
+        "date": "2026-12-18"
       },
-      "note": "10 年期美债收益率 4.99%。",
+      "note": "10 年期美债收益率 4.98%。",
       "source": "美国财政部/FRED",
       "stale": false
     },
@@ -65,7 +65,7 @@
     }
   },
   "positives": [
-    "暂无显著利好因子，指标整体中性。"
+    "VIX 17.5，恐慌情绪温和。"
   ],
   "risks": [
     "纳指跌破 200 日线，趋势转弱。"
