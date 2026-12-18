@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T04:50:59.859261+08:00",
+  "generated_at": "2026-12-19T02:41:53.600469+08:00",
   "schema_version": 1,
   "score": 44,
   "band": "yellow",
@@ -12,7 +12,7 @@
     "dxy": 0.2
   },
   "coverage": {
-    "fresh": 2,
+    "fresh": 3,
     "total": 4,
     "degraded": true
   },
@@ -31,13 +31,13 @@
       "stale": false
     },
     "vix": {
-      "score": 50,
+      "score": 65,
       "label": "情绪偏紧",
       "raw": {
-        "value": 20.24,
-        "date": "2026-12-17"
+        "value": 18.11,
+        "date": "2026-12-18"
       },
-      "note": "VIX 20.2，恐慌情绪中性。",
+      "note": "VIX 18.1，恐慌情绪中性。",
       "source": "Yahoo Finance",
       "stale": false
     },
@@ -45,21 +45,21 @@
       "score": 45,
       "label": "利率中性",
       "raw": {
-        "value": 4.9,
-        "date": "2026-12-16"
+        "value": 4.99,
+        "date": "2026-12-17"
       },
-      "note": "10 年期美债收益率 4.90%。",
+      "note": "10 年期美债收益率 4.99%。",
       "source": "美国财政部/FRED",
       "stale": false
     },
     "dxy": {
-      "score": 55,
+      "score": 40,
       "label": "美元中性",
       "raw": {
-        "value": 104.04,
-        "date": "2026-11-27"
+        "value": 106.28,
+        "date": "2026-12-18"
       },
-      "note": "美元指数 104.0。",
+      "note": "美元指数 106.3。",
       "source": "东方财富",
       "stale": false
     }
