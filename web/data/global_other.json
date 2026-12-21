@@ -3145,8 +3145,8 @@
           "sale_service_fee": 0.4,
           "sell_status": "开放赎回",
           "buy_min": 0.0,
-          "error": "'data'",
-          "chg_1w": 2.66
+          "chg_1w": 2.66,
+          "error": "'data'"
         },
         {
           "code": "163813",
