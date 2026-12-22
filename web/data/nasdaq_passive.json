@@ -1062,9 +1062,9 @@
           "sale_service_fee": 0.0,
           "sell_status": "暂停赎回",
           "buy_min": 0.0,
+          "chg_1w": 0.38,
           "free_hold_days": 7,
-          "error": "'data'",
-          "chg_1w": 0.38
+          "error": "'data'"
         },
         {
           "code": "040047",
