@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T07:20:08.969087+08:00",
+  "generated_at": "2026-12-23T04:20:33.288517+08:00",
   "schema_version": 1,
   "score": 43,
   "band": "yellow",
@@ -34,10 +34,10 @@
       "score": 75,
       "label": "情绪平稳",
       "raw": {
-        "value": 17.0,
-        "date": "2026-12-21"
+        "value": 17.62,
+        "date": "2026-12-22"
       },
-      "note": "VIX 17.0，恐慌情绪温和。",
+      "note": "VIX 17.6，恐慌情绪温和。",
       "source": "Yahoo Finance",
       "stale": false
     },
@@ -65,7 +65,7 @@
     }
   },
   "positives": [
-    "VIX 17.0，恐慌情绪温和。"
+    "VIX 17.6，恐慌情绪温和。"
   ],
   "risks": [
     "纳指跌破 200 日线，趋势转弱。",
