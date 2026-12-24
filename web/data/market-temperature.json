@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T03:55:02.389835+08:00",
+  "generated_at": "2026-12-25T05:28:33.468057+08:00",
   "schema_version": 1,
   "score": 45,
   "band": "yellow",
@@ -12,7 +12,7 @@
     "dxy": 0.2
   },
   "coverage": {
-    "fresh": 2,
+    "fresh": 3,
     "total": 4,
     "degraded": true
   },
@@ -56,10 +56,10 @@
       "score": 40,
       "label": "美元中性",
       "raw": {
-        "value": 106.28,
-        "date": "2026-12-18"
+        "value": 106.12,
+        "date": "2026-12-24"
       },
-      "note": "美元指数 106.3。",
+      "note": "美元指数 106.1。",
       "source": "东方财富",
       "stale": false
     }
