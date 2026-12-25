@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T03:41:18.523621+08:00",
+  "generated_at": "2026-12-26T05:35:20.692408+08:00",
   "schema_version": 1,
   "source": "证券之星",
   "brands": [
@@ -16,7 +16,7 @@
     {
       "brand": "中国黄金",
       "ornament": 1085.0,
-      "investment_bar": 800.0
+      "investment_bar": 802.0
     },
     {
       "brand": "六福珠宝",
