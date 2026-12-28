@@ -35,6 +35,7 @@ export interface WatchItem {
   targetPrice: number | null
   createdAt: string
   updatedAt: string
+  order?: number
 }
 
 export interface StrategyLog {

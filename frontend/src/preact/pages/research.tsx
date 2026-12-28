@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
+import { useEffect, useMemo, useState } from 'preact/hooks'
 import { KNOWLEDGE_ARTICLES, KNOWLEDGE_CATEGORIES } from '@/features/research/knowledge'
-import { downloadJson, downloadText, formatNumber, todayIso } from '@/shared/lib/format'
+import { downloadJson, downloadText, todayIso } from '@/shared/lib/format'
 import { exportLocalBackup, importLocalBackup, parseBackup } from '@/shared/infrastructure/local-db'
 import type { ResearchNote, StrategyLog, WatchItem } from '@/types/local'
 import { Drawer } from '../components/drawer'
@@ -10,6 +10,8 @@ import { load as loadData, fundByCode } from '../store/data'
 import * as research from '../store/research'
 import { toast } from '../store/ui'
 import { Icon } from '../components/icon'
+import { RestoreButton } from '../components/restore-button'
+import { WatchlistSortable } from '../features/watchlist-sortable'
 
 type View = 'knowledge' | 'notes' | 'watchlist' | 'strategies'
 type EditorType = 'note' | 'watch' | 'strategy'
@@ -32,8 +34,6 @@ export function ResearchPage() {
   const [expandedArticles, setExpandedArticles] = useState<Set<string>>(
     () => new Set(KNOWLEDGE_ARTICLES.map((article) => article.id)),
   )
-  const importInput = useRef<HTMLInputElement>(null)
-
   useEffect(() => {
     void loadData().then(research.load)
   }, [])
@@ -163,17 +163,13 @@ export function ResearchPage() {
     }
   }
 
-  async function importBackup(event: Event): Promise<void> {
-    const file = (event.target as HTMLInputElement).files?.[0]
-    if (!file) return
+  async function importBackup(file: File): Promise<void> {
     try {
       await importLocalBackup(parseBackup(await file.text()))
       await research.load()
       toast('备份已校验并恢复', 'success')
     } catch (reason) {
       toast(reason instanceof Error ? reason.message : '恢复失败', 'error')
-    } finally {
-      if (importInput.current) importInput.current.value = ''
     }
   }
 
@@ -187,8 +183,7 @@ export function ResearchPage() {
         </div>
         <div class="page-actions">
           <button class="button button-secondary" type="button" onClick={() => void exportBackup()}>备份</button>
-          <button class="button button-secondary" type="button" onClick={() => importInput.current?.click()}>恢复</button>
-          <input ref={importInput} class="visually-hidden" type="file" accept="application/json,.json" aria-label="选择本地备份文件" onChange={(event) => void importBackup(event)} />
+          <RestoreButton onFile={importBackup} />
         </div>
       </header>
 
@@ -262,15 +257,13 @@ export function ResearchPage() {
         <section class="research-workspace">
           <div class="research-toolbar"><div><strong>观察清单</strong><p>记录关注理由和触发条件，不用把想法留在聊天记录里。</p></div><button class="button button-primary" type="button" onClick={() => openWatch()}>添加标的</button></div>
           {!research.watchlist.value.length ? <div class="page-state"><span>暂无观察标的</span></div> : (
-            <div class="research-card-grid">
-              {research.watchlist.value.map((item) => (
-                <article key={item.id} class="research-card">
-                  <div class="research-card-head"><div><span class="eyebrow">{item.code}</span><h3>{fundName(item.code)}</h3></div><div class="row-actions"><button class="icon-button" type="button" aria-label="编辑观察项" onClick={() => openWatch(item)}>✎</button><button class="icon-button" type="button" aria-label="删除观察项" onClick={() => setDeleteTarget({ kind: 'watch', id: item.id, title: fundName(item.code) })}>×</button></div></div>
-                  <p>{item.thesis || '暂未填写观察逻辑。'}</p>
-                  <div class="tag-row">{item.targetPrice && <span class="badge">目标价 {formatNumber(item.targetPrice, 4)}</span>}</div>
-                </article>
-              ))}
-            </div>
+            <WatchlistSortable
+              items={research.watchlist.value}
+              fundName={fundName}
+              onEdit={openWatch}
+              onDelete={(item) => setDeleteTarget({ kind: 'watch', id: item.id, title: fundName(item.code) })}
+              onReorder={(ids) => void research.reorderWatchlist(ids)}
+            />
           )}
         </section>
       )}

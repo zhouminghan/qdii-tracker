@@ -109,10 +109,10 @@ test('index live refresh uses the correct Nasdaq labels', async ({ page }) => {
   await page.getByRole('button', { name: '刷新行情' }).click()
   await expect(page.getByText('指数行情已刷新')).toBeVisible()
   const ndxCard = page.locator('.index-card').filter({ hasText: '纳斯达克100' })
-  await expect(ndxCard).toContainText('25,555.00')
+  await expect(ndxCard.locator('number-flow')).toHaveJSProperty('value', 25555)
   await expect(ndxCard).toHaveClass(/surface-up/)
   await expect(ndxCard.getByText('实时', { exact: true })).toBeVisible()
-  await expect(page.locator('.index-card').filter({ hasText: '纳指综合' })).toContainText('22,222.00')
+  await expect(page.locator('.index-card').filter({ hasText: '纳指综合' }).locator('number-flow')).toHaveJSProperty('value', 22222)
 })
 
 test('uses the quote timestamp instead of fetch time for stale US indices', async ({ page }) => {
@@ -125,7 +125,7 @@ test('uses the quote timestamp instead of fetch time for stale US indices', asyn
   await expect(page.getByText('指数行情已刷新')).toBeVisible()
 
   const ndxCard = page.locator('.index-card').filter({ hasText: '纳斯达克100' })
-  await expect(ndxCard).toContainText('25,555.00')
+  await expect(ndxCard.locator('number-flow')).toHaveJSProperty('value', 25555)
   await expect(ndxCard).toContainText(shanghaiMonthDay(old))
   await expect(ndxCard.locator('.freshness-badge')).toHaveText('最新收盘')
   await expect(ndxCard.getByText('实时', { exact: true })).toHaveCount(0)

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'preact/hooks'
-import { applyTheme, syncSystemTheme } from './store/settings'
-import { toasts, dismiss } from './store/ui'
+import { lazy, Suspense } from 'preact/compat'
+import { Toaster } from 'sonner'
+import { applyTheme, resolvedTheme, syncSystemTheme } from './store/settings'
 import { PortfolioPage } from './pages/portfolio'
 import { ResearchPage } from './pages/research'
 import { MarketPage } from './pages/market'
@@ -9,6 +10,8 @@ import { load as loadData } from './store/data'
 import { AppHeader } from './widgets/app-header'
 import { BottomNav } from './widgets/bottom-nav'
 import { SettingsDrawer } from './widgets/settings-drawer'
+
+const CommandPalette = lazy(async () => ({ default: (await import('./components/command-palette')).CommandPalette }))
 
 const ROUTES = ['funds', 'market', 'portfolio', 'research'] as const
 type Route = (typeof ROUTES)[number]
@@ -20,6 +23,7 @@ function currentRoute(): Route {
 
 export function App() {
   const [route, setRoute] = useState<Route>(currentRoute)
+  const [paletteOpen, setPaletteOpen] = useState(false)
 
   useEffect(() => {
     applyTheme()
@@ -28,7 +32,17 @@ export function App() {
     if (!window.location.hash) window.history.replaceState(null, '', '#/funds')
     const onHash = () => setRoute(currentRoute())
     window.addEventListener('hashchange', onHash)
-    return () => window.removeEventListener('hashchange', onHash)
+    const onKey = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault()
+        setPaletteOpen((value) => !value)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('hashchange', onHash)
+      window.removeEventListener('keydown', onKey)
+    }
   }, [])
 
   useEffect(() => {
@@ -54,14 +68,20 @@ export function App() {
       </main>
       <BottomNav route={route} />
       <SettingsDrawer />
-      <div class="toast-region" aria-live="polite">
-        {toasts.value.map((item) => (
-          <div key={item.id} class={`toast toast-${item.tone}`} role="status">
-            {item.message}
-            <button class="toast-close" type="button" aria-label="关闭提示" onClick={() => dismiss(item.id)}>×</button>
-          </div>
-        ))}
-      </div>
+      <Suspense fallback={null}>
+        <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
+      </Suspense>
+      <Toaster
+        position="bottom-right"
+        theme={resolvedTheme.value}
+        richColors
+        closeButton
+        gap={8}
+        visibleToasts={4}
+        duration={3600}
+        offset={{ right: 'max(16px, env(safe-area-inset-right))', bottom: 'max(18px, env(safe-area-inset-bottom))' }}
+        mobileOffset={{ right: '16px', left: '16px', bottom: 'calc(72px + env(safe-area-inset-bottom))' }}
+      />
     </>
   )
 }

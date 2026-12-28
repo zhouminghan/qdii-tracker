@@ -1,9 +1,8 @@
-import { useMemo, useRef, useState } from 'preact/hooks'
+import { useMemo } from 'preact/hooks'
 import type { FundShare } from '@/types/data'
 import {
   buyStatusLabel,
   classifyBuyStatus,
-  dailyLimitTitle,
   limitScopeLabel,
   limitScopeShort,
   purchaseActionLabel,
@@ -21,6 +20,7 @@ import {
 import { formatPrice, movementClass } from '@/shared/lib/format'
 import { performanceDisplay } from '@/shared/lib/performance'
 import { formatDailyLimit } from '@/shared/lib/funds'
+import { Tooltip } from '../components/tooltip'
 
 type RuleMode = 'buy' | 'fee' | 'sell' | 'limit'
 
@@ -40,9 +40,6 @@ export function FundShareComparisonTable(props: {
   defaultCode: string
   navDate?: string | null
 }) {
-  const [rule, setRule] = useState<{ share: FundShare; mode: RuleMode; style: Record<string, string> } | null>(null)
-  const hideTimer = useRef<number | null>(null)
-
   const orderedShares = useMemo(() => [...props.shares].sort((left, right) => {
     const currency = (left.currency === '人民币' ? 0 : 1) - (right.currency === '人民币' ? 0 : 1)
     if (currency) return currency
@@ -50,10 +47,6 @@ export function FundShareComparisonTable(props: {
   }), [props.shares])
 
   const headerDate = props.navDate ?? props.shares.find((share) => share.nav_date)?.nav_date ?? ''
-
-  function purchaseTitle(share: FundShare): string {
-    return [dailyLimitTitle(share), limitScopeShort(share, props.shares)].filter(Boolean).join(' · ')
-  }
 
   function scaleText(share: FundShare): string {
     if (share.scale_raw) return share.scale_raw
@@ -86,25 +79,19 @@ export function FundShareComparisonTable(props: {
     return [buyStatusLabel(share), scope].filter(Boolean).join(' · ')
   }
 
-  function showRules(share: FundShare, event: Event, mode: RuleMode): void {
-    if (hideTimer.current !== null) window.clearTimeout(hideTimer.current)
-    const rect = (event.currentTarget as HTMLElement).getBoundingClientRect()
-    const width = Math.min(360, window.innerWidth - 24)
-    const left = Math.max(12, Math.min(rect.right - width, window.innerWidth - width - 12))
-    const top = Math.min(rect.bottom + 8, window.innerHeight - 300)
-    setRule({ share, mode, style: { left: `${left}px`, top: `${Math.max(12, top)}px`, width: `${width}px` } })
-  }
-
-  function hideRulesSoon(): void {
-    if (hideTimer.current !== null) window.clearTimeout(hideTimer.current)
-    hideTimer.current = window.setTimeout(() => setRule(null), 140)
-  }
-
   function historyLimit(share: FundShare, entry: { buy_status: string; daily_limit: number | null }): string {
     if (entry.buy_status.includes('暂停') || entry.buy_status.includes('封闭')) return '无可用额度'
     if (entry.buy_status.includes('开放')) return '不限额'
     const limit = Number(entry.daily_limit)
     return Number.isFinite(limit) && limit > 0 ? `${formatDailyLimit(limit, share.currency)}/日` : '额度未公布'
+  }
+
+  function popoverBody(share: FundShare, mode: RuleMode) {
+    const head = <div class="rule-popover-head"><strong>{share.share_class}</strong><span class="mono">{share.code} · {share.currency}</span></div>
+    if (mode === 'fee') return <>{head}<section class="rule-popover-section"><h4>综合费率</h4><div class="rule-popover-row"><span>合计</span><strong class="mono">{annualFee(share)}</strong></div><p class="rule-popover-note">{annualFeeDetail(share)}</p></section></>
+    if (mode === 'buy') return <>{head}<section class="rule-popover-section"><h4>买入规则</h4>{(share.buy_rules ?? []).map((item) => <div key={item.condition} class="rule-popover-row"><span>{cleanRuleCondition(item.condition)}</span><strong class="mono">{formatRuleRate(item.rate, true)}</strong></div>)}{!share.buy_rules?.length && <p class="muted">暂无公开买入规则。</p>}</section></>
+    if (mode === 'sell') return <>{head}<section class="rule-popover-section"><h4>卖出规则</h4>{(share.sell_rules ?? []).map((item) => <div key={item.condition} class="rule-popover-row"><span>{cleanRuleCondition(item.condition)}</span><strong class="mono">{sellRuleLabel(item)}</strong></div>)}{!share.sell_rules?.length && <p class="muted">场内交易无申赎规则。</p>}</section></>
+    return <>{head}<section class="rule-popover-section"><h4>申购与限额历史</h4><p class="rule-popover-note">{purchaseActionLabel(share)} · {limitScopeLabel(share)}</p>{recentBuyStatusHistory(share).map((entry) => <div key={`${entry.date}-${entry.buy_status}-${entry.daily_limit}`} class="rule-popover-row limit-history-row"><span><time class="mono">{entry.date}</time><small>{entry.buy_status}</small></span><strong class="mono">{historyLimit(share, entry)}</strong></div>)}{!recentBuyStatusHistory(share).length && <p class="muted">暂无申购限额历史。</p>}</section></>
   }
 
   return (
@@ -122,24 +109,14 @@ export function FundShareComparisonTable(props: {
               {PERF_COLUMNS.map(([key]) => (
                 <td key={key} class={`align-right mono ${movementClass(share[key])}`}>{performanceDisplay(share[key], key, share)}</td>
               ))}
-              <td class="align-center"><button class="limit-hover-trigger purchase-cell" type="button" title={purchaseTitle(share)} aria-label={`查看 ${share.code} 申购与限额历史`} onMouseEnter={(event) => showRules(share, event, 'limit')} onMouseLeave={hideRulesSoon} onFocus={(event) => showRules(share, event, 'limit')} onBlur={hideRulesSoon} onClick={(event) => showRules(share, event, 'limit')}><span class={`badge ${classifyBuyStatus(share) === 'paused' ? 'badge-danger' : classifyBuyStatus(share) === 'limited' ? 'badge-warn' : 'badge-open'}`}>{purchaseStatusLabel(share)}</span></button></td>
-              <td class="align-right rule-anchor-cell"><button class="rule-hover-trigger mono" type="button" aria-label={`查看 ${share.code} 买入规则`} onMouseEnter={(event) => showRules(share, event, 'buy')} onMouseLeave={hideRulesSoon} onFocus={(event) => showRules(share, event, 'buy')} onBlur={hideRulesSoon} onClick={(event) => showRules(share, event, 'buy')}>{buyFee(share)}</button></td>
-              <td class="align-right rule-anchor-cell"><button class="rule-hover-trigger mono" type="button" aria-label={`查看 ${share.code} 综合费率构成`} onMouseEnter={(event) => showRules(share, event, 'fee')} onMouseLeave={hideRulesSoon} onFocus={(event) => showRules(share, event, 'fee')} onBlur={hideRulesSoon} onClick={(event) => showRules(share, event, 'fee')}>{annualFee(share)}</button></td>
-              <td class="align-right rule-anchor-cell"><button class="rule-hover-trigger" type="button" aria-label={`查看 ${share.code} 卖出规则`} onMouseEnter={(event) => showRules(share, event, 'sell')} onMouseLeave={hideRulesSoon} onFocus={(event) => showRules(share, event, 'sell')} onBlur={hideRulesSoon} onClick={(event) => showRules(share, event, 'sell')}>{sellRule(share)}</button></td>
+              <td class="align-center"><Tooltip className="rule-floating-popover" interactive content={popoverBody(share, 'limit')}><button class="limit-hover-trigger purchase-cell" type="button" aria-label={`查看 ${share.code} 申购与限额历史`}><span class={`badge ${classifyBuyStatus(share) === 'paused' ? 'badge-danger' : classifyBuyStatus(share) === 'limited' ? 'badge-warn' : 'badge-open'}`}>{purchaseStatusLabel(share)}</span></button></Tooltip></td>
+              <td class="align-right rule-anchor-cell"><Tooltip className="rule-floating-popover" interactive content={popoverBody(share, 'buy')}><button class="rule-hover-trigger mono" type="button" aria-label={`查看 ${share.code} 买入规则`}>{buyFee(share)}</button></Tooltip></td>
+              <td class="align-right rule-anchor-cell"><Tooltip className="rule-floating-popover" interactive content={popoverBody(share, 'fee')}><button class="rule-hover-trigger mono" type="button" aria-label={`查看 ${share.code} 综合费率构成`}>{annualFee(share)}</button></Tooltip></td>
+              <td class="align-right rule-anchor-cell"><Tooltip className="rule-floating-popover" interactive content={popoverBody(share, 'sell')}><button class="rule-hover-trigger" type="button" aria-label={`查看 ${share.code} 卖出规则`}>{sellRule(share)}</button></Tooltip></td>
             </tr>
           ))}
         </tbody>
       </table>
-
-      {rule && (
-        <div class="rule-floating-popover" style={rule.style} role="tooltip" onMouseEnter={() => { if (hideTimer.current !== null) window.clearTimeout(hideTimer.current) }} onMouseLeave={hideRulesSoon}>
-          <div class="rule-popover-head"><strong>{rule.share.share_class}</strong><span class="mono">{rule.share.code} · {rule.share.currency}</span></div>
-          {rule.mode === 'fee' && <section class="rule-popover-section"><h4>综合费率</h4><div class="rule-popover-row"><span>合计</span><strong class="mono">{annualFee(rule.share)}</strong></div><p class="rule-popover-note">{annualFeeDetail(rule.share)}</p></section>}
-          {rule.mode === 'buy' && <section class="rule-popover-section"><h4>买入规则</h4>{(rule.share.buy_rules ?? []).map((item) => <div key={item.condition} class="rule-popover-row"><span>{cleanRuleCondition(item.condition)}</span><strong class="mono">{formatRuleRate(item.rate, true)}</strong></div>)}{!rule.share.buy_rules?.length && <p class="muted">暂无公开买入规则。</p>}</section>}
-          {rule.mode === 'sell' && <section class="rule-popover-section"><h4>卖出规则</h4>{(rule.share.sell_rules ?? []).map((item) => <div key={item.condition} class="rule-popover-row"><span>{cleanRuleCondition(item.condition)}</span><strong class="mono">{sellRuleLabel(item)}</strong></div>)}{!rule.share.sell_rules?.length && <p class="muted">场内交易无申赎规则。</p>}</section>}
-          {rule.mode === 'limit' && <section class="rule-popover-section"><h4>申购与限额历史</h4><p class="rule-popover-note">{purchaseActionLabel(rule.share)} · {limitScopeLabel(rule.share)}</p>{recentBuyStatusHistory(rule.share).map((entry) => <div key={`${entry.date}-${entry.buy_status}-${entry.daily_limit}`} class="rule-popover-row limit-history-row"><span><time class="mono">{entry.date}</time><small>{entry.buy_status}</small></span><strong class="mono">{historyLimit(rule.share, entry)}</strong></div>)}{!recentBuyStatusHistory(rule.share).length && <p class="muted">暂无申购限额历史。</p>}</section>}
-        </div>
-      )}
     </div>
   )
 }

@@ -30,10 +30,19 @@
     "check": "npm run typecheck && npm run lint && npm run test && npm run build"
   },
   "dependencies": {
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "@floating-ui/react": "^0.27.20",
     "@preact/signals": "^2.11.4",
+    "cmdk": "^1.1.1",
     "dexie": "^4.4.7",
     "html-to-image": "^1.11.13",
-    "preact": "^11.3.0"
+    "number-flow": "^0.6.2",
+    "preact": "^11.3.0",
+    "react-day-picker": "^10.0.3",
+    "react-dropzone": "^20.2.3",
+    "sonner": "^2.0.8"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
@@ -41,6 +50,8 @@
     "@playwright/test": "^1.65.1",
     "@preact/preset-vite": "^2.10.6",
     "@types/node": "^26.6.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "@vitest/coverage-v8": "^5.1.0",
     "eslint": "^10.15.0",
     "fake-indexeddb": "^6.2.8",

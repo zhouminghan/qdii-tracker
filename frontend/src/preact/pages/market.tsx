@@ -18,6 +18,7 @@ import type { FearGreedData, KlineData, NasdaqHistory } from '@/types/data'
 import { BarChart, LineChart } from '../charts'
 import { Drawer } from '../components/drawer'
 import { MetricKnowledgeDrawer } from '../components/metric-knowledge'
+import { AnimatedNumber } from '../components/animated-number'
 import { indexLiveError, indexLiveLoading, liveIndices, market, load as loadData, refreshIndexQuotes } from '../store/data'
 import { colorMode } from '../store/settings'
 import { toast } from '../store/ui'
@@ -54,15 +55,15 @@ export function MarketPage() {
     }), [snapshot, liveIndices.value])
 
   const pulseCards = useMemo(() => snapshot ? [
-    { key: 'vix', label: 'VIX', value: formatNumber(snapshot.macro.vix.value), suffix: '', as_of: snapshot.macro.vix.as_of, freshness: marketFreshness(snapshot.macro.vix.as_of, 'macro') },
-    { key: 'ndx_pe', label: '纳指100 TTM PE', value: formatNumber(snapshot.macro.ndx_pe.value), suffix: '', as_of: snapshot.macro.ndx_pe.as_of, freshness: marketFreshness(snapshot.macro.ndx_pe.as_of, 'monthly') },
+    { key: 'vix', label: 'VIX', value: snapshot.macro.vix.value, suffix: '', as_of: snapshot.macro.vix.as_of, freshness: marketFreshness(snapshot.macro.vix.as_of, 'macro') },
+    { key: 'ndx_pe', label: '纳指100 TTM PE', value: snapshot.macro.ndx_pe.value, suffix: '', as_of: snapshot.macro.ndx_pe.as_of, freshness: marketFreshness(snapshot.macro.ndx_pe.as_of, 'monthly') },
   ] : [], [snapshot])
 
   const macroCards = useMemo(() => snapshot ? [
-    { key: 'treasury_2y', label: '美国 2 年', value: formatNumber(snapshot.macro.treasury_2y.value), suffix: '%', as_of: snapshot.macro.treasury_2y.as_of, freshness: marketFreshness(snapshot.macro.treasury_2y.as_of, 'macro') },
-    { key: 'treasury_10y', label: '美国 10 年', value: formatNumber(snapshot.macro.treasury_10y.value), suffix: '%', as_of: snapshot.macro.treasury_10y.as_of, freshness: marketFreshness(snapshot.macro.treasury_10y.as_of, 'macro') },
-    { key: 'treasury_30y', label: '美国 30 年', value: formatNumber(snapshot.macro.treasury_30y.value), suffix: '%', as_of: snapshot.macro.treasury_30y.as_of, freshness: marketFreshness(snapshot.macro.treasury_30y.as_of, 'macro') },
-    { key: 'dxy', label: '美元指数', value: formatNumber(snapshot.macro.dxy.value), suffix: '', as_of: snapshot.macro.dxy.as_of, freshness: marketFreshness(snapshot.macro.dxy.as_of, 'macro') },
+    { key: 'treasury_2y', label: '美国 2 年', value: snapshot.macro.treasury_2y.value, suffix: '%', as_of: snapshot.macro.treasury_2y.as_of, freshness: marketFreshness(snapshot.macro.treasury_2y.as_of, 'macro') },
+    { key: 'treasury_10y', label: '美国 10 年', value: snapshot.macro.treasury_10y.value, suffix: '%', as_of: snapshot.macro.treasury_10y.as_of, freshness: marketFreshness(snapshot.macro.treasury_10y.as_of, 'macro') },
+    { key: 'treasury_30y', label: '美国 30 年', value: snapshot.macro.treasury_30y.value, suffix: '%', as_of: snapshot.macro.treasury_30y.as_of, freshness: marketFreshness(snapshot.macro.treasury_30y.as_of, 'macro') },
+    { key: 'dxy', label: '美元指数', value: snapshot.macro.dxy.value, suffix: '', as_of: snapshot.macro.dxy.as_of, freshness: marketFreshness(snapshot.macro.dxy.as_of, 'macro') },
   ] : [], [snapshot])
 
   const fxItems = useMemo(() => ['fxUSDCNY', 'fxUSDJPY', 'fxCNYHKD', 'fxUSDHKD']
@@ -197,7 +198,7 @@ export function MarketPage() {
               {pulseCards.map((card) => (
                 <article key={card.key} class="pulse-card surface-flat">
                   <div class="pulse-label"><span>{card.label}</span>{infoButton(card.key === 'vix' ? 'VIX' : '纳指100 TTM PE', [card.key === 'vix' ? 'vix' : 'ttm-pe'], card.label)}</div>
-                  <strong class="mono">{card.value}{card.suffix}</strong>
+                  <strong class="mono">{card.value == null ? '--' : <AnimatedNumber value={card.value} suffix={card.suffix} />}</strong>
                   <div class="pulse-meta"><small class="mono muted">{formatDate(card.as_of)}</small><span class={`freshness-badge is-${card.freshness.tone}`}>{card.freshness.label}</span></div>
                 </article>
               ))}
@@ -213,7 +214,7 @@ export function MarketPage() {
               {indexItems.map(([key, quote]) => (
                 <button key={key} class={`index-card ${movementSurfaceClass(quote.change_pct)}`} type="button" onClick={() => void openIndex(key)}>
                   <span class="index-name">{MARKET_INDEX_LABELS[key] || key}</span>
-                  <strong class="mono">{quote.price === null ? '暂无数据' : formatNumber(quote.price)}</strong>
+                  <strong class="mono">{quote.price === null ? '暂无数据' : <AnimatedNumber value={quote.price} />}</strong>
                   <span class={`mono ${movementClass(quote.change_pct)}`}>{formatPercent(quote.change_pct)}</span>
                   <small class="index-meta"><span>{formatDate(quote.as_of)}</span><span class={`freshness-badge is-${indexFreshness(key, quote.as_of).tone}`}>{indexFreshness(key, quote.as_of).label}</span></small>
                 </button>
@@ -266,7 +267,7 @@ export function MarketPage() {
             <div class="section-header"><div><div class="eyebrow">利率与汇率</div><h2>宏观与汇率</h2><p>利率与汇率读数用于理解 QDII 的估值和汇率敞口。</p></div></div>
             <div class="macro-grid">
               {macroCards.map((item) => (
-                <article key={item.key} class="metric-card"><span class="metric-label">{item.label}</span><strong class="metric-value">{item.value}{item.suffix}</strong><span class="metric-meta">{formatDate(item.as_of)}<span class={`freshness-badge is-${item.freshness.tone}`}>{item.freshness.label}</span></span></article>
+                <article key={item.key} class="metric-card"><span class="metric-label">{item.label}</span><strong class="metric-value">{item.value == null ? '--' : <AnimatedNumber value={item.value} suffix={item.suffix} />}</strong><span class="metric-meta">{formatDate(item.as_of)}<span class={`freshness-badge is-${item.freshness.tone}`}>{item.freshness.label}</span></span></article>
               ))}
             </div>
             <div class="fx-strip">

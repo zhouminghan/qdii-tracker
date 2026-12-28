@@ -16,6 +16,7 @@ const PATHS: Record<string, string> = {
   funds: 'M3 21h18M5 17h2l3-7 4 4 5-9',
   notes: 'M4 3h16v18H4zM8 8h8M8 12h8M8 16h5',
   account: 'M12 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM3 21a9 9 0 0 1 18 0',
+  grip: 'M9 6h6M9 10h6M9 14h6M9 18h6',
 }
 
 export function Icon(props: { name: string; size?: number; strokeWidth?: number }): JSX.Element {

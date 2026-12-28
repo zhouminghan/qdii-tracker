@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
+import { useEffect, useMemo, useState } from 'preact/hooks'
 import { downloadJson, formatDate, formatNumber, formatPercent, movementClass, todayIso } from '@/shared/lib/format'
 import { exportLocalBackup, importLocalBackup, parseBackup } from '@/shared/infrastructure/local-db'
 import { fetchJson } from '@/shared/infrastructure/http'
@@ -12,6 +12,8 @@ import { allRows, fundByCode, load as loadData } from '../store/data'
 import * as portfolio from '../store/portfolio'
 import { toast } from '../store/ui'
 import { Icon } from '../components/icon'
+import { RestoreButton } from '../components/restore-button'
+import { DatePicker } from '../components/date-picker'
 
 type View = 'positions' | 'trades'
 
@@ -43,7 +45,6 @@ export function PortfolioPage() {
     fee: string
     date: string
   }>({ code: '', side: 'buy', amount: '', price: '', fee: '', date: today() })
-  const importInput = useRef<HTMLInputElement>(null)
 
   const rows = portfolio.rows.value
   const totalPnl = portfolio.pnl.value
@@ -152,9 +153,7 @@ export function PortfolioPage() {
     }
   }
 
-  async function importBackup(event: Event): Promise<void> {
-    const file = (event.target as HTMLInputElement).files?.[0]
-    if (!file) return
+  async function importBackup(file: File): Promise<void> {
     try {
       const backup = parseBackup(await file.text())
       await importLocalBackup(backup)
@@ -163,8 +162,6 @@ export function PortfolioPage() {
       void loadTrend()
     } catch (reason) {
       toast(reason instanceof Error ? reason.message : '备份恢复失败', 'error')
-    } finally {
-      if (importInput.current) importInput.current.value = ''
     }
   }
 
@@ -215,8 +212,7 @@ export function PortfolioPage() {
         </div>
         <div class="page-actions">
           <button class="button button-secondary" type="button" onClick={() => void exportBackup()}>备份</button>
-          <button class="button button-secondary" type="button" onClick={() => importInput.current?.click()}>恢复</button>
-          <input ref={importInput} class="visually-hidden" type="file" accept="application/json,.json" aria-label="选择本地备份文件" onChange={(event) => void importBackup(event)} />
+          <RestoreButton onFile={importBackup} />
           {rows.length > 0 && <button class="button button-primary" type="button" onClick={resetTradeForm}>记录交易</button>}
         </div>
       </header>
@@ -324,7 +320,7 @@ export function PortfolioPage() {
           <label class="field"><span>交易金额</span><input value={tradeForm.amount} onInput={(event) => setTradeForm({ ...tradeForm, amount: (event.target as HTMLInputElement).value })} class="input" aria-label="交易金额" type="number" step="any" min="0" /></label>
           <label class="field"><span>成交价（可选）</span><input value={tradeForm.price} onInput={(event) => setTradeForm({ ...tradeForm, price: (event.target as HTMLInputElement).value })} class="input" aria-label="成交价（可选）" type="number" step="any" min="0" /></label>
           <label class="field"><span>手续费</span><input value={tradeForm.fee} onInput={(event) => setTradeForm({ ...tradeForm, fee: (event.target as HTMLInputElement).value })} class="input" aria-label="手续费" type="number" step="any" min="0" /></label>
-          <label class="field"><span>日期</span><input value={tradeForm.date} onInput={(event) => setTradeForm({ ...tradeForm, date: (event.target as HTMLInputElement).value })} class="input" aria-label="日期" type="date" /></label>
+          <div class="field"><span>日期</span><DatePicker value={tradeForm.date} onChange={(date) => setTradeForm({ ...tradeForm, date })} ariaLabel="交易日期" /></div>
         </div>
         {editingTradeId && <p class="form-help">修改只更新交易流水，不会自动重算持仓成本。</p>}
         {formError && <p class="form-error" role="alert">{formError}</p>}

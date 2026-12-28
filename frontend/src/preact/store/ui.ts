@@ -1,22 +1,10 @@
 import { signal } from '@preact/signals'
+import { toast as notify } from 'sonner'
 
-export interface ToastMessage {
-  id: number
-  tone: 'info' | 'success' | 'error'
-  message: string
-}
-
-export const toasts = signal<ToastMessage[]>([])
 export const quickSearch = signal('')
 
-let nextId = 0
-
-export function toast(message: string, tone: ToastMessage['tone'] = 'info'): void {
-  const id = ++nextId
-  toasts.value = [...toasts.value, { id, tone, message }]
-  window.setTimeout(() => dismiss(id), 3600)
-}
-
-export function dismiss(id: number): void {
-  toasts.value = toasts.value.filter((item) => item.id !== id)
+export function toast(message: string, tone: 'info' | 'success' | 'error' = 'info'): void {
+  if (tone === 'success') notify.success(message)
+  else if (tone === 'error') notify.error(message)
+  else notify.info(message)
 }

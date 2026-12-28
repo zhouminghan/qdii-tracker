@@ -276,6 +276,20 @@
   flex: 0 0 auto;
 }
 
+.drag-handle {
+  cursor: grab;
+  touch-action: none;
+}
+
+.drag-handle:active {
+  cursor: grabbing;
+}
+
+.research-card.is-dragging {
+  opacity: 0.55;
+  box-shadow: var(--shadow-lg);
+}
+
 @media (hover: hover) {
   .note-card-clickable .row-actions {
     opacity: 0;

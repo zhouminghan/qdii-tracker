@@ -3,7 +3,7 @@ import { db, ensureLegacyMigration } from '@/shared/infrastructure/local-db'
 import { DEFAULT_RESEARCH_NOTES } from '@/features/research/default-notes'
 import type { ResearchNote, StrategyLog, WatchItem } from '@/types/local'
 
-const SEEDED_NOTES_KEY = 'qdii-default-notes-seeded-v32'
+const SEEDED_NOTES_KEY = 'qdii-default-notes-seeded-v40'
 const LEGACY_SOUTHBOUND_UPDATED_AT = new Set([
   '2026-11-15T15:30:00+08:00',
   '2026-11-15T16:45:00+08:00',
@@ -54,11 +54,16 @@ export async function load(): Promise<void> {
     await seedDefaultNotes()
     const [noteRows, watchRows, strategyRows] = await Promise.all([
       db.notes.orderBy('updatedAt').reverse().toArray(),
-      db.watchlist.orderBy('updatedAt').reverse().toArray(),
+      db.watchlist.toArray(),
       db.strategyLogs.orderBy('updatedAt').reverse().toArray(),
     ])
     notes.value = noteRows
-    watchlist.value = watchRows
+    watchlist.value = watchRows.sort((left, right) => {
+      if (left.order != null && right.order != null) return left.order - right.order
+      if (left.order != null) return -1
+      if (right.order != null) return 1
+      return right.updatedAt.localeCompare(left.updatedAt)
+    })
     strategyLogs.value = strategyRows
   } catch (reason) {
     error.value = reason instanceof Error ? reason.message : '研究数据读取失败'
@@ -106,6 +111,17 @@ export async function saveWatchItem(input: Partial<WatchItem> & { code: string; 
 export async function deleteWatchItem(itemId: string): Promise<void> {
   await db.watchlist.delete(itemId)
   await load()
+}
+
+export async function reorderWatchlist(orderedIds: string[]): Promise<void> {
+  const byId = new Map(watchlist.value.map((item) => [item.id, item]))
+  const ordered: WatchItem[] = []
+  for (const itemId of orderedIds) {
+    const item = byId.get(itemId)
+    if (item) ordered.push({ ...item, order: ordered.length })
+  }
+  await db.watchlist.bulkPut(ordered)
+  watchlist.value = ordered
 }
 
 export async function saveStrategy(input: Partial<StrategyLog> & {

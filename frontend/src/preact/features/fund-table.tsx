@@ -1,9 +1,8 @@
-import { useMemo, useRef, useState } from 'preact/hooks'
+import { useMemo, useState } from 'preact/hooks'
 import type { FundSortKey, FundRow } from '@/shared/lib/funds'
 import {
   buyStatusLabel,
   classifyBuyStatus,
-  dailyLimitTitle,
   formatDailyLimit,
   limitScopeShort,
   recentBuyStatusHistory,
@@ -15,6 +14,7 @@ import { allRows, catalog } from '../store/data'
 import { isFavorite, resolvedTheme, toggleFavorite } from '../store/settings'
 import { FundShareComparisonTable } from './fund-share-comparison'
 import { Icon } from '../components/icon'
+import { Tooltip } from '../components/tooltip'
 
 export function FundTable(props: {
   rows: FundRow[]
@@ -29,8 +29,6 @@ export function FundTable(props: {
   onDetail: (row: FundRow) => void
 }) {
   const [expanded, setExpanded] = useState<Set<string>>(new Set())
-  const [purchaseTip, setPurchaseTip] = useState<{ row: FundRow; style: Record<string, string> } | null>(null)
-  const tipTimer = useRef<number | null>(null)
 
   const sortedRows = useMemo(() => sortFundRows(props.rows, props.sortKey, props.sortDirection), [props.rows, props.sortKey, props.sortDirection])
 
@@ -73,23 +71,6 @@ export function FundTable(props: {
     return [buyStatusLabel(row.defaultShare), scope].filter(Boolean).join(' · ')
   }
 
-  function purchaseTitle(row: FundRow): string {
-    return [dailyLimitTitle(row.defaultShare), limitScopeShort(row.defaultShare, row.shares)].filter(Boolean).join(' · ')
-  }
-
-  function showPurchaseTip(row: FundRow, event: Event): void {
-    if (tipTimer.current !== null) window.clearTimeout(tipTimer.current)
-    const rect = (event.currentTarget as HTMLElement).getBoundingClientRect()
-    const width = 240
-    const left = Math.max(12, Math.min(rect.right - width, window.innerWidth - width - 12))
-    setPurchaseTip({ row, style: { left: `${left}px`, top: `${rect.bottom + 8}px` } })
-  }
-
-  function hidePurchaseTipSoon(): void {
-    if (tipTimer.current !== null) window.clearTimeout(tipTimer.current)
-    tipTimer.current = window.setTimeout(() => setPurchaseTip(null), 140)
-  }
-
   function historyBadgeClass(status: string): string {
     if (status.includes('暂停') || status.includes('封闭')) return 'tip-badge-paused'
     if (status.includes('限')) return 'tip-badge-limit'
@@ -102,6 +83,21 @@ export function FundTable(props: {
     const limit = Number(entry.daily_limit)
     if (status.includes('限') && Number.isFinite(limit) && limit > 0) return `限 ${formatDailyLimit(limit, row.defaultShare.currency)}`
     return status
+  }
+
+  function purchaseTipBody(row: FundRow) {
+    const history = recentBuyStatusHistory(row.defaultShare)
+    return (
+      <>
+        <div class="tip-header">申购变更 · 最近{history.length}次</div>
+        {history.length ? history.map((entry) => (
+          <div key={`${entry.date}-${entry.buy_status}-${entry.daily_limit}`} class="tip-row">
+            <span class="tip-date mono">{entry.date}</span>
+            <span class={`tip-badge ${historyBadgeClass(entry.buy_status)}`}>{historyLabel(row, entry)}</span>
+          </div>
+        )) : <div class="tip-empty">暂无申购历史记录</div>}
+      </>
+    )
   }
 
   function scaleText(value: number | null | undefined): string {
@@ -212,7 +208,7 @@ export function FundTable(props: {
                   {props.tab === 'offshore' && (
                     <>
                       <td class={`align-right mono ${movementClass(row.defaultShare.chg_since_inception)}`}>{metricDisplay(row, 'chg_since_inception')}</td>
-                      <td class="align-center"><div class="purchase-cell buy-cell" tabIndex={0} title={purchaseTitle(row)} onMouseEnter={(event) => showPurchaseTip(row, event)} onMouseLeave={hidePurchaseTipSoon} onFocus={(event) => showPurchaseTip(row, event)} onBlur={hidePurchaseTipSoon}><span class={`badge ${statusClass(row)}`}>{purchaseStatusLabel(row)}</span></div></td>
+                      <td class="align-center"><Tooltip className="buy-hist-tip" content={purchaseTipBody(row)}><div class="purchase-cell buy-cell" tabIndex={0}><span class={`badge ${statusClass(row)}`}>{purchaseStatusLabel(row)}</span></div></Tooltip></td>
                       <td class="align-center mono">{row.shares.length}</td>
                     </>
                   )}
@@ -256,17 +252,6 @@ export function FundTable(props: {
         ))}
       </div>
 
-      {purchaseTip && (
-        <div class="buy-hist-tip" style={purchaseTip.style} onMouseEnter={() => { if (tipTimer.current !== null) window.clearTimeout(tipTimer.current) }} onMouseLeave={hidePurchaseTipSoon}>
-          <div class="tip-header">申购变更 · 最近{recentBuyStatusHistory(purchaseTip.row.defaultShare).length}次</div>
-          {recentBuyStatusHistory(purchaseTip.row.defaultShare).length ? recentBuyStatusHistory(purchaseTip.row.defaultShare).map((entry) => (
-            <div key={`${entry.date}-${entry.buy_status}-${entry.daily_limit}`} class="tip-row">
-              <span class="tip-date mono">{entry.date}</span>
-              <span class={`tip-badge ${historyBadgeClass(entry.buy_status)}`}>{historyLabel(purchaseTip.row, entry)}</span>
-            </div>
-          )) : <div class="tip-empty">暂无申购历史记录</div>}
-        </div>
-      )}
     </>
   )
 }

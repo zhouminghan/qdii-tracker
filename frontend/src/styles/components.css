@@ -60,6 +60,16 @@ a svg {
   background: var(--color-surface-raised);
 }
 
+.restore-drop {
+  cursor: pointer;
+}
+
+.restore-drop.is-drag-active {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
 .icon-button {
   display: inline-grid;
   width: 34px;
@@ -101,6 +111,114 @@ a svg {
 .textarea:focus {
   border-color: var(--color-accent);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 14%, transparent);
+}
+
+.date-field-trigger {
+  cursor: pointer;
+  text-align: left;
+}
+
+.date-picker-popover {
+  z-index: 300;
+  padding: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-lg);
+  color: var(--color-text);
+}
+
+.date-picker-popover .rdp-root {
+  --rdp-accent-color: var(--color-accent);
+  --rdp-accent-background-color: var(--color-accent-soft);
+  --rdp-day_button-border-radius: 8px;
+  font-size: 0.8rem;
+}
+
+.cmd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12vh 16px 16px;
+  background: rgb(9 13 18 / 55%);
+  backdrop-filter: blur(4px);
+}
+
+.cmd-panel {
+  width: min(560px, 100%);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-lg);
+}
+
+[cmdk-input] {
+  width: 100%;
+  padding: 14px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  outline: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 0.9rem;
+}
+
+[cmdk-list] {
+  max-height: min(60vh, 420px);
+  overflow-y: auto;
+  padding: 8px;
+}
+
+[cmdk-group-heading] {
+  padding: 8px 10px 4px;
+  color: var(--color-text-tertiary);
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+[cmdk-item] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+[cmdk-item][data-selected='true'] {
+  background: var(--color-accent-soft);
+  color: var(--color-text);
+}
+
+[cmdk-empty] {
+  padding: 20px 12px;
+  text-align: center;
+  color: var(--color-text-tertiary);
+  font-size: 0.8rem;
+}
+
+.cmd-item-code,
+.cmd-item-hint {
+  flex-shrink: 0;
+}
+
+.cmd-item-hint {
+  font-size: 0.68rem;
+  color: var(--color-text-tertiary);
+}
+
+.cmd-item-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .panel {
@@ -350,47 +468,46 @@ a svg {
   gap: 7px;
 }
 
-.toast-region {
-  position: fixed;
-  right: max(16px, env(safe-area-inset-right));
-  bottom: max(18px, env(safe-area-inset-bottom));
-  z-index: 100;
-  display: grid;
-  gap: 7px;
-  width: min(360px, calc(100vw - 32px));
+[data-sonner-toaster][data-sonner-theme='dark'] {
+  --normal-bg: var(--color-surface);
+  --normal-bg-hover: var(--color-surface-raised);
+  --normal-border: var(--color-border-strong);
+  --normal-border-hover: var(--color-border-strong);
+  --normal-text: var(--color-text);
+  --success-bg: rgba(52, 211, 153, 0.14);
+  --success-border: rgba(52, 211, 153, 0.36);
+  --success-text: #34d399;
+  --info-bg: rgba(251, 191, 36, 0.12);
+  --info-border: rgba(251, 191, 36, 0.34);
+  --info-text: #fbbf24;
+  --warning-bg: rgba(251, 146, 60, 0.14);
+  --warning-border: rgba(251, 146, 60, 0.36);
+  --warning-text: #fb923c;
+  --error-bg: rgba(248, 113, 113, 0.14);
+  --error-border: rgba(248, 113, 113, 0.36);
+  --error-text: #f87171;
+  --border-radius: var(--radius-md);
 }
 
-.toast {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 11px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-md);
-  color: var(--color-text);
-  font-size: 0.78rem;
-}
-
-.toast-error {
-  border-color: color-mix(in srgb, var(--color-danger) 42%, var(--color-border));
-}
-
-.toast-success {
-  border-color: color-mix(in srgb, var(--color-negative) 42%, var(--color-border));
-}
-
-.toast-close {
-  display: grid;
-  width: 26px;
-  height: 26px;
-  place-items: center;
-  border: 0;
-  border-radius: var(--radius-sm);
-  background: transparent;
-  color: var(--color-text-tertiary);
+[data-sonner-toaster][data-sonner-theme='light'] {
+  --normal-bg: var(--color-surface);
+  --normal-bg-hover: var(--color-surface-raised);
+  --normal-border: var(--color-border);
+  --normal-border-hover: var(--color-border-strong);
+  --normal-text: var(--color-text);
+  --success-bg: #dcfce7;
+  --success-border: #86efac;
+  --success-text: #15803d;
+  --info-bg: #eef2ff;
+  --info-border: #c7d2fe;
+  --info-text: #4338ca;
+  --warning-bg: #ffedd5;
+  --warning-border: #fdba74;
+  --warning-text: #c2410c;
+  --error-bg: #fee2e2;
+  --error-border: #fecaca;
+  --error-text: #991b1b;
+  --border-radius: var(--radius-md);
 }
 
 .drawer-layer {
@@ -591,19 +708,6 @@ a svg {
   button,
   a {
     touch-action: manipulation;
-  }
-
-  .toast-region {
-    bottom: calc(72px + env(safe-area-inset-bottom));
-  }
-
-  .toast {
-    grid-template-columns: auto minmax(0, 1fr) 44px;
-  }
-
-  .toast-close {
-    width: 44px;
-    height: 44px;
   }
 
   .drawer-right {
