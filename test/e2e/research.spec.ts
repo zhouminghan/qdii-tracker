@@ -43,7 +43,15 @@ test.describe('local research workflow', () => {
   test('seeds dated market notes with external image links', async ({ page }) => {
     await page.goto('/#/research')
     await page.getByRole('tab', { name: /笔记/ }).click()
-    await expect(page.locator('.research-card')).toHaveCount(22)
+    await expect(page.locator('.research-card')).toHaveCount(30)
+    await expect(page.getByText('2026-12-23 · 场外纳指基金A类与C类长期成本')).toBeVisible()
+    await expect(page.getByText('2026-12-20 · 场内高溢价与机构申购费率差异')).toBeVisible()
+    await expect(page.getByText('2026-12-20 · 摩根多只QDII基金暂停申购与限额')).toBeVisible()
+    await expect(page.getByText('2026-11-08 · 纳指暴跌后的历史规律与关键信号')).toBeVisible()
+    await expect(page.getByText('2026-11-08 · A股场内美股8大金刚')).toBeVisible()
+    await expect(page.getByText('2026-12-17 · 众安银行汇款到内地支付宝实测')).toBeVisible()
+    await expect(page.getByText('2026-12-17 · 众安VISA卡内地消费方式对比')).toBeVisible()
+    await expect(page.getByText('2026-12-17 · 摩根纳指100限购1元')).toBeVisible()
     await expect(page.getByText('2026-12-17 · 南向通纳指100费率对比与换仓')).toBeVisible()
     await expect(page.getByText('2026-12-17 · 高股息收息策略的三个误区')).toBeVisible()
     await expect(page.getByText('2026-12-14 · 为什么更偏好投资范围明确的指数基金')).toBeVisible()
@@ -332,6 +340,103 @@ test.describe('local research workflow', () => {
     await expect(reader).toContainText('南方东英纳指100（A类）：全年经常性开支 2.13%')
     await expect(reader).toContainText('怎么做到“零踏空”切换')
     await expect(reader.locator('img')).toHaveCount(2)
+  })
+
+  test('seeds the Morgan Nasdaq one-yuan limit note', async ({ page }) => {
+    await page.goto('/#/research')
+    await page.getByRole('tab', { name: /笔记/ }).click()
+    const note = page.locator('.research-card').filter({ hasText: '摩根纳指100限购1元' })
+    await note.click()
+    const reader = page.getByRole('dialog')
+    await expect(reader).toContainText('单日限额：1元')
+    await expect(reader).toContainText('建议您先实现长寿自由。')
+    await expect(reader.locator('img')).toHaveCount(2)
+    await expect(reader.getByRole('link', { name: '摩根纳指100限购截图 2' })).toHaveAttribute(
+      'href',
+      'https://pbs.twimg.com/media/HZvbDKqaoAAapj_?format=jpg&name=large',
+    )
+  })
+
+  test('seeds the ZhongAn VISA card consumption note', async ({ page }) => {
+    await page.goto('/#/research')
+    await page.getByRole('tab', { name: /笔记/ }).click()
+    const note = page.locator('.research-card').filter({ hasText: '众安VISA卡内地消费方式对比' })
+    await note.click()
+    const reader = page.getByRole('dialog')
+    await expect(reader).toContainText('单笔超200元：再加支付宝3%服务费，合计4.95%')
+    await expect(reader).toContainText('每月首3,000港币免手续费')
+    await expect(reader).toContainText('微信会收取2.5%的手续费')
+    await expect(reader.locator('img')).toHaveCount(1)
+  })
+
+  test('seeds the ZhongAn Alipay remittance note', async ({ page }) => {
+    await page.goto('/#/research')
+    await page.getByRole('tab', { name: /笔记/ }).click()
+    const note = page.locator('.research-card').filter({ hasText: '众安银行汇款到内地支付宝实测' })
+    await note.click()
+    const reader = page.getByRole('dialog')
+    await expect(reader).toContainText('汇 2000 港币居然要扣 170 港币代理行费用')
+    await expect(reader).toContainText('走众安内置的 Wise 通道')
+    await expect(reader).toContainText('大概 2.5%~3%')
+    await expect(reader.locator('img')).toHaveCount(2)
+  })
+
+  test('seeds the A-share US ETF eight-picks note', async ({ page }) => {
+    await page.goto('/#/research')
+    await page.getByRole('tab', { name: /笔记/ }).click()
+    const note = page.locator('.research-card').filter({ hasText: 'A股场内美股8大金刚' })
+    await note.click()
+    const reader = page.getByRole('dialog')
+    await expect(reader).toContainText('国泰纳指100（513100）')
+    await expect(reader).toContainText('博时标普500（513500）')
+    await expect(reader).toContainText('鹏华道琼斯（513400）')
+    await expect(reader).toContainText('底仓拿住 513500')
+  })
+
+  test('seeds the Nasdaq crash playbook note', async ({ page }) => {
+    await page.goto('/#/research')
+    await page.getByRole('tab', { name: /笔记/ }).click()
+    const note = page.locator('.research-card').filter({ hasText: '纳指暴跌后的历史规律与关键信号' })
+    await note.click()
+    const reader = page.getByRole('dialog')
+    await expect(reader).toContainText('过去单日暴跌超6%，总共只出现29次')
+    await expect(reader).toContainText('站稳30883，才算行情走强；跌破26630，直接转弱走熊')
+    await expect(reader).toContainText('11 月下旬三种走势剧本')
+    await expect(reader.locator('img')).toHaveCount(1)
+  })
+
+  test('seeds the Morgan QDII purchase limits note', async ({ page }) => {
+    await page.goto('/#/research')
+    await page.getByRole('tab', { name: /笔记/ }).click()
+    const note = page.locator('.research-card').filter({ hasText: '摩根多只QDII基金暂停申购与限额' })
+    await note.click()
+    const reader = page.getByRole('dialog')
+    await expect(reader).toContainText('12 月 18 日起旗下多只 QDII 基金大面积“关闸”')
+    await expect(reader).toContainText('A 类代销渠道被砍到每天限额 1 元')
+    await expect(reader).toContainText('一天最多也只能买 100 块')
+    await expect(reader.locator('img')).toHaveCount(1)
+  })
+
+  test('seeds the premium institutional subscription fee note', async ({ page }) => {
+    await page.goto('/#/research')
+    await page.getByRole('tab', { name: /笔记/ }).click()
+    const note = page.locator('.research-card').filter({ hasText: '场内高溢价与机构申购费率差异' })
+    await note.click()
+    const reader = page.getByRole('dialog')
+    await expect(reader).toContainText('普通投资者标准费率是1.2%，特定机构仅需0.12%')
+    await expect(reader).toContainText('溢价 20% 以上卖给你')
+    await expect(reader.locator('img')).toHaveCount(1)
+  })
+
+  test('seeds the Nasdaq A vs C class note', async ({ page }) => {
+    await page.goto('/#/research')
+    await page.getByRole('tab', { name: /笔记/ }).click()
+    const note = page.locator('.research-card').filter({ hasText: '场外纳指基金A类与C类长期成本' })
+    await note.click()
+    const reader = page.getByRole('dialog')
+    await expect(reader).toContainText('A类最终约672万，C类约625万。')
+    await expect(reader).toContainText('差了将近47万元。')
+    await expect(reader.locator('img')).toHaveCount(1)
   })
 
   test('creates a note and keeps it after refresh', async ({ page }) => {

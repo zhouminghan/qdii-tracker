@@ -148,6 +148,8 @@ qdii-tracker/
 │   ├── src/
 │   └── index.html
 ├── notes/
+│   ├── 2026-11-08-a-share-us-etf-eight.md
+│   ├── 2026-11-08-nasdaq-crash-playbook.md
 │   ├── 2026-11-15-active-fund-risk.md
 │   ├── 2026-11-15-seven-vs-qqq.md
 │   ├── 2026-11-15-southbound.md
@@ -169,7 +171,13 @@ qdii-tracker/
 │   ├── 2026-12-12-modified-dca.md
 │   ├── 2026-12-14-active-fund-style-drift.md
 │   ├── 2026-12-17-high-dividend-reality.md
-│   └── 2026-12-17-southbound-nasdaq-fee-switch.md
+│   ├── 2026-12-17-morgan-nasdaq-limit-one-yuan.md
+│   ├── 2026-12-17-southbound-nasdaq-fee-switch.md
+│   ├── 2026-12-17-za-bank-alipay-remittance.md
+│   ├── 2026-12-17-zhongan-visa-card-consumption.md
+│   ├── 2026-12-20-morgan-qdii-purchase-limits.md
+│   ├── 2026-12-20-premium-institutional-subscription-fee.md
+│   └── 2026-12-23-nasdaq-a-vs-c-class.md
 ├── .gitignore
 ├── .nvmrc
 ├── AGENTS.md

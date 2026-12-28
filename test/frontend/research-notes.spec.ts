@@ -3,8 +3,8 @@ import { DEFAULT_RESEARCH_NOTES, parseResearchNoteFile } from '@/features/resear
 
 describe('Markdown research notes', () => {
   it('loads one note per Markdown file with unique ids', () => {
-    expect(DEFAULT_RESEARCH_NOTES).toHaveLength(22)
-    expect(new Set(DEFAULT_RESEARCH_NOTES.map((note) => note.id)).size).toBe(22)
+    expect(DEFAULT_RESEARCH_NOTES).toHaveLength(30)
+    expect(new Set(DEFAULT_RESEARCH_NOTES.map((note) => note.id)).size).toBe(30)
 
     const note = DEFAULT_RESEARCH_NOTES.find((item) => item.id === 'dca-us-broad-index-2026-11-21')
     expect(note?.tags).toEqual(['定投', '美股宽基', '长期持有', '市场波动'])
@@ -212,6 +212,91 @@ describe('Markdown research notes', () => {
     expect(note?.body).toContain('怎么做到“零踏空”切换')
     expect(note?.body).toContain('一定要认准 1,000 元起投的【A类累积份额（0.30%）】')
     expect(note?.body.match(/https:\/\/pbs\.twimg\.com\/media\//g)).toHaveLength(2)
+    expect(note?.body).not.toContain('x.com')
+  })
+
+  it('keeps the Morgan Nasdaq one-yuan limit note as a standalone Markdown file', () => {
+    const note = DEFAULT_RESEARCH_NOTES.find((item) => item.id === 'morgan-nasdaq-limit-one-yuan-2026-12-17')
+    expect(note?.fundCode).toBe('019172')
+    expect(note?.tags).toEqual(['纳指100', 'QDII', '限购', '摩根', '定投'])
+    expect(note?.body).toContain('摩根纳斯达克100指数（QDII）A（019172）')
+    expect(note?.body).toContain('每天定投1块钱，一年按250个交易日算，最多投入250元。')
+    expect(note?.body).toContain('建议您先实现长寿自由。')
+    expect(note?.body.match(/https:\/\/pbs\.twimg\.com\/media\//g)).toHaveLength(2)
+    expect(note?.body).not.toContain('x.com')
+  })
+
+  it('keeps the ZhongAn VISA card consumption note as a standalone Markdown file', () => {
+    const note = DEFAULT_RESEARCH_NOTES.find((item) => item.id === 'zhongan-visa-card-consumption-2026-12-17')
+    expect(note?.tags).toEqual(['众安银行', 'VISA', '微信香港钱包', 'AlipayHK', '货币转换费'])
+    expect(note?.body).toContain('## 1、绑定内地支付宝')
+    expect(note?.body).toContain('## 3、绑 AlipayHK')
+    expect(note?.body).toContain('每月首3,000港币免手续费，超出部分收2.5%')
+    expect(note?.body).toContain('未HKID实名年额度25,000港币')
+    expect(note?.body).toContain('微信会收取2.5%的手续费')
+    expect(note?.body).toContain('![众安VISA卡消费方式对比](https://pbs.twimg.com/media/HZs_Nu6aEAA9tgT?format=jpg&name=large)')
+    expect(note?.body).not.toContain('x.com')
+  })
+
+  it('keeps the ZhongAn Alipay remittance note as a standalone Markdown file', () => {
+    const note = DEFAULT_RESEARCH_NOTES.find((item) => item.id === 'za-bank-alipay-remittance-2026-12-17')
+    expect(note?.tags).toEqual(['众安银行', 'ZA Bank', 'Wise', '支付宝', '跨境汇款'])
+    expect(note?.body).toContain('汇 2000 港币居然要扣 170 港币代理行费用')
+    expect(note?.body).toContain('走众安内置的 Wise 通道，手续费直接降到 50 多港币')
+    expect(note?.body).toContain('右上角才会自动从「SWIFT 全球」变成「Wise 极速」')
+    expect(note?.body).toContain('大概 2.5%~3%')
+    expect(note?.body.match(/https:\/\/pbs\.twimg\.com\/media\//g)).toHaveLength(2)
+    expect(note?.body).not.toContain('x.com')
+  })
+
+  it('keeps the A-share US ETF eight-picks note as a standalone Markdown file', () => {
+    const note = DEFAULT_RESEARCH_NOTES.find((item) => item.id === 'a-share-us-etf-eight-2026-11-08')
+    expect(note?.tags).toEqual(['A股', '场内ETF', '纳指100', '标普500', '道琼斯', '溢价'])
+    expect(note?.body).toContain('国泰纳指100（513100）—— 中国版 QQQ（流动性之王）')
+    expect(note?.body).toContain('景顺纳指科技（159509）')
+    expect(note?.body).toContain('博时标普500（513500）')
+    expect(note?.body).toContain('鹏华道琼斯（513400）')
+    expect(note?.body).toContain('底仓拿住 513500，进攻在 159501 / 159696 / 159509 里挑溢价率最低的买')
+  })
+
+  it('keeps the Nasdaq crash playbook note as a standalone Markdown file', () => {
+    const note = DEFAULT_RESEARCH_NOTES.find((item) => item.id === 'nasdaq-crash-playbook-2026-11-08')
+    expect(note?.tags).toEqual(['纳指', 'VIX', '回调', '财报', '关键信号'])
+    expect(note?.body).toContain('过去单日暴跌超6%，总共只出现29次')
+    expect(note?.body).toContain('跌完20天之后，80%概率会反弹，60天后平均涨9个点')
+    expect(note?.body).toContain('站稳30883，才算行情走强；跌破26630，直接转弱走熊')
+    expect(note?.body).toContain('## 11 月下旬三种走势剧本')
+    expect(note?.body).toContain('![纳指暴跌与关键信号](https://pbs.twimg.com/media/HWjxZqaaAAAMXRA?format=jpg&name=large)')
+    expect(note?.body).not.toContain('x.com')
+  })
+
+  it('keeps the Morgan QDII purchase limits note as a standalone Markdown file', () => {
+    const note = DEFAULT_RESEARCH_NOTES.find((item) => item.id === 'morgan-qdii-purchase-limits-2026-12-20')
+    expect(note?.tags).toEqual(['QDII', '摩根', '标普500', '纳指100', '限购'])
+    expect(note?.body).toContain('12 月 18 日起旗下多只 QDII 基金大面积“关闸”')
+    expect(note?.body).toContain('A 类代销渠道被砍到每天限额 1 元')
+    expect(note?.body).toContain('一天最多也只能买 100 块')
+    expect(note?.body).toContain('![摩根QDII基金限购公告](https://pbs.twimg.com/media/HZ9QzlgagAEHcbA?format=jpg&name=large)')
+    expect(note?.body).not.toContain('x.com')
+  })
+
+  it('keeps the premium institutional subscription fee note as a standalone Markdown file', () => {
+    const note = DEFAULT_RESEARCH_NOTES.find((item) => item.id === 'premium-institutional-subscription-fee-2026-12-20')
+    expect(note?.tags).toEqual(['场内溢价', '机构', '申购费', '易方达', 'QDII'])
+    expect(note?.body).toContain('部分机构可以通过基金公司直销按净值申购，没有场内溢价。')
+    expect(note?.body).toContain('普通投资者标准费率是1.2%，特定机构仅需0.12%')
+    expect(note?.body).toContain('机构买了在里面溢价 20% 以上卖给你')
+    expect(note?.body).toContain('![易方达申购费率说明](https://pbs.twimg.com/media/HZ9urQTbUAAYAsN?format=jpg&name=large)')
+    expect(note?.body).not.toContain('x.com')
+  })
+
+  it('keeps the Nasdaq A vs C class note as a standalone Markdown file', () => {
+    const note = DEFAULT_RESEARCH_NOTES.find((item) => item.id === 'nasdaq-a-vs-c-class-2026-12-23')
+    expect(note?.tags).toEqual(['纳指', 'A类', 'C类', '销售服务费', '基金费率'])
+    expect(note?.body).toContain('A类申购费0.12%，C类每年额外收取0.4%的销售服务费')
+    expect(note?.body).toContain('A类最终约672万，C类约625万。')
+    expect(note?.body).toContain('差了将近47万元。')
+    expect(note?.body).toContain('![A类与C类长期成本对比](https://pbs.twimg.com/media/HaGSkXxagAEIiw3?format=jpg&name=large)')
     expect(note?.body).not.toContain('x.com')
   })
 
