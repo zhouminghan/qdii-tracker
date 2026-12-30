@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T06:27:01.419823+08:00",
+  "generated_at": "2026-12-31T07:52:35.959442+08:00",
   "schema_version": 1,
   "index": {
     "symbol": "^NDX",
@@ -7,7 +7,7 @@
     "currency": "USD"
   },
   "source": "Yahoo Finance",
-  "as_of": "2026-12-29",
+  "as_of": "2026-12-30",
   "drawdown_basis": "daily_close",
   "range": {
     "first_year": 1986,
@@ -416,8 +416,8 @@
     },
     {
       "year": 2026,
-      "close": 27755.77,
-      "return_pct": 9.92,
+      "close": 27555.18,
+      "return_pct": 9.13,
       "max_drawdown_pct": -19.84,
       "max_drawdown_basis": "daily_close",
       "peak_month": 10,
@@ -927,7 +927,7 @@
         3.23,
         -6.65,
         -4.65,
-        2.55
+        1.81
       ]
     ],
     "partial_year": 2026
