@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T04:56:17.288632+08:00",
+  "generated_at": "2027-01-01T06:09:41.240936+08:00",
   "schema_version": 1,
   "source": "local data files (offline close snapshot)",
   "market_indices": {
@@ -196,11 +196,11 @@
     "as_of": "2027-01-01",
     "items": {
       "usdcnh": {
-        "price": 6.669,
-        "change": 0.0074,
-        "change_pct": 0.11,
+        "price": 6.6691,
+        "change": 0.0002,
+        "change_pct": -0.01,
         "as_of": "2027-01-01",
-        "source_updated_at": "2027-01-01T05:05:55+08:00",
+        "source_updated_at": "2027-01-01T06:17:23+08:00",
         "source": "新浪财经 fx_susdcnh",
         "derived": false
       },
@@ -218,25 +218,25 @@
         "change": 0.53,
         "change_pct": 0.33,
         "as_of": "2027-01-01",
-        "source_updated_at": "2027-01-01T05:05:52+08:00",
+        "source_updated_at": "2027-01-01T05:59:59+08:00",
         "source": "新浪财经 fx_susdjpy",
         "derived": false
       },
       "fxCNYHKD": {
-        "price": 1.17609,
-        "change": -0.00079,
-        "change_pct": -0.07,
+        "price": 1.17634,
+        "change": 9e-05,
+        "change_pct": 0.01,
         "as_of": "2027-01-01",
-        "source_updated_at": "2027-01-01T05:05:39+08:00",
+        "source_updated_at": "2027-01-01T06:20:43+08:00",
         "source": "新浪财经 fx_scnyhkd",
         "derived": false
       },
       "fxUSDHKD": {
-        "price": 7.8426,
-        "change": 0.0013,
-        "change_pct": 0.02,
+        "price": 7.8431,
+        "change": 0.0006,
+        "change_pct": 0.01,
         "as_of": "2027-01-01",
-        "source_updated_at": "2027-01-01T05:05:39+08:00",
+        "source_updated_at": "2027-01-01T06:20:43+08:00",
         "source": "新浪财经 fx_susdhkd",
         "derived": false
       },
@@ -313,44 +313,44 @@
       "derived": false
     },
     "xau": {
-      "price": 3574.18,
-      "change": 47.78,
-      "change_pct": 1.355,
+      "price": 3577.03,
+      "change": 50.63,
+      "change_pct": 1.436,
       "as_of": "2027-01-01",
-      "source_updated_at": "2027-01-01T05:05:00+08:00",
+      "source_updated_at": "2027-01-01T05:57:00+08:00",
       "source": "新浪财经 hf_XAU",
       "derived": false
     },
     "usdcnh": {
-      "price": 6.669,
-      "change": 0.0074,
-      "change_pct": 0.11,
+      "price": 6.6691,
+      "change": 0.0002,
+      "change_pct": -0.01,
       "as_of": "2027-01-01",
-      "source_updated_at": "2027-01-01T05:05:55+08:00",
+      "source_updated_at": "2027-01-01T06:17:23+08:00",
       "source": "新浪财经 fx_susdcnh",
       "derived": false
     },
     "converted_cny_per_gram": {
-      "value": 766.351832,
+      "value": 766.97441,
       "as_of": "2027-01-01",
       "source": "derived:XAU*USDCNH",
       "derived": true
     },
     "premium_cny": {
-      "value": -0.821832,
+      "value": -1.44441,
       "as_of": "2026-12-31",
       "source": "computed:au9999-converted",
       "derived": true
     },
     "premium_pct": {
-      "value": -0.107239,
+      "value": -0.188326,
       "as_of": "2026-12-31",
       "source": "computed:(au9999-converted)/converted",
       "derived": true
     }
   },
   "brand_gold": {
-    "generated_at": "2027-01-01T05:06:00.646990+08:00",
+    "generated_at": "2027-01-01T06:20:50.535368+08:00",
     "as_of": "2027-01-01",
     "source": "证券之星",
     "brands": [
@@ -418,7 +418,7 @@
   },
   "macro": {
     "vix": {
-      "value": 17.91,
+      "value": 17.69,
       "as_of": "2026-12-31",
       "source": "market-temperature.json",
       "derived": false
@@ -468,7 +468,7 @@
     "as_of": "2026-12-31"
   },
   "temperature": {
-    "generated_at": "2027-01-01T05:05:46.073906+08:00",
+    "generated_at": "2027-01-01T06:20:35.633549+08:00",
     "schema_version": 1,
     "score": 43,
     "band": "yellow",
@@ -503,10 +503,10 @@
         "score": 75,
         "label": "情绪平稳",
         "raw": {
-          "value": 17.91,
+          "value": 17.69,
           "date": "2026-12-31"
         },
-        "note": "VIX 17.9，恐慌情绪温和。",
+        "note": "VIX 17.7，恐慌情绪温和。",
         "source": "Yahoo Finance",
         "stale": false
       },
@@ -534,17 +534,17 @@
       }
     },
     "positives": [
-      "VIX 17.9，恐慌情绪温和。"
+      "VIX 17.7，恐慌情绪温和。"
     ],
     "risks": [
       "纳指跌破 200 日线，趋势转弱。",
       "10 年期美债收益率 5.06%，压制高估值资产。"
     ],
     "disclaimer": "本评分仅为基于公开数据的量化情绪参考，不构成投资建议。权重与阈值可调，历史表现不代表未来。",
-    "as_of": "2027-01-01T05:05:46.073906+08:00"
+    "as_of": "2027-01-01T06:20:35.633549+08:00"
   },
   "etf_premium": {
-    "generated_at": "2027-01-01T04:56:17.288632+08:00",
+    "generated_at": "2027-01-01T06:09:41.240936+08:00",
     "as_of": "2026-12-31",
     "count": 21,
     "items": {
@@ -824,7 +824,7 @@
     }
   },
   "offshore_live_nav": {
-    "generated_at": "2027-01-01T04:56:17.288632+08:00",
+    "generated_at": "2027-01-01T06:09:41.240936+08:00",
     "as_of": "2026-12-31",
     "count": 71,
     "items": {

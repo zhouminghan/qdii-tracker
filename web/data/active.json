@@ -4368,8 +4368,8 @@
           "sale_service_fee": 0.4,
           "sell_status": "暂停赎回",
           "buy_min": 0.0,
-          "error": "'data'",
-          "chg_1w": -6.17
+          "chg_1w": -6.17,
+          "error": "'data'"
         }
       ],
       "default_share_code": "016701",

@@ -5697,9 +5697,9 @@
           "sale_service_fee": 0.4,
           "sell_status": "开放赎回",
           "buy_min": 0.01,
+          "chg_1w": 0.11,
           "free_hold_days": 180,
-          "error": "'data'",
-          "chg_1w": 0.11
+          "error": "'data'"
         }
       ],
       "default_share_code": "378546",
