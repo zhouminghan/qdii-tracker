@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T07:52:35.959442+08:00",
+  "generated_at": "2027-01-01T05:05:59.175977+08:00",
   "schema_version": 1,
   "index": {
     "symbol": "^NDX",
@@ -7,7 +7,7 @@
     "currency": "USD"
   },
   "source": "Yahoo Finance",
-  "as_of": "2026-12-30",
+  "as_of": "2026-12-31",
   "drawdown_basis": "daily_close",
   "range": {
     "first_year": 1986,
@@ -416,13 +416,13 @@
     },
     {
       "year": 2026,
-      "close": 27555.18,
-      "return_pct": 9.13,
+      "close": 27264.36,
+      "return_pct": 7.98,
       "max_drawdown_pct": -19.84,
       "max_drawdown_basis": "daily_close",
       "peak_month": 10,
       "trough_month": 11,
-      "is_ytd": true
+      "is_ytd": false
     }
   ],
   "drawdown_histogram": [
@@ -468,7 +468,7 @@
     },
     {
       "month": 11,
-      "count": 4
+      "count": 5
     },
     {
       "month": 12,
@@ -927,10 +927,10 @@
         3.23,
         -6.65,
         -4.65,
-        1.81
+        0.74
       ]
     ],
-    "partial_year": 2026
+    "partial_year": null
   },
   "ranking": {
     "5y": [
@@ -989,16 +989,16 @@
         "n": 5
       },
       {
-        "month": 9,
-        "avg_pct": -0.91,
+        "month": 12,
+        "avg_pct": -0.63,
         "positive_ratio": 60.0,
         "n": 5
       },
       {
-        "month": 12,
-        "avg_pct": -0.97,
-        "positive_ratio": 50.0,
-        "n": 4
+        "month": 9,
+        "avg_pct": -0.91,
+        "positive_ratio": 60.0,
+        "n": 5
       },
       {
         "month": 2,
@@ -1057,16 +1057,16 @@
         "n": 10
       },
       {
+        "month": 12,
+        "avg_pct": -0.15,
+        "positive_ratio": 70.0,
+        "n": 10
+      },
+      {
         "month": 3,
         "avg_pct": -0.2,
         "positive_ratio": 60.0,
         "n": 10
-      },
-      {
-        "month": 12,
-        "avg_pct": -0.24,
-        "positive_ratio": 66.7,
-        "n": 9
       },
       {
         "month": 2,
@@ -1138,9 +1138,9 @@
       },
       {
         "month": 12,
-        "avg_pct": 0.45,
-        "positive_ratio": 57.9,
-        "n": 19
+        "avg_pct": 0.47,
+        "positive_ratio": 60.0,
+        "n": 20
       },
       {
         "month": 2,
@@ -1212,9 +1212,9 @@
       },
       {
         "month": 12,
-        "avg_pct": -0.07,
-        "positive_ratio": 52.0,
-        "n": 25
+        "avg_pct": -0.04,
+        "positive_ratio": 53.8,
+        "n": 26
       },
       {
         "month": 9,
