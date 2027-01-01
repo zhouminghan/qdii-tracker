@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T05:16:59.502226+08:00",
+  "generated_at": "2027-01-02T06:32:25.783866+08:00",
   "schema_version": 1,
   "source": "local data files (offline close snapshot)",
   "market_indices": {
@@ -196,11 +196,11 @@
     "as_of": "2027-01-02",
     "items": {
       "usdcnh": {
-        "price": 6.6675,
-        "change": -0.0014,
-        "change_pct": -0.02,
-        "as_of": "2027-01-01",
-        "source_updated_at": "2027-01-01T20:17:42+08:00",
+        "price": 6.6681,
+        "change": -0.0008,
+        "change_pct": -0.01,
+        "as_of": "2027-01-02",
+        "source_updated_at": "2027-01-02T06:00:00+08:00",
         "source": "新浪财经 fx_susdcnh",
         "derived": false
       },
@@ -224,10 +224,10 @@
       },
       "fxCNYHKD": {
         "price": 1.17634,
-        "change": 9e-05,
-        "change_pct": 0.01,
+        "change": 0.0,
+        "change_pct": 0.0,
         "as_of": "2027-01-02",
-        "source_updated_at": "2027-01-02T05:27:54+08:00",
+        "source_updated_at": "2027-01-02T06:44:10+08:00",
         "source": "新浪财经 fx_scnyhkd",
         "derived": false
       },
@@ -236,7 +236,7 @@
         "change": 0.0006,
         "change_pct": 0.01,
         "as_of": "2027-01-02",
-        "source_updated_at": "2027-01-02T05:27:54+08:00",
+        "source_updated_at": "2027-01-02T06:44:10+08:00",
         "source": "新浪财经 fx_susdhkd",
         "derived": false
       },
@@ -293,7 +293,7 @@
     }
   },
   "gold": {
-    "as_of": "2027-01-01",
+    "as_of": "2027-01-02",
     "au9999": {
       "price": 765.53,
       "change": 2.769958,
@@ -322,35 +322,35 @@
       "derived": false
     },
     "usdcnh": {
-      "price": 6.6675,
-      "change": -0.0014,
-      "change_pct": -0.02,
-      "as_of": "2027-01-01",
-      "source_updated_at": "2027-01-01T20:17:42+08:00",
+      "price": 6.6681,
+      "change": -0.0008,
+      "change_pct": -0.01,
+      "as_of": "2027-01-02",
+      "source_updated_at": "2027-01-02T06:00:00+08:00",
       "source": "新浪财经 fx_susdcnh",
       "derived": false
     },
     "converted_cny_per_gram": {
-      "value": 766.790403,
+      "value": 766.859406,
       "as_of": "2027-01-01",
       "source": "derived:XAU*USDCNH",
       "derived": true
     },
     "premium_cny": {
-      "value": -1.260403,
+      "value": -1.329406,
       "as_of": "2026-12-31",
       "source": "computed:au9999-converted",
       "derived": true
     },
     "premium_pct": {
-      "value": -0.164374,
+      "value": -0.173357,
       "as_of": "2026-12-31",
       "source": "computed:(au9999-converted)/converted",
       "derived": true
     }
   },
   "brand_gold": {
-    "generated_at": "2027-01-02T05:28:11.257926+08:00",
+    "generated_at": "2027-01-02T06:44:23.705309+08:00",
     "as_of": "2027-01-02",
     "source": "证券之星",
     "brands": [
@@ -468,7 +468,7 @@
     "as_of": "2026-12-31"
   },
   "temperature": {
-    "generated_at": "2027-01-02T05:27:56.772042+08:00",
+    "generated_at": "2027-01-02T06:44:08.040315+08:00",
     "schema_version": 1,
     "score": 43,
     "band": "yellow",
@@ -541,10 +541,10 @@
       "10 年期美债收益率 5.06%，压制高估值资产。"
     ],
     "disclaimer": "本评分仅为基于公开数据的量化情绪参考，不构成投资建议。权重与阈值可调，历史表现不代表未来。",
-    "as_of": "2027-01-02T05:27:56.772042+08:00"
+    "as_of": "2027-01-02T06:44:08.040315+08:00"
   },
   "etf_premium": {
-    "generated_at": "2027-01-02T05:16:59.502226+08:00",
+    "generated_at": "2027-01-02T06:32:25.783866+08:00",
     "as_of": "2026-12-31",
     "count": 21,
     "items": {
@@ -824,7 +824,7 @@
     }
   },
   "offshore_live_nav": {
-    "generated_at": "2027-01-02T05:16:59.502226+08:00",
+    "generated_at": "2027-01-02T06:32:25.783866+08:00",
     "as_of": "2026-12-31",
     "count": 71,
     "items": {
