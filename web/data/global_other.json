@@ -1,7 +1,7 @@
 {
   "category": "global_other",
   "label": "板块5 · 全球/其他 QDII（场外）",
-  "series_count": 21,
+  "series_count": 22,
   "series": [
     {
       "series_id": "华夏__全球股票__global_other",
@@ -19,7 +19,7 @@
           "currency": "人民币",
           "fund_type": "QDII-普通股票",
           "nav": 1.191,
-          "nav_cum": 1.1894,
+          "nav_cum": 1.191,
           "nav_date": "2026-12-30",
           "daily_change": -0.43,
           "chg_1m": 1.23,
@@ -197,16 +197,8 @@
           ],
           "buy_rules": [
             {
-              "condition": "0.0万<买入金额<20万",
-              "rate": 1.6
-            },
-            {
-              "condition": "20万<=买入金额",
-              "rate": 1.3
-            },
-            {
-              "condition": "100万<=买入金额",
-              "rate": 0.9
+              "condition": "0.0万<买入金额<100万",
+              "rate": 0.8
             }
           ],
           "sell_rules": [
@@ -215,8 +207,16 @@
               "rate": 1.5
             },
             {
-              "condition": "7天<=持有期限",
+              "condition": "7天<=持有期限<30天",
+              "rate": 1.0
+            },
+            {
+              "condition": "30天<=持有期限<180天",
               "rate": 0.5
+            },
+            {
+              "condition": "180天<=持有期限",
+              "rate": 0.0
             }
           ],
           "mgmt_fee": 1.2,
@@ -227,6 +227,7 @@
           "sell_status": "开放赎回",
           "buy_min": 1.0,
           "chg_1w": 5.84,
+          "free_hold_days": 180,
           "error": "'data'"
         },
         {
@@ -291,16 +292,8 @@
           ],
           "buy_rules": [
             {
-              "condition": "0.0万<买入金额<20万",
-              "rate": 1.6
-            },
-            {
-              "condition": "20万<=买入金额",
-              "rate": 1.3
-            },
-            {
-              "condition": "100万<=买入金额",
-              "rate": 0.9
+              "condition": "0.0万<买入金额<100万",
+              "rate": 0.8
             }
           ],
           "sell_rules": [
@@ -309,8 +302,16 @@
               "rate": 1.5
             },
             {
-              "condition": "7天<=持有期限",
+              "condition": "7天<=持有期限<30天",
+              "rate": 1.0
+            },
+            {
+              "condition": "30天<=持有期限<180天",
               "rate": 0.5
+            },
+            {
+              "condition": "180天<=持有期限",
+              "rate": 0.0
             }
           ],
           "mgmt_fee": 1.2,
@@ -321,6 +322,7 @@
           "sell_status": "开放赎回",
           "buy_min": 1.0,
           "chg_1w": 5.84,
+          "free_hold_days": 180,
           "error": "'data'"
         }
       ],
@@ -646,7 +648,7 @@
           "currency": "人民币",
           "fund_type": "QDII-普通股票",
           "nav": 1.371,
-          "nav_cum": 1.4758,
+          "nav_cum": 1.371,
           "nav_date": "2026-12-30",
           "daily_change": 0.12,
           "chg_1m": -6.04,
@@ -748,7 +750,7 @@
           "currency": "人民币",
           "fund_type": "QDII-普通股票",
           "nav": 1.3459,
-          "nav_cum": 1.4491,
+          "nav_cum": 1.3459,
           "nav_date": "2026-12-30",
           "daily_change": 0.12,
           "chg_1m": -6.07,
@@ -932,7 +934,7 @@
           "currency": "人民币",
           "fund_type": "QDII-普通股票",
           "nav": 1.4174,
-          "nav_cum": 1.4787,
+          "nav_cum": 1.4458,
           "nav_date": "2026-12-30",
           "daily_change": -0.36,
           "chg_1m": -3.16,
@@ -1072,7 +1074,7 @@
           "currency": "人民币",
           "fund_type": "QDII-普通股票",
           "nav": 1.4126,
-          "nav_cum": 1.4457,
+          "nav_cum": 1.4126,
           "nav_date": "2026-12-30",
           "daily_change": -0.36,
           "chg_1m": -3.18,
@@ -1163,7 +1165,7 @@
           "currency": "人民币",
           "fund_type": "QDII-普通股票",
           "nav": 2.9599,
-          "nav_cum": 3.3702,
+          "nav_cum": 2.9599,
           "nav_date": "2026-12-30",
           "daily_change": -0.59,
           "chg_1m": 1.55,
@@ -1278,7 +1280,7 @@
           "currency": "人民币",
           "fund_type": "QDII-普通股票",
           "nav": 2.8928,
-          "nav_cum": 3.296,
+          "nav_cum": 2.8928,
           "nav_date": "2026-12-30",
           "daily_change": -0.59,
           "chg_1m": 1.51,
@@ -1371,7 +1373,7 @@
           "name": "浦银全球智能科技(QDII)T",
           "share_class": "T",
           "currency": "人民币",
-          "fund_type": "",
+          "fund_type": "QDII-普通股票",
           "scale": null,
           "scale_raw": "",
           "established": "2026-11-30",
@@ -1603,7 +1605,7 @@
           "currency": "人民币",
           "fund_type": "QDII-FOF",
           "nav": 1.0527,
-          "nav_cum": 1.0512,
+          "nav_cum": 1.0527,
           "nav_date": "2026-12-30",
           "daily_change": 0.05,
           "chg_1m": 0.1,
@@ -1725,7 +1727,7 @@
           "currency": "人民币",
           "fund_type": "QDII-FOF",
           "nav": 1.0403,
-          "nav_cum": 1.0392,
+          "nav_cum": 1.0403,
           "nav_date": "2026-12-30",
           "daily_change": 0.05,
           "chg_1m": 0.06,
@@ -2022,7 +2024,7 @@
           "currency": "人民币",
           "fund_type": "QDII-混合债",
           "nav": 1.0054,
-          "nav_cum": 1.0235,
+          "nav_cum": 1.0054,
           "nav_date": "2026-12-30",
           "daily_change": -0.71,
           "chg_1m": -1.67,
@@ -2142,7 +2144,7 @@
           "currency": "人民币",
           "fund_type": "QDII-混合债",
           "nav": 0.9925,
-          "nav_cum": 1.0108,
+          "nav_cum": 0.9925,
           "nav_date": "2026-12-30",
           "daily_change": -0.72,
           "chg_1m": -1.72,
@@ -2244,7 +2246,7 @@
           "name": "广发全球稳健配置混合(QDII)人民币T",
           "share_class": "T",
           "currency": "人民币",
-          "fund_type": "",
+          "fund_type": "QDII-混合债",
           "nav": 1.0055,
           "nav_date": "2026-12-30",
           "daily_change": -0.71,
@@ -2275,7 +2277,24 @@
               "rate": 0.0
             }
           ],
-          "sell_rules": [],
+          "sell_rules": [
+            {
+              "condition": "0.0天<持有期限<7天",
+              "rate": 1.5
+            },
+            {
+              "condition": "7天<=持有期限<30天",
+              "rate": 1.0
+            },
+            {
+              "condition": "30天<=持有期限<180天",
+              "rate": 0.5
+            },
+            {
+              "condition": "180天<=持有期限",
+              "rate": 0.0
+            }
+          ],
           "mgmt_fee": 0.72,
           "custody_fee": 0.2,
           "fee": "",
@@ -2284,6 +2303,7 @@
           "sell_status": "暂停赎回",
           "buy_min": 0.0,
           "chg_1w": 0.04,
+          "free_hold_days": 180,
           "error": "'data'"
         },
         {
@@ -2337,16 +2357,8 @@
           ],
           "buy_rules": [
             {
-              "condition": "0.0万<买入金额<10万",
-              "rate": 1.5
-            },
-            {
-              "condition": "10万<=买入金额",
-              "rate": 1.2
-            },
-            {
-              "condition": "40万<=买入金额",
-              "rate": 0.8
+              "condition": "0.0万<买入金额<100万",
+              "rate": 0.5
             }
           ],
           "sell_rules": [
@@ -2356,7 +2368,7 @@
             },
             {
               "condition": "7天<=持有期限<30天",
-              "rate": 0.75
+              "rate": 1.0
             },
             {
               "condition": "30天<=持有期限<180天",
@@ -2440,10 +2452,14 @@
             },
             {
               "condition": "7天<=持有期限<30天",
+              "rate": 1.0
+            },
+            {
+              "condition": "30天<=持有期限<180天",
               "rate": 0.5
             },
             {
-              "condition": "30天<=持有期限",
+              "condition": "180天<=持有期限",
               "rate": 0.0
             }
           ],
@@ -2455,7 +2471,7 @@
           "sell_status": "开放赎回",
           "buy_min": 1.0,
           "chg_1w": 0.07,
-          "free_hold_days": 30,
+          "free_hold_days": 180,
           "error": "'data'"
         }
       ],
@@ -2485,7 +2501,7 @@
           "currency": "人民币",
           "fund_type": "QDII-混合平衡",
           "nav": 1.7891,
-          "nav_cum": 1.7981,
+          "nav_cum": 1.7891,
           "nav_date": "2026-12-30",
           "daily_change": -0.17,
           "chg_1m": -0.09,
@@ -2605,7 +2621,7 @@
           "currency": "人民币",
           "fund_type": "QDII-混合平衡",
           "nav": 1.7837,
-          "nav_cum": 1.793,
+          "nav_cum": 1.7837,
           "nav_date": "2026-12-30",
           "daily_change": -0.17,
           "chg_1m": -0.11,
@@ -2918,7 +2934,7 @@
           "currency": "人民币",
           "fund_type": "QDII-混合偏股",
           "nav": 1.2148,
-          "nav_cum": 1.4127,
+          "nav_cum": 1.2148,
           "nav_date": "2026-12-30",
           "daily_change": -0.78,
           "chg_1m": -1.55,
@@ -3024,7 +3040,7 @@
           "currency": "人民币",
           "fund_type": "QDII-混合偏股",
           "nav": 1.1865,
-          "nav_cum": 1.3815,
+          "nav_cum": 1.1865,
           "nav_date": "2026-12-30",
           "daily_change": -0.78,
           "chg_1m": -1.58,
@@ -3108,6 +3124,34 @@
           "max_sell_rate": 1.5
         },
         {
+          "code": "032718",
+          "name": "广发全球科技三个月定开混合(QDII)人民币T",
+          "share_class": "T",
+          "currency": "人民币",
+          "fund_type": "",
+          "scale": null,
+          "scale_raw": "",
+          "established": "2027-01-01",
+          "manager": "冯剑峰",
+          "buy_status": "",
+          "daily_limit": 0.0,
+          "buy_rules": [
+            {
+              "condition": "---",
+              "rate": 0.0
+            }
+          ],
+          "sell_rules": [],
+          "mgmt_fee": 0.72,
+          "custody_fee": 0.2,
+          "fee": "",
+          "first_buy_rate": 0.0,
+          "sale_service_fee": 0.4,
+          "sell_status": "",
+          "buy_min": 0.0,
+          "error": "'data'"
+        },
+        {
           "code": "011421",
           "name": "广发全球科技三个月定开混合(QDII)美元A",
           "share_class": "A",
@@ -3144,15 +3188,7 @@
           ],
           "buy_rules": [
             {
-              "condition": "0.0万<买入金额<10万",
-              "rate": 1.5
-            },
-            {
-              "condition": "10万<=买入金额",
-              "rate": 1.2
-            },
-            {
-              "condition": "40万<=买入金额",
+              "condition": "0.0万<买入金额<100万",
               "rate": 0.8
             }
           ],
@@ -3163,7 +3199,7 @@
             },
             {
               "condition": "7天<=持有期限<30天",
-              "rate": 0.75
+              "rate": 1.0
             },
             {
               "condition": "30天<=持有期限<180天",
@@ -3233,10 +3269,14 @@
             },
             {
               "condition": "7天<=持有期限<30天",
+              "rate": 1.0
+            },
+            {
+              "condition": "30天<=持有期限<180天",
               "rate": 0.5
             },
             {
-              "condition": "30天<=持有期限",
+              "condition": "180天<=持有期限",
               "rate": 0.0
             }
           ],
@@ -3248,7 +3288,7 @@
           "sell_status": "开放赎回",
           "buy_min": 1.0,
           "chg_1w": 2.28,
-          "free_hold_days": 30,
+          "free_hold_days": 180,
           "error": "'data'"
         }
       ],
@@ -3271,7 +3311,7 @@
           "currency": "人民币",
           "fund_type": "QDII-FOF",
           "nav": 1.0254,
-          "nav_cum": 1.0317,
+          "nav_cum": 1.0254,
           "nav_date": "2026-12-30",
           "daily_change": -0.59,
           "chg_1m": 0.16,
@@ -3403,7 +3443,7 @@
           "name": "中银全球策略(QDII-FOF)T",
           "share_class": "FOF",
           "currency": "人民币",
-          "fund_type": "",
+          "fund_type": "QDII-FOF",
           "nav": 1.0388,
           "nav_date": "2026-12-30",
           "daily_change": -0.59,
@@ -3412,7 +3452,7 @@
           "scale": null,
           "scale_raw": "",
           "established": "2026-12-11",
-          "manager": "每份累计0.00元（0次）",
+          "manager": "夏宜冰",
           "buy_status": "限大额",
           "daily_limit": 0.0,
           "buy_status_history": [
@@ -3438,7 +3478,24 @@
               "rate": 0.0
             }
           ],
-          "sell_rules": [],
+          "sell_rules": [
+            {
+              "condition": "0.0天<持有期限<7天",
+              "rate": 1.5
+            },
+            {
+              "condition": "7天<=持有期限<30天",
+              "rate": 1.0
+            },
+            {
+              "condition": "30天<=持有期限<180天",
+              "rate": 0.5
+            },
+            {
+              "condition": "180天<=持有期限",
+              "rate": 0.0
+            }
+          ],
           "mgmt_fee": 0.72,
           "custody_fee": 0.4,
           "fee": "",
@@ -3447,6 +3504,7 @@
           "sell_status": "开放赎回",
           "buy_min": 0.0,
           "chg_1w": 2.66,
+          "free_hold_days": 180,
           "error": "'data'"
         },
         {
@@ -3456,7 +3514,7 @@
           "currency": "人民币",
           "fund_type": "QDII-FOF",
           "nav": 1.0388,
-          "nav_cum": 1.0449,
+          "nav_cum": 1.0388,
           "nav_date": "2026-12-30",
           "daily_change": -0.59,
           "chg_1m": 0.18,
@@ -3605,22 +3663,61 @@
       "series_scale": 4.25
     },
     {
-      "series_id": "嘉实__全球互联网股票__global_other",
-      "company": "嘉实",
-      "company_display": "嘉实",
-      "series_name": "全球互联网股票",
-      "display_name": "嘉实全球互联网股票",
-      "category": "global_other",
-      "etf_target": null,
       "shares": [
         {
+          "code": "032897",
+          "name": "嘉实全球互联网-人民币T",
+          "share_class": "T",
+          "currency": "人民币",
+          "fund_type": "QDII-普通股票",
+          "scale": null,
+          "scale_raw": "",
+          "established": "2027-01-01",
+          "manager": "王鑫晨",
+          "buy_status": "",
+          "daily_limit": 0.0,
+          "buy_rules": [
+            {
+              "condition": "---",
+              "rate": 0.0
+            }
+          ],
+          "sell_rules": [
+            {
+              "condition": "0.0天<持有期限<7天",
+              "rate": 1.5
+            },
+            {
+              "condition": "7天<=持有期限<30天",
+              "rate": 1.0
+            },
+            {
+              "condition": "30天<=持有期限<180天",
+              "rate": 0.5
+            },
+            {
+              "condition": "180天<=持有期限",
+              "rate": 0.0
+            }
+          ],
+          "mgmt_fee": 0.72,
+          "custody_fee": 0.2,
+          "fee": "",
+          "first_buy_rate": 0.0,
+          "sale_service_fee": 0.4,
+          "sell_status": "",
+          "buy_min": 0.01,
+          "free_hold_days": 180,
+          "error": "'data'"
+        },
+        {
           "code": "000988",
-          "name": "嘉实全球互联网股票人民币",
+          "name": "嘉实全球互联网-人民币",
           "share_class": "默认",
           "currency": "人民币",
           "fund_type": "QDII-普通股票",
           "nav": 2.001,
-          "nav_cum": 1.985,
+          "nav_cum": 2.001,
           "nav_date": "2026-12-30",
           "daily_change": 0.0,
           "chg_1m": 0.3,
@@ -3750,7 +3847,7 @@
         },
         {
           "code": "000989",
-          "name": "嘉实全球互联网股票美元现汇",
+          "name": "嘉实全球互联网-美元现汇",
           "share_class": "默认",
           "currency": "美元",
           "fund_type": "QDII-普通股票",
@@ -3806,18 +3903,14 @@
             },
             {
               "condition": "7天<=持有期限<30天",
-              "rate": 0.75
+              "rate": 1.0
             },
             {
-              "condition": "30天<=持有期限<1.0年",
+              "condition": "30天<=持有期限<180天",
               "rate": 0.5
             },
             {
-              "condition": "1.0年<=持有期限<2.0年",
-              "rate": 0.3
-            },
-            {
-              "condition": "2.0年<=持有期限",
+              "condition": "180天<=持有期限",
               "rate": 0.0
             }
           ],
@@ -3829,12 +3922,12 @@
           "sell_status": "开放赎回",
           "buy_min": 10.0,
           "chg_1w": -0.8,
-          "free_hold_days": 730,
+          "free_hold_days": 180,
           "error": "'declare_rate_table'"
         },
         {
           "code": "000990",
-          "name": "嘉实全球互联网股票美元现钞",
+          "name": "嘉实全球互联网-美元现钞",
           "share_class": "默认",
           "currency": "美元",
           "fund_type": "QDII-普通股票",
@@ -3890,18 +3983,14 @@
             },
             {
               "condition": "7天<=持有期限<30天",
-              "rate": 0.75
+              "rate": 1.0
             },
             {
-              "condition": "30天<=持有期限<1.0年",
+              "condition": "30天<=持有期限<180天",
               "rate": 0.5
             },
             {
-              "condition": "1.0年<=持有期限<2.0年",
-              "rate": 0.3
-            },
-            {
-              "condition": "2.0年<=持有期限",
+              "condition": "180天<=持有期限",
               "rate": 0.0
             }
           ],
@@ -3913,11 +4002,18 @@
           "sell_status": "暂停赎回",
           "buy_min": 1.0,
           "chg_1w": -0.8,
-          "free_hold_days": 730,
+          "free_hold_days": 180,
           "error": "'declare_rate_table'"
         }
       ],
-      "default_share_code": "000988",
+      "etf_target": null,
+      "company": "嘉实",
+      "series_name": "全球互联网-",
+      "series_id": "嘉实__全球互联网___global_other",
+      "company_display": "嘉实",
+      "display_name": "嘉实全球互联网-",
+      "category": "global_other",
+      "default_share_code": "032897",
       "series_scale": 4.1
     },
     {
@@ -3936,7 +4032,7 @@
           "currency": "人民币",
           "fund_type": "QDII-普通股票",
           "nav": 0.9114,
-          "nav_cum": 1.0607,
+          "nav_cum": 1.0524,
           "nav_date": "2026-12-30",
           "daily_change": -0.45,
           "chg_1m": -0.42,
@@ -4042,7 +4138,7 @@
           "name": "南方全球精选配置股票(QDII-FOF)T(人民币)",
           "share_class": "FOF",
           "currency": "人民币",
-          "fund_type": "",
+          "fund_type": "QDII-普通股票",
           "nav": 0.9196,
           "nav_date": "2026-12-30",
           "daily_change": -0.45,
@@ -4113,7 +4209,7 @@
           "currency": "人民币",
           "fund_type": "QDII-普通股票",
           "nav": 0.9194,
-          "nav_cum": 1.0684,
+          "nav_cum": 1.0604,
           "nav_date": "2026-12-30",
           "daily_change": -0.44,
           "chg_1m": -0.37,
@@ -4326,7 +4422,7 @@
           "currency": "人民币",
           "fund_type": "QDII-普通股票",
           "nav": 1.6328,
-          "nav_cum": 1.9319,
+          "nav_cum": 1.6328,
           "nav_date": "2026-12-30",
           "daily_change": -1.3,
           "chg_1m": -4.44,
@@ -4340,7 +4436,7 @@
           "scale": 3.68,
           "scale_raw": "3.68亿",
           "established": "2023-03-24",
-          "manager": "刘扬 赖鹏",
+          "manager": "赖鹏 张荣",
           "fund_company": "创金合信基金管理有限公司",
           "fund_type_xq": "QDII-股票",
           "full_name": "创金合信全球芯片产业股票型发起式证券投资基金(QDII)",
@@ -4571,7 +4667,7 @@
           "currency": "人民币",
           "fund_type": "QDII-普通股票",
           "nav": 1.6039,
-          "nav_cum": 1.7354,
+          "nav_cum": 1.6039,
           "nav_date": "2026-12-30",
           "daily_change": -1.3,
           "chg_1m": -4.48,
@@ -4585,7 +4681,7 @@
           "scale": 14.09,
           "scale_raw": "14.09亿",
           "established": "2023-03-24",
-          "manager": "刘扬 赖鹏",
+          "manager": "赖鹏 张荣",
           "fund_company": "创金合信基金管理有限公司",
           "fund_type_xq": "QDII-股票",
           "full_name": "创金合信全球芯片产业股票型发起式证券投资基金(QDII)",
@@ -4794,7 +4890,7 @@
           "name": "创金合信全球芯片产业股票发起(QDII)T",
           "share_class": "T",
           "currency": "人民币",
-          "fund_type": "",
+          "fund_type": "QDII-普通股票",
           "nav": 1.6328,
           "nav_date": "2026-12-30",
           "daily_change": -1.3,
@@ -4804,7 +4900,7 @@
           "scale": null,
           "scale_raw": "",
           "established": "2026-11-30",
-          "manager": "刘扬",
+          "manager": "赖鹏",
           "buy_status": "限大额",
           "daily_limit": 500000.0,
           "buy_status_history": [
@@ -4906,7 +5002,7 @@
           "currency": "人民币",
           "fund_type": "QDII-混合灵活",
           "nav": 1.1855,
-          "nav_cum": 1.2027,
+          "nav_cum": 1.1855,
           "nav_date": "2026-12-30",
           "daily_change": -0.31,
           "chg_1m": -1.56,
@@ -5023,7 +5119,7 @@
           "currency": "人民币",
           "fund_type": "QDII-混合灵活",
           "nav": 1.1761,
-          "nav_cum": 1.1937,
+          "nav_cum": 1.1761,
           "nav_date": "2026-12-30",
           "daily_change": -0.31,
           "chg_1m": -1.61,
@@ -5189,12 +5285,8 @@
           ],
           "buy_rules": [
             {
-              "condition": "0.0万<买入金额<100万",
-              "rate": 1.2
-            },
-            {
-              "condition": "100万<=买入金额<500万",
-              "rate": 0.8
+              "condition": "0.0万<买入金额<500万",
+              "rate": 0.5
             },
             {
               "condition": "500万<=买入金额",
@@ -5203,19 +5295,19 @@
           ],
           "sell_rules": [
             {
-              "condition": "0.0天<持有期限<30天",
+              "condition": "0.0天<持有期限<7天",
               "rate": 1.5
             },
             {
+              "condition": "7天<=持有期限<30天",
+              "rate": 1.0
+            },
+            {
               "condition": "30天<=持有期限<180天",
-              "rate": 0.8
+              "rate": 0.5
             },
             {
-              "condition": "180天<=持有期限<1.0年",
-              "rate": 0.55
-            },
-            {
-              "condition": "1.0年<=持有期限",
+              "condition": "180天<=持有期限",
               "rate": 0.0
             }
           ],
@@ -5227,7 +5319,7 @@
           "sell_status": "开放赎回",
           "buy_min": 10.0,
           "chg_1w": -0.54,
-          "free_hold_days": 365,
+          "free_hold_days": 180,
           "error": "'data'"
         },
         {
@@ -5335,14 +5427,14 @@
             },
             {
               "condition": "7天<=持有期限<30天",
-              "rate": 0.75
+              "rate": 1.0
             },
             {
-              "condition": "30天<=持有期限<1.0年",
+              "condition": "30天<=持有期限<180天",
               "rate": 0.5
             },
             {
-              "condition": "1.0年<=持有期限",
+              "condition": "180天<=持有期限",
               "rate": 0.0
             }
           ],
@@ -5354,7 +5446,7 @@
           "sell_status": "暂停赎回",
           "buy_min": 0.0,
           "chg_1w": -0.54,
-          "free_hold_days": 365,
+          "free_hold_days": 180,
           "error": "'data'"
         },
         {
@@ -5404,14 +5496,14 @@
             },
             {
               "condition": "7天<=持有期限<30天",
-              "rate": 0.75
+              "rate": 1.0
             },
             {
-              "condition": "30天<=持有期限<1.0年",
+              "condition": "30天<=持有期限<180天",
               "rate": 0.5
             },
             {
-              "condition": "1.0年<=持有期限",
+              "condition": "180天<=持有期限",
               "rate": 0.0
             }
           ],
@@ -5423,7 +5515,7 @@
           "sell_status": "暂停赎回",
           "buy_min": 0.0,
           "chg_1w": -0.54,
-          "free_hold_days": 365,
+          "free_hold_days": 180,
           "error": "'data'"
         }
       ],
@@ -5446,7 +5538,7 @@
           "currency": "人民币",
           "fund_type": "QDII-混合偏股",
           "nav": 1.4084,
-          "nav_cum": 1.4242,
+          "nav_cum": 1.4084,
           "nav_date": "2026-12-30",
           "daily_change": -0.75,
           "chg_1m": 0.11,
@@ -5563,7 +5655,7 @@
           "currency": "人民币",
           "fund_type": "QDII-混合偏股",
           "nav": 1.4147,
-          "nav_cum": 1.4312,
+          "nav_cum": 1.4147,
           "nav_date": "2026-12-30",
           "daily_change": -0.76,
           "chg_1m": 0.06,
@@ -5666,7 +5758,7 @@
           "name": "摩根全球天然资源混合(QDII)T",
           "share_class": "T",
           "currency": "人民币",
-          "fund_type": "",
+          "fund_type": "QDII-混合偏股",
           "nav": 1.4084,
           "nav_date": "2026-12-30",
           "daily_change": -0.75,
@@ -5746,7 +5838,7 @@
           "currency": "人民币",
           "fund_type": "QDII-普通股票",
           "nav": 1.4234,
-          "nav_cum": 1.445,
+          "nav_cum": 1.4234,
           "nav_date": "2026-12-30",
           "daily_change": -0.01,
           "chg_1m": -1.43,
@@ -5886,18 +5978,6 @@
           ],
           "buy_rules": [
             {
-              "condition": "0.0万<买入金额<50万",
-              "rate": 1.5
-            },
-            {
-              "condition": "50万<=买入金额<200万",
-              "rate": 1.2
-            },
-            {
-              "condition": "200万<=买入金额<500万",
-              "rate": 0.8
-            },
-            {
               "condition": "500万<=买入金额",
               "rate": 1000.0
             }
@@ -5909,18 +5989,14 @@
             },
             {
               "condition": "7天<=持有期限<30天",
-              "rate": 0.75
+              "rate": 1.0
             },
             {
-              "condition": "30天<=持有期限<1.0年",
+              "condition": "30天<=持有期限<180天",
               "rate": 0.5
             },
             {
-              "condition": "1.0年<=持有期限<2.0年",
-              "rate": 0.3
-            },
-            {
-              "condition": "2.0年<=持有期限",
+              "condition": "180天<=持有期限",
               "rate": 0.0
             }
           ],
@@ -5932,7 +6008,7 @@
           "sell_status": "开放赎回",
           "buy_min": 10.0,
           "chg_1w": 2.49,
-          "free_hold_days": 730,
+          "free_hold_days": 180,
           "error": "'data'"
         }
       ],
@@ -5955,7 +6031,7 @@
           "currency": "人民币",
           "fund_type": "QDII-混合平衡",
           "nav": 1.5815,
-          "nav_cum": 1.6,
+          "nav_cum": 1.5815,
           "nav_date": "2026-12-30",
           "daily_change": -0.38,
           "chg_1m": -0.97,
@@ -6086,7 +6162,7 @@
           "currency": "人民币",
           "fund_type": "QDII-混合平衡",
           "nav": 1.5294,
-          "nav_cum": 1.5478,
+          "nav_cum": 1.5294,
           "nav_date": "2026-12-30",
           "daily_change": -0.38,
           "chg_1m": -1.0,
@@ -6256,16 +6332,8 @@
           ],
           "buy_rules": [
             {
-              "condition": "0.0万<买入金额<10万",
-              "rate": 1.0
-            },
-            {
-              "condition": "10万<=买入金额",
-              "rate": 0.8
-            },
-            {
-              "condition": "40万<=买入金额",
-              "rate": 0.6
+              "condition": "0.0万<买入金额<100万",
+              "rate": 0.5
             }
           ],
           "sell_rules": [
@@ -6275,7 +6343,7 @@
             },
             {
               "condition": "7天<=持有期限<30天",
-              "rate": 0.75
+              "rate": 1.0
             },
             {
               "condition": "30天<=持有期限<180天",
@@ -6359,16 +6427,8 @@
           ],
           "buy_rules": [
             {
-              "condition": "0.0万<买入金额<10万",
-              "rate": 1.0
-            },
-            {
-              "condition": "10万<=买入金额",
-              "rate": 0.8
-            },
-            {
-              "condition": "40万<=买入金额",
-              "rate": 0.6
+              "condition": "0.0万<买入金额<100万",
+              "rate": 0.5
             }
           ],
           "sell_rules": [
@@ -6378,7 +6438,7 @@
             },
             {
               "condition": "7天<=持有期限<30天",
-              "rate": 0.75
+              "rate": 1.0
             },
             {
               "condition": "30天<=持有期限<180天",
@@ -6420,7 +6480,7 @@
           "currency": "人民币",
           "fund_type": "QDII-普通股票",
           "nav": 0.7727,
-          "nav_cum": 0.8076,
+          "nav_cum": 0.7727,
           "nav_date": "2026-12-30",
           "daily_change": -0.1,
           "chg_1m": -4.44,
@@ -6551,7 +6611,7 @@
           "currency": "人民币",
           "fund_type": "QDII-普通股票",
           "nav": 0.7576,
-          "nav_cum": 0.7922,
+          "nav_cum": 0.7576,
           "nav_date": "2026-12-30",
           "daily_change": -0.11,
           "chg_1m": -4.49,
@@ -6710,7 +6770,7 @@
             },
             {
               "condition": "7天<=持有期限<30天",
-              "rate": 0.75
+              "rate": 1.0
             },
             {
               "condition": "30天<=持有期限<180天",
@@ -6752,7 +6812,7 @@
           "currency": "人民币",
           "fund_type": "QDII-混合偏股",
           "nav": 1.0957,
-          "nav_cum": 1.1312,
+          "nav_cum": 1.0957,
           "nav_date": "2026-12-30",
           "daily_change": -0.2,
           "chg_1m": -2.98,
@@ -6963,7 +7023,7 @@
             },
             {
               "condition": "7天<=持有期限<30天",
-              "rate": 0.75
+              "rate": 1.0
             },
             {
               "condition": "30天<=持有期限<180天",
@@ -6996,7 +7056,7 @@
           "name": "易方达全球优质企业混合(QDII)T(人民币份额)",
           "share_class": "T",
           "currency": "人民币",
-          "fund_type": "",
+          "fund_type": "QDII-混合偏股",
           "nav": 1.6865,
           "nav_date": "2026-12-30",
           "daily_change": 0.45,
@@ -7042,7 +7102,24 @@
               "rate": 0.0
             }
           ],
-          "sell_rules": [],
+          "sell_rules": [
+            {
+              "condition": "小于等于6天",
+              "rate": 1.5
+            },
+            {
+              "condition": "7天<=持有期限",
+              "rate": 1.0
+            },
+            {
+              "condition": "30天<=持有期限",
+              "rate": 0.5
+            },
+            {
+              "condition": "180天<=持有期限",
+              "rate": 0.0
+            }
+          ],
           "mgmt_fee": 0.72,
           "custody_fee": 0.2,
           "fee": "",
@@ -7051,6 +7128,7 @@
           "sell_status": "开放赎回",
           "buy_min": 0.0,
           "chg_1w": 1.6,
+          "free_hold_days": 180,
           "error": "'data'"
         }
       ],
@@ -7062,6 +7140,65 @@
       "series_id": "易方达__全球优质企业混合__global_other",
       "company": "易方达",
       "default_share_code": "030545",
+      "series_scale": 0
+    },
+    {
+      "shares": [
+        {
+          "code": "032767",
+          "name": "易方达全球配置混合(QDII)T(人民币份额)",
+          "share_class": "T",
+          "currency": "人民币",
+          "fund_type": "",
+          "scale": null,
+          "scale_raw": "",
+          "established": "2027-01-01",
+          "manager": "张清华",
+          "buy_status": "",
+          "daily_limit": 0.0,
+          "buy_rules": [
+            {
+              "condition": "---",
+              "rate": 0.0
+            }
+          ],
+          "sell_rules": [
+            {
+              "condition": "小于等于6天",
+              "rate": 1.5
+            },
+            {
+              "condition": "7天<=持有期限",
+              "rate": 1.0
+            },
+            {
+              "condition": "30天<=持有期限",
+              "rate": 0.5
+            },
+            {
+              "condition": "180天<=持有期限",
+              "rate": 0.0
+            }
+          ],
+          "mgmt_fee": 0.72,
+          "custody_fee": 0.2,
+          "fee": "",
+          "first_buy_rate": 0.0,
+          "sale_service_fee": 0.4,
+          "sell_status": "",
+          "buy_min": 0.0,
+          "free_hold_days": 180,
+          "error": "'data'"
+        }
+      ],
+      "etf_target": null,
+      "company": "易方达",
+      "series_name": "全球配置混合",
+      "series_id": "易方达__全球配置混合__global_other",
+      "company_display": "易方达",
+      "display_name": "易方达全球配置混合",
+      "category": "global_other",
+      "default_share_code": "032767",
       "series_scale": 0
     }
   ],

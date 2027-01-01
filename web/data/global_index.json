@@ -22,7 +22,7 @@
           "currency": "人民币",
           "fund_type": "指数型-海外股票",
           "nav": 1.2569,
-          "nav_cum": 1.2728,
+          "nav_cum": 1.2569,
           "nav_date": "2026-12-31",
           "daily_change": -0.02,
           "chg_1m": -2.19,
@@ -166,7 +166,7 @@
           "currency": "人民币",
           "fund_type": "指数型-海外股票",
           "nav": 1.2479,
-          "nav_cum": 1.2639,
+          "nav_cum": 1.2479,
           "nav_date": "2026-12-31",
           "daily_change": -0.02,
           "chg_1m": -2.22,
@@ -315,7 +315,7 @@
           "currency": "人民币",
           "fund_type": "指数型-海外股票",
           "nav": 2.6361,
-          "nav_cum": 2.9952,
+          "nav_cum": 2.6361,
           "nav_date": "2026-12-31",
           "daily_change": 0.33,
           "chg_1m": -11.43,
@@ -330,6 +330,9 @@
           "scale_raw": "1.07亿",
           "established": "2023-09-22",
           "manager": "李沐阳",
+          "fund_company": "华泰柏瑞基金管理有限公司",
+          "fund_type_xq": "QDII-股票",
+          "full_name": "华泰柏瑞中证韩交所中韩半导体交易型开放式指数证券投资基金发起式联接基金(QDII)",
           "buy_status": "限大额",
           "daily_limit": 5.0,
           "buy_status_history": [
@@ -396,41 +399,42 @@
           ],
           "buy_rules": [
             {
-              "condition": "0.0万<买入金额<100万",
+              "condition": "0.0万<买入金额<100.0万",
               "rate": 1.2
             },
             {
-              "condition": "100万<=买入金额<500万",
+              "condition": "100.0万<=买入金额<500.0万",
               "rate": 0.9
             },
             {
-              "condition": "500万<=买入金额",
+              "condition": "500.0万<=买入金额",
               "rate": 1000.0
             }
           ],
           "sell_rules": [
             {
-              "condition": "0.0天<持有期限<7天",
+              "condition": "0.0天<持有期限<7.0天",
               "rate": 1.5
             },
             {
-              "condition": "7天<=持有期限<30天",
+              "condition": "7.0天<=持有期限<30.0天",
               "rate": 0.1
             },
             {
-              "condition": "30天<=持有期限",
+              "condition": "30.0天<=持有期限",
               "rate": 0.0
             }
           ],
           "mgmt_fee": 0.5,
           "custody_fee": 0.1,
           "fee": "0.12",
-          "first_buy_rate": 1.5,
+          "first_buy_rate": 1.2,
           "sale_service_fee": 0.0,
           "sell_status": "开放赎回",
           "buy_min": 5.0,
           "chg_1w": -2.79,
           "free_hold_days": 30,
+          "max_sell_rate": 1.5,
           "error": "'data'"
         },
         {
@@ -440,7 +444,7 @@
           "currency": "人民币",
           "fund_type": "指数型-海外股票",
           "nav": 2.6149,
-          "nav_cum": 2.9717,
+          "nav_cum": 2.6149,
           "nav_date": "2026-12-31",
           "daily_change": 0.33,
           "chg_1m": -11.45,
@@ -455,6 +459,9 @@
           "scale_raw": "1.73亿",
           "established": "2023-09-22",
           "manager": "李沐阳",
+          "fund_company": "华泰柏瑞基金管理有限公司",
+          "fund_type_xq": "QDII-股票",
+          "full_name": "华泰柏瑞中证韩交所中韩半导体交易型开放式指数证券投资基金发起式联接基金(QDII)",
           "buy_status": "限大额",
           "daily_limit": 5.0,
           "buy_status_history": [
@@ -521,17 +528,17 @@
           ],
           "buy_rules": [
             {
-              "condition": "---",
+              "condition": "0.0万<买入金额",
               "rate": 0.0
             }
           ],
           "sell_rules": [
             {
-              "condition": "0.0天<持有期限<7天",
+              "condition": "0.0天<持有期限<7.0天",
               "rate": 1.5
             },
             {
-              "condition": "7天<=持有期限",
+              "condition": "7.0天<=持有期限",
               "rate": 0.0
             }
           ],
@@ -544,6 +551,7 @@
           "buy_min": 5.0,
           "chg_1w": -2.8,
           "free_hold_days": 7,
+          "max_sell_rate": 1.5,
           "error": "'data'"
         },
         {

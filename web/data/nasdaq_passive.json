@@ -14,12 +14,12 @@
       "shares": [
         {
           "code": "270042",
-          "name": "广发纳斯达克100ETF联接人民币(QDII)A",
+          "name": "广发纳指100ETF联接人民币(QDII)A",
           "share_class": "A",
           "currency": "人民币",
           "fund_type": "指数型-海外股票",
           "nav": 7.5062,
-          "nav_cum": 8.4262,
+          "nav_cum": 7.7762,
           "nav_date": "2026-12-30",
           "daily_change": -0.74,
           "chg_1m": 1.68,
@@ -150,12 +150,12 @@
         },
         {
           "code": "006479",
-          "name": "广发纳斯达克100ETF联接人民币(QDII)C",
+          "name": "广发纳指100ETF联接人民币(QDII)C",
           "share_class": "C",
           "currency": "人民币",
           "fund_type": "指数型-海外股票",
           "nav": 7.3702,
-          "nav_cum": 8.0135,
+          "nav_cum": 7.3702,
           "nav_date": "2026-12-30",
           "daily_change": -0.74,
           "chg_1m": 1.66,
@@ -362,10 +362,10 @@
         },
         {
           "code": "030959",
-          "name": "广发纳斯达克100ETF联接人民币(QDII)T",
+          "name": "广发纳指100ETF联接(QDII)人民币T",
           "share_class": "T",
           "currency": "人民币",
-          "fund_type": "",
+          "fund_type": "指数型-海外股票",
           "nav": 7.5053,
           "nav_date": "2026-12-30",
           "daily_change": -0.74,
@@ -396,7 +396,16 @@
               "rate": 0.0
             }
           ],
-          "sell_rules": [],
+          "sell_rules": [
+            {
+              "condition": "0.0天<持有期限<7天",
+              "rate": 1.5
+            },
+            {
+              "condition": "7天<=持有期限",
+              "rate": 0.0
+            }
+          ],
           "mgmt_fee": 0.48,
           "custody_fee": 0.2,
           "fee": "",
@@ -405,11 +414,12 @@
           "sell_status": "暂停赎回",
           "buy_min": 0.0,
           "chg_1w": -3.0,
+          "free_hold_days": 7,
           "error": "'data'"
         },
         {
           "code": "000055",
-          "name": "广发纳斯达克100ETF联接美元(QDII)A",
+          "name": "广发纳指100ETF联接美元(QDII)A",
           "share_class": "A",
           "currency": "美元",
           "fund_type": "指数型-海外股票",
@@ -447,16 +457,8 @@
           ],
           "buy_rules": [
             {
-              "condition": "0.0万<买入金额<20万",
-              "rate": 1.3
-            },
-            {
-              "condition": "20万<=买入金额",
-              "rate": 0.7
-            },
-            {
-              "condition": "100万<=买入金额",
-              "rate": 0.2
+              "condition": "0.0万<买入金额<100万",
+              "rate": 0.3
             }
           ],
           "sell_rules": [
@@ -465,15 +467,7 @@
               "rate": 1.5
             },
             {
-              "condition": "7天<=持有期限<1年",
-              "rate": 0.5
-            },
-            {
-              "condition": "1年<=持有期限<2年",
-              "rate": 0.3
-            },
-            {
-              "condition": "2年<=持有期限",
+              "condition": "7天<=持有期限",
               "rate": 0.0
             }
           ],
@@ -485,12 +479,12 @@
           "sell_status": "开放赎回",
           "buy_min": 1.0,
           "chg_1w": 6.27,
-          "free_hold_days": 730,
+          "free_hold_days": 7,
           "error": "'declare_rate_table'"
         },
         {
           "code": "006480",
-          "name": "广发纳斯达克100ETF联接美元(QDII)C",
+          "name": "广发纳指100ETF联接美元(QDII)C",
           "share_class": "C",
           "currency": "美元",
           "fund_type": "指数型-海外股票",
@@ -570,7 +564,7 @@
           "currency": "人民币",
           "fund_type": "指数型-海外股票",
           "nav": 2.1216,
-          "nav_cum": 2.1209,
+          "nav_cum": 2.1216,
           "nav_date": "2026-12-30",
           "daily_change": -0.7,
           "chg_1m": 1.64,
@@ -678,7 +672,7 @@
           "currency": "人民币",
           "fund_type": "指数型-海外股票",
           "nav": 2.1115,
-          "nav_cum": 2.1109,
+          "nav_cum": 2.1115,
           "nav_date": "2026-12-30",
           "daily_change": -0.7,
           "chg_1m": 1.63,
@@ -773,7 +767,7 @@
           "name": "南方纳斯达克100指数发起(QDII)T",
           "share_class": "T",
           "currency": "人民币",
-          "fund_type": "",
+          "fund_type": "指数型-海外股票",
           "nav": 2.1218,
           "nav_date": "2026-12-30",
           "daily_change": -0.7,
@@ -1117,17 +1111,20 @@
           "name": "华安纳斯达克100ETF联接(QDII)T",
           "share_class": "T",
           "currency": "人民币",
-          "fund_type": "",
+          "fund_type": "指数型-海外股票",
           "nav": 7.5645,
           "nav_date": "2026-12-30",
           "daily_change": -0.71,
           "chg_1m": -0.94,
           "chg_ytd": 0.0,
           "chg_since_inception": -0.95,
-          "scale": null,
-          "scale_raw": "",
+          "scale": 63.39,
+          "scale_raw": "63.39亿",
           "established": "2026-11-30",
           "manager": "倪斌",
+          "fund_company": "华安基金管理有限公司",
+          "fund_type_xq": "QDII-股票",
+          "full_name": "华安纳斯达克100ETF联接（QDII）T",
           "buy_status": "暂停申购",
           "daily_limit": null,
           "buy_status_history": [
@@ -1139,17 +1136,17 @@
           ],
           "buy_rules": [
             {
-              "condition": "---",
+              "condition": "0.0万<买入金额",
               "rate": 0.0
             }
           ],
           "sell_rules": [
             {
-              "condition": "0.0天<持有期限<7天",
+              "condition": "0.0天<持有期限<7.0天",
               "rate": 1.5
             },
             {
-              "condition": "7天<=持有期限",
+              "condition": "7.0天<=持有期限",
               "rate": 0.0
             }
           ],
@@ -1162,6 +1159,7 @@
           "buy_min": 0.0,
           "chg_1w": 0.38,
           "free_hold_days": 7,
+          "max_sell_rate": 1.5,
           "error": "'data'"
         },
         {
@@ -1199,16 +1197,8 @@
           ],
           "buy_rules": [
             {
-              "condition": "0.0万<买入金额<15万",
-              "rate": 1.2
-            },
-            {
-              "condition": "15万<=买入金额",
-              "rate": 0.8
-            },
-            {
-              "condition": "50万<=买入金额",
-              "rate": 0.4
+              "condition": "0.0万<买入金额<80万",
+              "rate": 0.3
             }
           ],
           "sell_rules": [
@@ -1267,16 +1257,8 @@
           ],
           "buy_rules": [
             {
-              "condition": "0.0万<买入金额<15万",
-              "rate": 1.2
-            },
-            {
-              "condition": "15万<=买入金额",
-              "rate": 0.8
-            },
-            {
-              "condition": "50万<=买入金额",
-              "rate": 0.4
+              "condition": "0.0万<买入金额<80万",
+              "rate": 0.3
             }
           ],
           "sell_rules": [
@@ -1320,7 +1302,7 @@
           "currency": "人民币",
           "fund_type": "指数型-海外股票",
           "nav": 5.7444,
-          "nav_cum": 5.7586,
+          "nav_cum": 5.7444,
           "nav_date": "2026-12-30",
           "daily_change": -0.73,
           "chg_1m": 1.4,
@@ -1445,7 +1427,7 @@
           "currency": "人民币",
           "fund_type": "指数型-海外股票",
           "nav": 5.6853,
-          "nav_cum": 5.7008,
+          "nav_cum": 5.6853,
           "nav_date": "2026-12-30",
           "daily_change": -0.73,
           "chg_1m": 1.37,
@@ -1538,6 +1520,34 @@
           "chg_1w": -1.3,
           "free_hold_days": 7,
           "max_sell_rate": 1.5
+        },
+        {
+          "code": "033391",
+          "name": "大成纳斯达克100ETF联接(QDII)T",
+          "share_class": "T",
+          "currency": "人民币",
+          "fund_type": "",
+          "scale": null,
+          "scale_raw": "",
+          "established": "2027-01-01",
+          "manager": "冉凌浩",
+          "buy_status": "",
+          "daily_limit": 0.0,
+          "buy_rules": [
+            {
+              "condition": "---",
+              "rate": 0.0
+            }
+          ],
+          "sell_rules": [],
+          "mgmt_fee": 0.48,
+          "custody_fee": 0.2,
+          "fee": "",
+          "first_buy_rate": 0.0,
+          "sale_service_fee": 0.2,
+          "sell_status": "",
+          "buy_min": 0.0,
+          "error": "'data'"
         }
       ],
       "default_share_code": "000834",
@@ -1559,7 +1569,7 @@
           "currency": "人民币",
           "fund_type": "指数型-海外股票",
           "nav": 3.2039,
-          "nav_cum": 3.2091,
+          "nav_cum": 3.2039,
           "nav_date": "2026-12-30",
           "daily_change": -0.74,
           "chg_1m": 1.45,
@@ -1675,7 +1685,7 @@
           "currency": "人民币",
           "fund_type": "指数型-海外股票",
           "nav": 3.0973,
-          "nav_cum": 3.1029,
+          "nav_cum": 3.0973,
           "nav_date": "2026-12-30",
           "daily_change": -0.74,
           "chg_1m": 1.43,
@@ -1771,7 +1781,7 @@
           "currency": "人民币",
           "fund_type": "指数型-海外股票",
           "nav": 3.112,
-          "nav_cum": 3.1177,
+          "nav_cum": 3.112,
           "nav_date": "2026-12-30",
           "daily_change": -0.74,
           "chg_1m": 1.43,
@@ -1868,7 +1878,7 @@
           "name": "建信纳斯达克100指数(QDII)T人民币",
           "share_class": "T",
           "currency": "人民币",
-          "fund_type": "",
+          "fund_type": "指数型-海外股票",
           "nav": 3.2032,
           "nav_date": "2026-12-30",
           "daily_change": -0.77,
@@ -1894,7 +1904,16 @@
               "rate": 0.0
             }
           ],
-          "sell_rules": [],
+          "sell_rules": [
+            {
+              "condition": "0.0天<持有期限<7天",
+              "rate": 1.5
+            },
+            {
+              "condition": "7天<=持有期限",
+              "rate": 0.0
+            }
+          ],
           "mgmt_fee": 0.48,
           "custody_fee": 0.2,
           "fee": "",
@@ -1903,6 +1922,7 @@
           "sell_status": "暂停赎回",
           "buy_min": 0.0,
           "chg_1w": 0.0,
+          "free_hold_days": 7,
           "error": "'data'"
         },
         {
@@ -1957,16 +1977,8 @@
           ],
           "buy_rules": [
             {
-              "condition": "0.0万<买入金额<20万",
-              "rate": 1.2
-            },
-            {
-              "condition": "20万<=买入金额",
-              "rate": 0.8
-            },
-            {
-              "condition": "40万<=买入金额",
-              "rate": 0.4
+              "condition": "0.0万<买入金额<100万",
+              "rate": 0.3
             }
           ],
           "sell_rules": [
@@ -1975,15 +1987,7 @@
               "rate": 1.5
             },
             {
-              "condition": "7天<=持有期限<30天",
-              "rate": 0.5
-            },
-            {
-              "condition": "30天<=持有期限<90天",
-              "rate": 0.3
-            },
-            {
-              "condition": "90天<=持有期限",
+              "condition": "7天<=持有期限",
               "rate": 0.0
             }
           ],
@@ -1995,7 +1999,7 @@
           "sell_status": "开放赎回",
           "buy_min": 100.0,
           "chg_1w": 5.72,
-          "free_hold_days": 90,
+          "free_hold_days": 7,
           "error": "'data'"
         },
         {
@@ -2357,7 +2361,7 @@
           "name": "天弘纳斯达克100指数发起(QDII)T",
           "share_class": "T",
           "currency": "人民币",
-          "fund_type": "",
+          "fund_type": "指数型-海外股票",
           "nav": 1.8891,
           "nav_date": "2026-12-30",
           "daily_change": -0.69,
@@ -2783,7 +2787,7 @@
           "currency": "人民币",
           "fund_type": "指数型-海外股票",
           "nav": 4.12,
-          "nav_cum": 10.774,
+          "nav_cum": 10.42,
           "nav_date": "2026-12-30",
           "daily_change": -0.72,
           "chg_1m": 1.75,
@@ -3432,7 +3436,7 @@
           "name": "汇添富纳斯达克100ETF发起式联接(QDII)人民币T",
           "share_class": "T",
           "currency": "人民币",
-          "fund_type": "",
+          "fund_type": "指数型-海外股票",
           "nav": 1.5115,
           "nav_date": "2026-12-30",
           "daily_change": -0.68,
@@ -3463,7 +3467,16 @@
               "rate": 0.0
             }
           ],
-          "sell_rules": [],
+          "sell_rules": [
+            {
+              "condition": "0.0天<持有期限<7天",
+              "rate": 1.5
+            },
+            {
+              "condition": "7天<=持有期限",
+              "rate": 0.0
+            }
+          ],
           "mgmt_fee": 0.0,
           "custody_fee": 0.0,
           "fee": "",
@@ -3472,6 +3485,7 @@
           "sell_status": "开放赎回",
           "buy_min": 0.0,
           "chg_1w": -2.84,
+          "free_hold_days": 7,
           "error": "'data'"
         },
         {
@@ -3827,27 +3841,14 @@
               "daily_limit": null
             }
           ],
-          "buy_rules": [
-            {
-              "condition": "0.0万<买入金额<10万",
-              "rate": 1.0
-            },
-            {
-              "condition": "10万<=买入金额",
-              "rate": 0.6
-            }
-          ],
+          "buy_rules": [],
           "sell_rules": [
             {
               "condition": "0.0天<持有期限<7天",
               "rate": 1.5
             },
             {
-              "condition": "7天<=持有期限<30天",
-              "rate": 0.1
-            },
-            {
-              "condition": "30天<=持有期限",
+              "condition": "7天<=持有期限",
               "rate": 0.0
             }
           ],
@@ -3859,7 +3860,7 @@
           "sell_status": "开放赎回",
           "buy_min": 10.0,
           "chg_1w": 5.89,
-          "free_hold_days": 30,
+          "free_hold_days": 7,
           "error": "'data'"
         },
         {
@@ -4126,14 +4127,6 @@
             },
             {
               "condition": "7天<=持有期限",
-              "rate": 0.5
-            },
-            {
-              "condition": "1.0年<=持有期限",
-              "rate": 0.25
-            },
-            {
-              "condition": "2.0年<=持有期限",
               "rate": 0.0
             }
           ],
@@ -4145,7 +4138,7 @@
           "sell_status": "开放赎回",
           "buy_min": 10.0,
           "chg_1w": 5.97,
-          "free_hold_days": 730,
+          "free_hold_days": 7,
           "error": "'declare_rate_table'"
         },
         {
@@ -4225,7 +4218,7 @@
           "currency": "人民币",
           "fund_type": "指数型-海外股票",
           "nav": 1.5677,
-          "nav_cum": 1.566,
+          "nav_cum": 1.5677,
           "nav_date": "2026-12-30",
           "daily_change": -0.69,
           "chg_1m": 1.69,
@@ -4357,7 +4350,7 @@
           "currency": "人民币",
           "fund_type": "指数型-海外股票",
           "nav": 1.5566,
-          "nav_cum": 1.5551,
+          "nav_cum": 1.5566,
           "nav_date": "2026-12-30",
           "daily_change": -0.69,
           "chg_1m": 1.68,
@@ -4471,7 +4464,7 @@
           "name": "万家纳斯达克100指数发起式(QDII)T",
           "share_class": "T",
           "currency": "人民币",
-          "fund_type": "",
+          "fund_type": "指数型-海外股票",
           "nav": 1.5677,
           "nav_date": "2026-12-30",
           "daily_change": -0.69,
@@ -4502,7 +4495,16 @@
               "rate": 0.0
             }
           ],
-          "sell_rules": [],
+          "sell_rules": [
+            {
+              "condition": "0.0天<持有期限<7天",
+              "rate": 1.5
+            },
+            {
+              "condition": "7天<=持有期限",
+              "rate": 0.0
+            }
+          ],
           "mgmt_fee": 0.0,
           "custody_fee": 0.0,
           "fee": "",
@@ -4511,6 +4513,7 @@
           "sell_status": "开放赎回",
           "buy_min": 0.0,
           "chg_1w": -1.76,
+          "free_hold_days": 7,
           "error": "'data'"
         }
       ],
@@ -4659,7 +4662,7 @@
           "name": "博时纳斯达克100ETF发起式联接(QDII)T人民币",
           "share_class": "T",
           "currency": "人民币",
-          "fund_type": "",
+          "fund_type": "指数型-海外股票",
           "nav": 1.9712,
           "nav_date": "2026-12-30",
           "daily_change": -0.7,
@@ -4668,7 +4671,7 @@
           "scale": null,
           "scale_raw": "",
           "established": "2026-12-07",
-          "manager": "每份累计0.00元（0次）",
+          "manager": "万琼",
           "buy_status": "暂停申购",
           "daily_limit": null,
           "buy_status_history": [
@@ -5221,7 +5224,7 @@
           "currency": "人民币",
           "fund_type": "指数型-海外股票",
           "nav": 1.5326,
-          "nav_cum": 1.532,
+          "nav_cum": 1.5326,
           "nav_date": "2026-12-30",
           "daily_change": -0.69,
           "chg_1m": 1.64,
@@ -5334,7 +5337,7 @@
           "currency": "人民币",
           "fund_type": "指数型-海外股票",
           "nav": 1.5185,
-          "nav_cum": 1.5181,
+          "nav_cum": 1.5185,
           "nav_date": "2026-12-30",
           "daily_change": -0.69,
           "chg_1m": 1.63,
@@ -5469,7 +5472,16 @@
               "rate": 0.0
             }
           ],
-          "sell_rules": [],
+          "sell_rules": [
+            {
+              "condition": "0.0天<持有期限<7天",
+              "rate": 1.5
+            },
+            {
+              "condition": "7天<=持有期限",
+              "rate": 0.0
+            }
+          ],
           "mgmt_fee": 0.3,
           "custody_fee": 0.15,
           "fee": "",
@@ -5477,6 +5489,7 @@
           "sale_service_fee": 0.2,
           "sell_status": "开放赎回",
           "buy_min": 0.0,
+          "free_hold_days": 7,
           "error": "'data'"
         },
         {
@@ -5761,16 +5774,8 @@
           ],
           "buy_rules": [
             {
-              "condition": "0.0万<买入金额<20万",
-              "rate": 1.2
-            },
-            {
-              "condition": "20万<=买入金额",
-              "rate": 0.9
-            },
-            {
-              "condition": "40万<=买入金额",
-              "rate": 0.6
+              "condition": "0.0万<买入金额<100万",
+              "rate": 0.3
             }
           ],
           "sell_rules": [
@@ -5780,6 +5785,22 @@
             },
             {
               "condition": "7天<=持有期限",
+              "rate": 0.0
+            },
+            {
+              "condition": "0.0天<持有期限<7天",
+              "rate": 1.5
+            },
+            {
+              "condition": "7天<=持有期限<30天",
+              "rate": 1.0
+            },
+            {
+              "condition": "30天<=持有期限<180天",
+              "rate": 0.5
+            },
+            {
+              "condition": "180天<=持有期限",
               "rate": 0.0
             }
           ],

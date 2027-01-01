@@ -1,7 +1,7 @@
 {
-  "generated_at": "2027-01-02T06:32:25.783866+08:00",
+  "generated_at": "2027-01-02T07:24:06.707453+08:00",
   "schema_version": 1,
-  "count": 92,
+  "count": 94,
   "funds": [
     {
       "code": "050025",
@@ -628,6 +628,19 @@
       "scale": 0.9038139999999999
     },
     {
+      "code": "032895",
+      "name": "嘉实美国成长股票-",
+      "category": "active",
+      "company": "嘉实",
+      "nav": null,
+      "daily_change": null,
+      "nav_date": null,
+      "buy_status": "",
+      "daily_limit": 0.0,
+      "etf_premium": null,
+      "scale": 0
+    },
+    {
       "code": "020712",
       "name": "华安三菱日联日经225ETF联接",
       "category": "global_index",
@@ -797,15 +810,15 @@
       "scale": 4.25
     },
     {
-      "code": "000988",
-      "name": "嘉实全球互联网股票",
+      "code": "032897",
+      "name": "嘉实全球互联网-",
       "category": "global_other",
       "company": "嘉实",
-      "nav": 2.001,
-      "daily_change": 0.0,
-      "nav_date": "2026-12-30",
-      "buy_status": "限大额",
-      "daily_limit": 100.0,
+      "nav": null,
+      "daily_change": null,
+      "nav_date": null,
+      "buy_status": "",
+      "daily_limit": 0.0,
       "etf_premium": null,
       "scale": 4.1
     },
@@ -923,6 +936,19 @@
       "nav_date": "2026-12-30",
       "buy_status": "限大额",
       "daily_limit": 500000.0,
+      "etf_premium": null,
+      "scale": 0
+    },
+    {
+      "code": "032767",
+      "name": "易方达全球配置混合",
+      "category": "global_other",
+      "company": "易方达",
+      "nav": null,
+      "daily_change": null,
+      "nav_date": null,
+      "buy_status": "",
+      "daily_limit": 0.0,
       "etf_premium": null,
       "scale": 0
     },

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T06:44:25.515599+08:00",
+  "generated_at": "2027-01-02T07:34:36.153208+08:00",
   "schema_version": 1,
   "source": "新浪财经外汇",
   "as_of": "2027-01-02",
@@ -37,7 +37,7 @@
       "change_pct": 0.01,
       "as_of": "2027-01-02",
       "source": "新浪财经 fx_susdhkd",
-      "source_updated_at": "2027-01-02T06:44:10+08:00",
+      "source_updated_at": "2027-01-02T06:59:54+08:00",
       "derived": false
     },
     "fxCNYHKD": {
@@ -46,7 +46,7 @@
       "change_pct": 0.0,
       "as_of": "2027-01-02",
       "source": "新浪财经 fx_scnyhkd",
-      "source_updated_at": "2027-01-02T06:44:10+08:00",
+      "source_updated_at": "2027-01-02T06:59:54+08:00",
       "derived": false
     }
   }

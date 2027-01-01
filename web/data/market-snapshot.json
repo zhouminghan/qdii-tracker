@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T06:32:25.783866+08:00",
+  "generated_at": "2027-01-02T07:24:06.707453+08:00",
   "schema_version": 1,
   "source": "local data files (offline close snapshot)",
   "market_indices": {
@@ -33,11 +33,11 @@
         "derived": false
       },
       "100.NDX100": {
-        "price": 27555.18,
-        "change": -200.59,
-        "change_pct": -0.722697,
-        "as_of": "2026-12-30",
-        "source_updated_at": "2026-12-31T07:46:49.192015+08:00",
+        "price": 27264.36,
+        "change": -290.82,
+        "change_pct": -1.05541,
+        "as_of": "2026-12-31",
+        "source_updated_at": "2027-01-02T07:24:23.166153+08:00",
         "source": "index-kline/100.NDX100.json",
         "derived": false
       },
@@ -227,7 +227,7 @@
         "change": 0.0,
         "change_pct": 0.0,
         "as_of": "2027-01-02",
-        "source_updated_at": "2027-01-02T06:44:10+08:00",
+        "source_updated_at": "2027-01-02T06:59:54+08:00",
         "source": "新浪财经 fx_scnyhkd",
         "derived": false
       },
@@ -236,7 +236,7 @@
         "change": 0.0006,
         "change_pct": 0.01,
         "as_of": "2027-01-02",
-        "source_updated_at": "2027-01-02T06:44:10+08:00",
+        "source_updated_at": "2027-01-02T06:59:54+08:00",
         "source": "新浪财经 fx_susdhkd",
         "derived": false
       },
@@ -350,7 +350,7 @@
     }
   },
   "brand_gold": {
-    "generated_at": "2027-01-02T06:44:23.705309+08:00",
+    "generated_at": "2027-01-02T07:34:35.147223+08:00",
     "as_of": "2027-01-02",
     "source": "证券之星",
     "brands": [
@@ -468,7 +468,7 @@
     "as_of": "2026-12-31"
   },
   "temperature": {
-    "generated_at": "2027-01-02T06:44:08.040315+08:00",
+    "generated_at": "2027-01-02T07:34:20.496470+08:00",
     "schema_version": 1,
     "score": 43,
     "band": "yellow",
@@ -541,10 +541,10 @@
       "10 年期美债收益率 5.06%，压制高估值资产。"
     ],
     "disclaimer": "本评分仅为基于公开数据的量化情绪参考，不构成投资建议。权重与阈值可调，历史表现不代表未来。",
-    "as_of": "2027-01-02T06:44:08.040315+08:00"
+    "as_of": "2027-01-02T07:34:20.496470+08:00"
   },
   "etf_premium": {
-    "generated_at": "2027-01-02T06:32:25.783866+08:00",
+    "generated_at": "2027-01-02T07:24:06.707453+08:00",
     "as_of": "2026-12-31",
     "count": 21,
     "items": {
@@ -824,9 +824,9 @@
     }
   },
   "offshore_live_nav": {
-    "generated_at": "2027-01-02T06:32:25.783866+08:00",
+    "generated_at": "2027-01-02T07:24:06.707453+08:00",
     "as_of": "2026-12-31",
-    "count": 71,
+    "count": 73,
     "items": {
       "050025": {
         "code": "050025",
@@ -1308,6 +1308,16 @@
         "as_of": "2026-12-30",
         "source": "active.json"
       },
+      "032895": {
+        "code": "032895",
+        "name": "嘉实美国成长股票-",
+        "category": "active",
+        "nav": null,
+        "daily_change": null,
+        "nav_date": null,
+        "as_of": null,
+        "source": "active.json"
+      },
       "020712": {
         "code": "020712",
         "name": "华安三菱日联日经225ETF联接",
@@ -1438,14 +1448,14 @@
         "as_of": "2026-12-30",
         "source": "global_other.json"
       },
-      "000988": {
-        "code": "000988",
-        "name": "嘉实全球互联网股票",
+      "032897": {
+        "code": "032897",
+        "name": "嘉实全球互联网-",
         "category": "global_other",
-        "nav": 2.001,
-        "daily_change": 0.0,
-        "nav_date": "2026-12-30",
-        "as_of": "2026-12-30",
+        "nav": null,
+        "daily_change": null,
+        "nav_date": null,
+        "as_of": null,
         "source": "global_other.json"
       },
       "023591": {
@@ -1536,6 +1546,16 @@
         "daily_change": 0.45,
         "nav_date": "2026-12-30",
         "as_of": "2026-12-30",
+        "source": "global_other.json"
+      },
+      "032767": {
+        "code": "032767",
+        "name": "易方达全球配置混合",
+        "category": "global_other",
+        "nav": null,
+        "daily_change": null,
+        "nav_date": null,
+        "as_of": null,
         "source": "global_other.json"
       }
     }
