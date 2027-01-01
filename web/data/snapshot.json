@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T06:09:41.240936+08:00",
+  "generated_at": "2027-01-02T05:16:59.502226+08:00",
   "schema_version": 1,
   "count": 92,
   "funds": [
@@ -921,8 +921,8 @@
       "nav": 1.6865,
       "daily_change": 0.45,
       "nav_date": "2026-12-30",
-      "buy_status": "暂停申购",
-      "daily_limit": null,
+      "buy_status": "限大额",
+      "daily_limit": 500000.0,
       "etf_premium": null,
       "scale": 0
     },

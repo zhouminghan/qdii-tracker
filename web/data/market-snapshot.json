@@ -1,25 +1,25 @@
 {
-  "generated_at": "2027-01-01T06:09:41.240936+08:00",
+  "generated_at": "2027-01-02T05:16:59.502226+08:00",
   "schema_version": 1,
   "source": "local data files (offline close snapshot)",
   "market_indices": {
-    "as_of": "2026-12-30",
+    "as_of": "2026-12-31",
     "items": {
       "100.DJIA": {
-        "price": 49962.51,
-        "change": -493.43,
-        "change_pct": -0.977942,
-        "as_of": "2026-12-30",
-        "source_updated_at": "2026-12-31T07:46:47.293640+08:00",
+        "price": 49520.78,
+        "change": -441.73,
+        "change_pct": -0.884123,
+        "as_of": "2026-12-31",
+        "source_updated_at": "2027-01-02T05:18:27.375822+08:00",
         "source": "index-kline/100.DJIA.json",
         "derived": false
       },
       "100.SPX": {
-        "price": 7331.44,
-        "change": -61.96,
-        "change_pct": -0.838045,
-        "as_of": "2026-12-30",
-        "source_updated_at": "2026-12-31T07:46:47.920248+08:00",
+        "price": 7265.61,
+        "change": -65.83,
+        "change_pct": -0.897914,
+        "as_of": "2026-12-31",
+        "source_updated_at": "2027-01-02T05:18:28.118368+08:00",
         "source": "index-kline/100.SPX.json",
         "derived": false
       },
@@ -193,14 +193,14 @@
     }
   },
   "fx": {
-    "as_of": "2027-01-01",
+    "as_of": "2027-01-02",
     "items": {
       "usdcnh": {
-        "price": 6.6691,
-        "change": 0.0002,
-        "change_pct": -0.01,
+        "price": 6.6675,
+        "change": -0.0014,
+        "change_pct": -0.02,
         "as_of": "2027-01-01",
-        "source_updated_at": "2027-01-01T06:17:23+08:00",
+        "source_updated_at": "2027-01-01T20:17:42+08:00",
         "source": "新浪财经 fx_susdcnh",
         "derived": false
       },
@@ -226,8 +226,8 @@
         "price": 1.17634,
         "change": 9e-05,
         "change_pct": 0.01,
-        "as_of": "2027-01-01",
-        "source_updated_at": "2027-01-01T06:20:43+08:00",
+        "as_of": "2027-01-02",
+        "source_updated_at": "2027-01-02T05:27:54+08:00",
         "source": "新浪财经 fx_scnyhkd",
         "derived": false
       },
@@ -235,8 +235,8 @@
         "price": 7.8431,
         "change": 0.0006,
         "change_pct": 0.01,
-        "as_of": "2027-01-01",
-        "source_updated_at": "2027-01-01T06:20:43+08:00",
+        "as_of": "2027-01-02",
+        "source_updated_at": "2027-01-02T05:27:54+08:00",
         "source": "新浪财经 fx_susdhkd",
         "derived": false
       },
@@ -322,97 +322,97 @@
       "derived": false
     },
     "usdcnh": {
-      "price": 6.6691,
-      "change": 0.0002,
-      "change_pct": -0.01,
+      "price": 6.6675,
+      "change": -0.0014,
+      "change_pct": -0.02,
       "as_of": "2027-01-01",
-      "source_updated_at": "2027-01-01T06:17:23+08:00",
+      "source_updated_at": "2027-01-01T20:17:42+08:00",
       "source": "新浪财经 fx_susdcnh",
       "derived": false
     },
     "converted_cny_per_gram": {
-      "value": 766.97441,
+      "value": 766.790403,
       "as_of": "2027-01-01",
       "source": "derived:XAU*USDCNH",
       "derived": true
     },
     "premium_cny": {
-      "value": -1.44441,
+      "value": -1.260403,
       "as_of": "2026-12-31",
       "source": "computed:au9999-converted",
       "derived": true
     },
     "premium_pct": {
-      "value": -0.188326,
+      "value": -0.164374,
       "as_of": "2026-12-31",
       "source": "computed:(au9999-converted)/converted",
       "derived": true
     }
   },
   "brand_gold": {
-    "generated_at": "2027-01-01T06:20:50.535368+08:00",
-    "as_of": "2027-01-01",
+    "generated_at": "2027-01-02T05:28:11.257926+08:00",
+    "as_of": "2027-01-02",
     "source": "证券之星",
     "brands": [
       {
         "brand": "周大福",
-        "ornament": 1062.0,
-        "investment_bar": 935.0,
-        "as_of": "2027-01-01"
+        "ornament": 1075.0,
+        "investment_bar": 949.0,
+        "as_of": "2027-01-02"
       },
       {
         "brand": "老凤祥",
-        "ornament": 1060.0,
-        "investment_bar": 926.0,
-        "as_of": "2027-01-01"
+        "ornament": 1075.0,
+        "investment_bar": 942.0,
+        "as_of": "2027-01-02"
       },
       {
         "brand": "中国黄金",
-        "ornament": 1058.0,
+        "ornament": 1076.0,
         "investment_bar": 784.0,
-        "as_of": "2027-01-01"
+        "as_of": "2027-01-02"
       },
       {
         "brand": "六福珠宝",
-        "ornament": 1060.0,
-        "investment_bar": 935.0,
-        "as_of": "2027-01-01"
+        "ornament": 1073.0,
+        "investment_bar": 949.0,
+        "as_of": "2027-01-02"
       },
       {
         "brand": "周生生",
-        "ornament": 1058.0,
-        "investment_bar": 935.0,
-        "as_of": "2027-01-01"
+        "ornament": 1076.0,
+        "investment_bar": 949.0,
+        "as_of": "2027-01-02"
       },
       {
         "brand": "周六福",
-        "ornament": 1057.0,
-        "investment_bar": 935.0,
-        "as_of": "2027-01-01"
+        "ornament": 1070.0,
+        "investment_bar": 949.0,
+        "as_of": "2027-01-02"
       },
       {
         "brand": "周大生",
-        "ornament": 1062.0,
+        "ornament": 1075.0,
         "investment_bar": null,
-        "as_of": "2027-01-01"
+        "as_of": "2027-01-02"
       },
       {
         "brand": "潮宏基",
-        "ornament": 1062.0,
-        "investment_bar": 935.0,
-        "as_of": "2027-01-01"
+        "ornament": 1075.0,
+        "investment_bar": 949.0,
+        "as_of": "2027-01-02"
       },
       {
         "brand": "老庙黄金",
-        "ornament": 1057.0,
-        "investment_bar": 882.0,
-        "as_of": "2027-01-01"
+        "ornament": 1075.0,
+        "investment_bar": 900.0,
+        "as_of": "2027-01-02"
       },
       {
         "brand": "菜百首饰",
         "ornament": 1068.0,
         "investment_bar": 960.0,
-        "as_of": "2027-01-01"
+        "as_of": "2027-01-02"
       }
     ]
   },
@@ -468,7 +468,7 @@
     "as_of": "2026-12-31"
   },
   "temperature": {
-    "generated_at": "2027-01-01T06:20:35.633549+08:00",
+    "generated_at": "2027-01-02T05:27:56.772042+08:00",
     "schema_version": 1,
     "score": 43,
     "band": "yellow",
@@ -541,10 +541,10 @@
       "10 年期美债收益率 5.06%，压制高估值资产。"
     ],
     "disclaimer": "本评分仅为基于公开数据的量化情绪参考，不构成投资建议。权重与阈值可调，历史表现不代表未来。",
-    "as_of": "2027-01-01T06:20:35.633549+08:00"
+    "as_of": "2027-01-02T05:27:56.772042+08:00"
   },
   "etf_premium": {
-    "generated_at": "2027-01-01T06:09:41.240936+08:00",
+    "generated_at": "2027-01-02T05:16:59.502226+08:00",
     "as_of": "2026-12-31",
     "count": 21,
     "items": {
@@ -824,7 +824,7 @@
     }
   },
   "offshore_live_nav": {
-    "generated_at": "2027-01-01T06:09:41.240936+08:00",
+    "generated_at": "2027-01-02T05:16:59.502226+08:00",
     "as_of": "2026-12-31",
     "count": 71,
     "items": {
